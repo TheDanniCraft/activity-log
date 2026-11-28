@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/add037af0799086ce896e747419ae004084b22d0) on Nov 27, 2026
-2. ✨ Created a new branch feat/mcp-connector-tool-titles in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/feat/mcp-connector-tool-titles) on Nov 26, 2026
-3. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/4198e3a00cc41fcf4a3958c15fb7e9eef7a72b1c) on Nov 27, 2026
-4. ✨ Created a new branch feature/claude-code-plugin in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/feature/claude-code-plugin) on Nov 26, 2026
-5. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/714a017bc9216275e46f6af4294bc63f07af955b) on Nov 26, 2026
-6. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/fe3f9c0ab400051815af441d9578c72a5e48d009) on Nov 26, 2026
-7. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/f30aa9a01bb800a6f7fa68026770c3000c1a8341) on Nov 26, 2026
-8. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/4a58cb8c78cb94dd42eb565e3e1e9f28aa634c50) on Nov 25, 2026
-9. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/c98a7ea71449bcdb541eb1afffe7cf21447db0b8) on Nov 26, 2026
-10. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/68d273019d0386ec3d0ee724c09bc361ecfbcb7b) on Nov 25, 2026
+1. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/23288be38bb6fc4ac45c31c01dd2df8ee5c034ba) on Nov 28, 2026
+2. 🔥 Deleted a branch feature/claude-code-plugin in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Nov 26, 2026
+3. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/809e907780b473aa0e3bc78f6753ffac11389b4d) on Nov 26, 2026
+4. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/b682db27cac574246fad5b9bcdee3ae86520af17) on Nov 27, 2026
+5. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/8000b94cdf2007e9eac98ab841aa58054bc03c81) on Nov 26, 2026
+6. 🔥 Deleted a branch feat/mcp-connector-tool-titles in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Nov 26, 2026
+7. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/6d18f6c7c047461e871514130f35dca5cb033d72) on Nov 27, 2026
+8. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/9e2a6ecb4dfc509ed28b96994ecdef7d156593b4) on Nov 26, 2026
+9. ✨ Created a new branch coolify-control-white-category-icon in a private repository on Nov 26, 2026
+10. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/add037af0799086ce896e747419ae004084b22d0) on Nov 27, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
