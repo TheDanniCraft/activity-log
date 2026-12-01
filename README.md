@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🔥 Deleted a branch fix/identity-consent in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Dec 1, 2026
-2. 🔀 Opened PR in a private repository on Dec 1, 2026
-3. 🔀 Opened PR in a private repository on Dec 1, 2026
-4. 🚀 Published release v4.6.10 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/releases/tag/v4.6.10) on Dec 1, 2026
-5. 🚀 Committed to fix/identity-consent in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/1998c7e2120290ab6568badd1a772ed0b23bbcf3) on Nov 30, 2026
-6. 🔀 Merged PR #591 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/591) on Dec 1, 2026
-7. ✨ Created a new branch fix/identity-consent in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/fix/identity-consent) on Nov 30, 2026
-8. 🔀 Opened PR #591 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/591) on Nov 30, 2026
-9. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/d505df12688c95f8ade3dd2183f60c40d9c72f96) on Nov 28, 2026
-10. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/b3798b1977ed38c0f4127aa3fe3a54027ec3f35d) on Nov 28, 2026
+1. 🔀 Merged PR in a private repository on Dec 1, 2026
+2. 🗣 Commented on issue #155 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/issues/155#issuecomment-7324916826) on Dec 1, 2026
+3. 🚀 Published release v0.0.18 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/releases/tag/v0.0.18) on Dec 1, 2026
+4. 🔀 Merged PR #156 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/pull/156) on Dec 1, 2026
+5. ✅ Closed issue #155 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/issues/155) on Dec 1, 2026
+6. 🔀 Opened PR in a private repository on Dec 1, 2026
+7. 🔎 Created PR #154 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/pull/154#pullrequestreview-6139013767) on Dec 1, 2026
+8. 🔀 Opened PR #156 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/pull/156) on Dec 1, 2026
+9. 🗣 Commented on issue #155 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/issues/155#issuecomment-7323088625) on Dec 1, 2026
+10. 🔀 Merged PR in a private repository on Dec 1, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
