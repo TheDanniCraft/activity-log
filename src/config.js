@@ -171,6 +171,7 @@ const eventLimit = processEventLimit(getInput('EVENT_LIMIT'));
 const style = processStyle(getInput('OUTPUT_STYLE'));
 const ignoreEvents = processIgnoreEvents(getInput('IGNORE_EVENTS'));
 const hideDetailsOnPrivateRepos = processBooleanInput(getInput('HIDE_DETAILS_ON_PRIVATE_REPOS'), 'HIDE_DETAILS_ON_PRIVATE_REPOS');
+const hidePrivateRepoActivity = processBooleanInput(getInput('HIDE_PRIVATE_REPO_ACTIVITY'), 'HIDE_PRIVATE_REPO_ACTIVITY');
 const readmePath = getInput('README_PATH');
 const commitMessage = getInput('COMMIT_MESSAGE');
 const eventEmojiMap = processEventEmojiMap(getInput('EVENT_EMOJI_MAP'));
@@ -184,6 +185,7 @@ export {
     style,
     ignoreEvents,
     hideDetailsOnPrivateRepos,
+    hidePrivateRepoActivity,
     readmePath,
     commitMessage,
     eventEmojiMap,

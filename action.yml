@@ -22,6 +22,10 @@ inputs:
     description:  Hide details (branch/tag name) on private repositories
     required: false
     default:  'false'
+  HIDE_PRIVATE_REPO_ACTIVITY:
+    description:  Hide all activity from private repositories
+    required: false
+    default:  'false'
   README_PATH:
     description:  The path to the README file.
     required: false

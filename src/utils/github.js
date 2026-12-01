@@ -9,6 +9,7 @@ import {
     style,
     ignoreEvents,
     hideDetailsOnPrivateRepos,
+    hidePrivateRepoActivity,
     eventEmojiMap,
     eventTemplate
 } from '../config.js';
@@ -92,7 +93,7 @@ async function fetchAllStarredRepos() {
             starredRepos = starredRepos.concat(pageStarredRepos);
             page++;
         } catch (error) {
-            throw new Error(`Error fetching starred repositories: ${error.message}`);
+            throw new Error(`Error fetching starred repositories: ${error.message}`, { cause: error });
         }
     }
 
@@ -176,8 +177,14 @@ function encodeHTML(str) {
 // Function to fetch all events with pagination and apply filtering
 async function fetchEvents(page) {
     try {
+        // When private activity is hidden, use the public-only timeline so private
+        // events don't use up GitHub's 300-event window.
+        const listEvents = hidePrivateRepoActivity
+            ? octokit.rest.activity.listPublicEventsForUser
+            : octokit.rest.activity.listEventsForAuthenticatedUser;
+
         const { data: events } = await withRateLimitRetry(
-            () => octokit.rest.activity.listEventsForAuthenticatedUser({
+            () => listEvents({
                 username,
                 per_page: 100,
                 page
@@ -192,7 +199,7 @@ async function fetchEvents(page) {
 
         return events;
     } catch (error) {
-        throw new Error(`Error fetching events: ${error.message}`);
+        throw new Error(`Error fetching events: ${error.message}`, { cause: error });
     }
 }
 
@@ -205,7 +212,10 @@ async function fetchAndFilterEvents() {
     let filteredEvents = [];
 
     while (filteredEvents.length < eventLimit) {
-        const candidates = allEvents.filter((event) => !ignoreEvents.includes(event.type));
+        const candidates = allEvents.filter((event) =>
+            !ignoreEvents.includes(event.type) &&
+            !(hidePrivateRepoActivity && event.public === false)
+        );
 
         const keepFlags = await Promise.all(
             candidates.map(async (event) => !(await isTriggeredByGitHubActions(event)))
