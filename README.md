@@ -86,6 +86,9 @@ For a reference example, you can view this [sample `README.md`](https://github.c
 
 </details>
 
+> [!TIP]
+> The `repo` scope makes your private activity show up too. Want only public activity? See [🔒 Private Repository Activity](#-private-repository-activity).
+
 ### 3. Add the Token as a Repository Secret
 
 1. Navigate to your GitHub repository.
@@ -175,6 +178,7 @@ You can find an example [here](https://github.com/TheDanniCraft/activity-log/blo
 | `OUTPUT_STYLE`                  | Specifies the format in which your output should be rendered. <br> <ins>Must be one of:</ins> <br> - `MARKDOWN`: Output in Markdown format <br> - `HTML`: Output in HTML format | ❌               | `MARKDOWN`                              | `MARKDOWN` or `HTML`                                                        |
 | `IGNORE_EVENTS`                 | The events to ignore, specified as a JSON array.                                                                                                                                | ❌               | `[]`                                    | JSON array of event types (e.g., `["PushEvent", "PullRequestEvent"]`)       |
 | `HIDE_DETAILS_ON_PRIVATE_REPOS` | Hide details (branch/tag name) on private repositories                                                                                                                          | ❌               | `false`                                 | `true` or `false`                                                           |
+| `HIDE_PRIVATE_REPO_ACTIVITY`    | Hide all activity from private repositories. See [Private Repository Activity](#-private-repository-activity).                                     | ❌               | `false`                                 | `true` or `false`                                                           |
 | `README_PATH`                   | The path to your README file.                                                                                                                                                   | ❌               | `README.md`                             | Any valid file path                                                         |
 | `COMMIT_MESSAGE`                | Commit message used when updating the README file.                                                                                                                              | ❌               | `Update README.md with latest activity`  | Any valid commit message                                                    |
 | `EVENT_EMOJI_MAP`               | Optional YAML object mapping event types to emojis. (See [🎨 Customizing Emojis](https://github.com/TheDanniCraft/activity-log#-customizing-emojis))                            | ❌               | `""`                                    | YAML object mapping event types to emojis                                   |
@@ -227,6 +231,17 @@ Example:
 ```yaml
 EVENT_TEMPLATE: "{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"
 ```
+
+## 🔒 Private Repository Activity
+
+With a token that has the `repo` scope, your private activity shows up alongside your public activity:
+
+- 🔑 **Default**: private activity is shown, with the repository name replaced by `a private repository`.
+- 🙈 **`HIDE_DETAILS_ON_PRIVATE_REPOS: true`**: also hides branch/tag names on private activity.
+- 🌍 **`HIDE_PRIVATE_REPO_ACTIVITY: true`**: hides private activity completely, so only your public activity is shown.
+
+> [!NOTE]
+> GitHub only returns your 300 most recent events ([docs](https://docs.github.com/en/rest/activity/events)). Normally private events count toward that limit. With `HIDE_PRIVATE_REPO_ACTIVITY` enabled, the action reads your public-only timeline instead, so private events don't take up any of those 300 slots.
 
 ## ⚠️ Rate Limiting
 
