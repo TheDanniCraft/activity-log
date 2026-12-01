@@ -6,14 +6,17 @@ permissions:
     pull-requests: write
 
 on:
-    pull_request_target:
+    # pull_request_target is needed so this workflow can label and close PRs from forks.
+    # It is safe here because no PR code is checked out or executed: the only step is a
+    # pinned third-party action that reads PR metadata through the API.
+    pull_request_target: # zizmor: ignore[dangerous-triggers]
         types: [opened, reopened]
 
 jobs:
     pr-quality:
         runs-on: ubuntu-latest
         steps:
-            - uses: peakoss/anti-slop@v0
+            - uses: peakoss/anti-slop@5de8894f2b5a196bd261fd7a4cdd275218c0284e # v0.4.0
               with:
                   # General Settings
                   max-failures: 3
