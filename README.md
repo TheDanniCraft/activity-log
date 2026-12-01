@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/b3798b1977ed38c0f4127aa3fe3a54027ec3f35d) on Nov 28, 2026
-2. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/4ad773f0fe78fda35a279981553ec57a300a0902) on Nov 28, 2026
-3. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/e36590dcf3a317c1f2158fb4ac49983405c4add8) on Nov 26, 2026
-4. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/da686c13571ded59a047975f77aed0dedd84cd13) on Nov 28, 2026
-5. 🔥 Deleted a branch fix/mcp-tool-descriptions in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Nov 26, 2026
-6. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/af736bbdd12c972536ef1bc91b48de593b58c53f) on Nov 27, 2026
-7. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/21ebec117ca6ba2bed131af1ff9ecd44e56d0a0e) on Nov 26, 2026
-8. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/b140ce256a75584601a463c5bfe24d10885da6fb) on Nov 26, 2026
-9. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/7c1ef27be95c0277495cdd0bf465804f536224fa) on Nov 26, 2026
-10. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/1a31563d84ccd87097b13793dad4f4ed13e38111) on Nov 28, 2026
+1. 🔥 Deleted a branch fix/identity-consent in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Dec 1, 2026
+2. 🔀 Opened PR in a private repository on Dec 1, 2026
+3. 🔀 Opened PR in a private repository on Dec 1, 2026
+4. 🚀 Published release v4.6.10 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/releases/tag/v4.6.10) on Dec 1, 2026
+5. 🚀 Committed to fix/identity-consent in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/1998c7e2120290ab6568badd1a772ed0b23bbcf3) on Nov 30, 2026
+6. 🔀 Merged PR #591 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/591) on Dec 1, 2026
+7. ✨ Created a new branch fix/identity-consent in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/fix/identity-consent) on Nov 30, 2026
+8. 🔀 Opened PR #591 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/591) on Nov 30, 2026
+9. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/d505df12688c95f8ade3dd2183f60c40d9c72f96) on Nov 28, 2026
+10. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/b3798b1977ed38c0f4127aa3fe3a54027ec3f35d) on Nov 28, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
