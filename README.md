@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🔀 Merged PR in a private repository on Dec 1, 2026
-2. 🗣 Commented on issue #155 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/issues/155#issuecomment-7324916826) on Dec 1, 2026
-3. 🚀 Published release v0.0.18 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/releases/tag/v0.0.18) on Dec 1, 2026
-4. 🔀 Merged PR #156 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/pull/156) on Dec 1, 2026
-5. ✅ Closed issue #155 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/issues/155) on Dec 1, 2026
-6. 🔀 Opened PR in a private repository on Dec 1, 2026
-7. 🔎 Created PR #154 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/pull/154#pullrequestreview-6139013767) on Dec 1, 2026
-8. 🔀 Opened PR #156 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/pull/156) on Dec 1, 2026
-9. 🗣 Commented on issue #155 in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/issues/155#issuecomment-7323088625) on Dec 1, 2026
-10. 🔀 Merged PR in a private repository on Dec 1, 2026
+1. 🔀 Merged PR #35 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/35) on Dec 2, 2026
+2. 🏷️ Added a label to PR #34 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/34) on Dec 2, 2026
+3. ❌ Closed PR #33 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/33) on Dec 2, 2026
+4. 🔀 Opened PR #34 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/34) on Dec 2, 2026
+5. 🔀 Opened PR #33 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/33) on Dec 2, 2026
+6. ✨ Created a new branch fix/redirect-old-domain in a private repository on Dec 2, 2026
+7. 🚀 Committed to renovate/npm/daily-non-major in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/6e198b466104819f9c874a0465b765389b1462dd) on Dec 2, 2026
+8. 🗣 Commented on PR #4 in [payloadbay/website](https://github.com/payloadbay/website/issues/4#issuecomment-7347953269) on Dec 2, 2026
+9. 🔀 Merged PR #20 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/20) on Dec 2, 2026
+10. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/30c7900f9efa17f359782363066cadcc575ddcfe) on Dec 2, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
