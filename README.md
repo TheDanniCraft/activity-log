@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🏷️ Added a label to PR #103 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/103) on Dec 6, 2026
-2. 🔀 Opened PR #103 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/103) on Dec 6, 2026
-3. 🗣 Commented on issue #92 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/92#issuecomment-7448480829) on Dec 6, 2026
-4. 🏷️ Added a label to PR #102 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/102) on Dec 6, 2026
-5. 🔀 Opened PR #102 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/102) on Dec 6, 2026
-6. 🚀 Committed to feat/6-rebuild-site-real-screenshots in [payloadbay/website](https://github.com/payloadbay/website/commit/5fce65ae9bb8bfb9632e0596ac8b6452bdfc7be1) on Dec 5, 2026
-7. 🗣 Commented on issue #3 in [payloadbay/website](https://github.com/payloadbay/website/issues/3#issuecomment-7448248586) on Dec 6, 2026
-8. ✅ Closed issue #3 in [payloadbay/website](https://github.com/payloadbay/website/issues/3) on Dec 6, 2026
-9. 🗣 Commented on issue #32 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/32#issuecomment-7448248145) on Dec 6, 2026
-10. ✅ Closed issue #32 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/32) on Dec 6, 2026
+1. ✨ Created a new branch ci/4-release-binaries-and-image-only in [payloadbay/runner](https://github.com/payloadbay/runner/tree/ci/4-release-binaries-and-image-only) on Dec 6, 2026
+2. 🔥 Deleted a branch feat/3-stock-theme-openapi-reference in [payloadbay/docs](https://github.com/payloadbay/docs) on Dec 5, 2026
+3. 🚀 Committed to fix/108-gvisor-kernel-string in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/b9a4e87c4e2dc7b675a2f29b6429d85b71ef20d3) on Dec 6, 2026
+4. 🚀 Committed to feat/38-generate-secrets in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/cb7a8f894c77e5dd053744f1138c813b1d1a610d) on Dec 4, 2026
+5. 🔥 Deleted a branch feat/-generate-secrets in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay) on Dec 4, 2026
+6. ✨ Created a new branch feat/38-generate-secrets in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/feat/38-generate-secrets) on Dec 4, 2026
+7. ✨ Created a new branch feat/105-hosted-script-isolation in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/feat/105-hosted-script-isolation) on Dec 6, 2026
+8. ✨ Created a new branch refactor/96-one-image-migrate-on-start in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/refactor/96-one-image-migrate-on-start) on Dec 5, 2026
+9. ✨ Created a new branch test/47-acceptance-hosted-runtime in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/test/47-acceptance-hosted-runtime) on Dec 5, 2026
+10. ✨ Created a new branch feat/8-install-script in [payloadbay/runner](https://github.com/payloadbay/runner/tree/feat/8-install-script) on Dec 6, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
