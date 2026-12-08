@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to feat/114-design-rework in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/b7a08bd6df04702da3fd452146dbbc46a8393d3f) on Dec 7, 2026
-2. 🔀 Opened PR #132 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/132) on Dec 8, 2026
-3. 🔀 Opened PR #131 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/131) on Dec 8, 2026
-4. 🆕 Opened issue #130 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/130) on Dec 8, 2026
-5. 🆕 Opened issue #129 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/129) on Dec 8, 2026
-6. 🆕 Opened issue #128 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/128) on Dec 8, 2026
-7. 🆕 Opened issue #127 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/127) on Dec 8, 2026
-8. 🔀 Merged PR #126 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/126) on Dec 8, 2026
-9. 🏷️ Added a label to PR #126 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/126) on Dec 8, 2026
-10. 🔀 Opened PR #126 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/126) on Dec 8, 2026
+1. 🔀 Merged PR #39 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/39) on Dec 8, 2026
+2. 🏷️ Added a label to PR #39 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/39) on Dec 8, 2026
+3. 🚀 Committed to feat/12-native-distribution in [payloadbay/crane](https://github.com/payloadbay/crane/commit/f472ecdca6cdd93f3183638409cff3b118ec9352) on Dec 8, 2026
+4. 🚀 Committed to feat/12-native-distribution in [payloadbay/crane](https://github.com/payloadbay/crane/commit/b8d6f10da21c3460b5027f384dce7c328fb2b30d) on Dec 8, 2026
+5. ✨ Created a new branch fix/sentry-open-issues in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/fix/sentry-open-issues) on Dec 8, 2026
+6. 🚀 Committed to feat/114-design-rework in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/be255fd761aa9640550d4a4966c0f3ba7b29fd03) on Dec 7, 2026
+7. 🔀 Merged PR #141 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/141) on Dec 8, 2026
+8. 🔀 Merged PR #13 in [payloadbay/crane](https://github.com/payloadbay/crane/pull/13) on Dec 8, 2026
+9. 🏷️ Added a label to PR #13 in [payloadbay/crane](https://github.com/payloadbay/crane/pull/13) on Dec 8, 2026
+10. 🔀 Opened PR #39 in [payloadbay/.github](https://github.com/payloadbay/.github/pull/39) on Dec 8, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
