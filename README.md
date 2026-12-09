@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to feat/144-async-delivery in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/81c324ea5de588d3d7ec522945c0be016f169afb) on Dec 8, 2026
-2. 🚀 Committed to master in a private repository on Dec 8, 2026
-3. ✨ Created a new branch fix/youtube-count-quota in a private repository on Dec 8, 2026
-4. 🔀 Merged PR #10 in [payloadbay/crane](https://github.com/payloadbay/crane/pull/10) on Dec 9, 2026
-5. 🔀 Merged PR #139 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/139) on Dec 9, 2026
-6. 🏷️ Added a label to PR #10 in [payloadbay/crane](https://github.com/payloadbay/crane/pull/10) on Dec 8, 2026
-7. 🏷️ Added a label to PR #139 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/139) on Dec 9, 2026
-8. ✨ Created a new branch perf/125-release-build-speed in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/perf/125-release-build-speed) on Dec 8, 2026
-9. 🔀 Merged PR #149 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/149) on Dec 8, 2026
-10. 🏷️ Added a label to PR #149 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/149) on Dec 8, 2026
+1. 🚀 Committed to feat/118-runner-multi-target in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/36dc3b87d0bf8ee92c50480bdc4b78f001a30fa6) on Dec 8, 2026
+2. 🚀 Committed to feat/12-native-distribution in [payloadbay/crane](https://github.com/payloadbay/crane/commit/5fbee21dc23bc6959953ef64a5770068b0bfe661) on Dec 8, 2026
+3. 🗣 Commented on PR #152 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/152#issuecomment-7551409861) on Dec 9, 2026
+4. ❌ Closed PR #152 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/152) on Dec 9, 2026
+5. 🔀 Opened PR #153 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/153) on Dec 9, 2026
+6. ✨ Created a new branch feat/118-multi-target in [payloadbay/crane](https://github.com/payloadbay/crane/tree/feat/118-multi-target) on Dec 8, 2026
+7. ✨ Created a new branch master in [payloadbay/homebrew-tap](https://github.com/payloadbay/homebrew-tap/tree/master) on Dec 8, 2026
+8. 🚀 Committed to feat/118-runner-multi-target in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/9625c2a15fe1be1a531600a669b4ca4dd2712578) on Dec 8, 2026
+9. 🔀 Opened PR #152 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/152) on Dec 9, 2026
+10. 🚀 Committed to refactor/140-crane-rename in [payloadbay/crane](https://github.com/payloadbay/crane/commit/7f45835cf31e5a37256001c1351d80e1846fc26c) on Dec 8, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
