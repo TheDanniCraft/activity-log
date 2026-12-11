@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🔀 Opened PR #630 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/630) on Dec 10, 2026
-2. 🚀 Committed to claude/refresh-email-from-twitch in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/0eb2457c1c9c13c17b55455c96ec0cb489be85df) on Dec 10, 2026
-3. 🚀 Committed to master in a private repository on Dec 9, 2026
-4. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/ba945bc617fea8753852e93e983619878b46d4e7) on Dec 10, 2026
-5. ✨ Created a new branch chore/drop-multi-service-stack in [payloadbay/docs](https://github.com/payloadbay/docs/tree/chore/drop-multi-service-stack) on Dec 10, 2026
-6. 🚀 Committed to master in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/ec4e42bb1865b2b8d83cda03e32f0a2dbd144242) on Dec 10, 2026
-7. 🔀 Merged PR #629 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/629) on Dec 10, 2026
-8. 🏷️ Added a label to PR #629 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/629) on Dec 10, 2026
-9. 🏷️ Removed a label from PR #629 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/629) on Dec 10, 2026
-10. 🔥 Deleted a branch fix/156-crane-private-local-url in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay) on Dec 10, 2026
+1. ✨ Created a new branch feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/feat/clipify-clipped) on Dec 10, 2026
+2. 🚀 Committed to fix/missed-clips-after-scan-gap in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/ca08325a85515f1ebdfc8bced2629a7862dce437) on Dec 10, 2026
+3. 🚀 Committed to renovate/npm/daily-non-major in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/12244f2e29685ea61cad2732de9a1e527a3020d2) on Dec 10, 2026
+4. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/808bad347d151ac9cff0ea870437db6fae3b708a) on Dec 11, 2026
+5. 🚀 Committed to master in [payloadbay/winget-pkgs](https://github.com/payloadbay/winget-pkgs/commit/cc0cd6db54b135739658293c12a02d4fb4cd96bd) on Dec 10, 2026
+6. ✨ Created a new branch feat/144-route-delivery-options in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/feat/144-route-delivery-options) on Dec 9, 2026
+7. ✨ Created a new branch ci/require-release-tests in [payloadbay/crane](https://github.com/payloadbay/crane/tree/ci/require-release-tests) on Dec 10, 2026
+8. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/90b7a870bb8ed25ada75c7b92171701e80ef9cda) on Dec 10, 2026
+9. ✨ Created a new branch feat/144-route-ttl-ordering in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/feat/144-route-ttl-ordering) on Dec 9, 2026
+10. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/74866b6d3e63cce1875be40bcb5cbd61ac5b417f) on Dec 10, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
