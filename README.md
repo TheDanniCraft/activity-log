@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. ✨ Created a new branch feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/feat/clipify-clipped) on Dec 10, 2026
-2. 🚀 Committed to fix/missed-clips-after-scan-gap in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/ca08325a85515f1ebdfc8bced2629a7862dce437) on Dec 10, 2026
-3. 🚀 Committed to renovate/npm/daily-non-major in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/12244f2e29685ea61cad2732de9a1e527a3020d2) on Dec 10, 2026
-4. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/808bad347d151ac9cff0ea870437db6fae3b708a) on Dec 11, 2026
-5. 🚀 Committed to master in [payloadbay/winget-pkgs](https://github.com/payloadbay/winget-pkgs/commit/cc0cd6db54b135739658293c12a02d4fb4cd96bd) on Dec 10, 2026
-6. ✨ Created a new branch feat/144-route-delivery-options in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/feat/144-route-delivery-options) on Dec 9, 2026
-7. ✨ Created a new branch ci/require-release-tests in [payloadbay/crane](https://github.com/payloadbay/crane/tree/ci/require-release-tests) on Dec 10, 2026
-8. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/90b7a870bb8ed25ada75c7b92171701e80ef9cda) on Dec 10, 2026
-9. ✨ Created a new branch feat/144-route-ttl-ordering in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/feat/144-route-ttl-ordering) on Dec 9, 2026
-10. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/74866b6d3e63cce1875be40bcb5cbd61ac5b417f) on Dec 10, 2026
+1. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/4d55542b926ec974879ce13f818288e1a84e2ae9) on Dec 10, 2026
+2. 🔥 Deleted a branch fix/110-remove-signed-out-hint-copy in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay) on Dec 10, 2026
+3. 🚀 Committed to feat/clipify-clipped in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/56e31a809e7a886b43c6c8e3a0e5a2878c038b78) on Dec 11, 2026
+4. 🔀 Merged PR #163 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/163) on Dec 11, 2026
+5. 🔀 Merged PR #631 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/631) on Dec 11, 2026
+6. 🏷️ Added a label to PR #163 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/163) on Dec 11, 2026
+7. 🔀 Opened PR #163 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/163) on Dec 11, 2026
+8. 🔀 Merged PR #162 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/162) on Dec 11, 2026
+9. 🔀 Opened PR #631 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/631) on Dec 11, 2026
+10. 🏷️ Added a label to PR #162 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/162) on Dec 11, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
