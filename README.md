@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/1be102cb3d3280273728f85141a4335baccd4e1d) on Dec 12, 2026
-2. 🔥 Deleted a branch master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp) on Dec 12, 2026
-3. 🔥 Deleted a branch master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp) on Dec 12, 2026
-4. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/e253d66e0f54f8b19349aa02d1269baebf2ee03b) on Dec 12, 2026
-5. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/18c41a3274b381e74cce3621fc3d7f69ded75ac2) on Dec 12, 2026
-6. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/8ae384b7e60ea1aafe155cdd94aeb5adf8e3591a) on Dec 12, 2026
-7. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/a4d3054074b687efdc815317220d4d0f5d01c6b9) on Dec 12, 2026
-8. ✨ Created a new branch master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/tree/master) on Dec 12, 2026
-9. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/912efa5ea0fc5a3a44514e7306e5d7d677b4fe99) on Dec 12, 2026
-10. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/5d35c36d5915ae6cbc9b14c1306df48d9de1d8da) on Dec 12, 2026
+1. 🔀 Merged PR #165 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/165) on Dec 13, 2026
+2. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/66ab6b09c2c5384e96a1143f603f03311b783e46) on Dec 13, 2026
+3. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/a2468f1254756d0ed113466d0dd723bffecf6b15) on Dec 12, 2026
+4. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/ef4c9a0d3b4005d24c5495f9fbfab98001147bfd) on Dec 13, 2026
+5. ✨ Created a new branch feature/obs-setup-hint in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/feature/obs-setup-hint) on Dec 11, 2026
+6. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/51ea712db0fea6c8a43831b0372c500cad666d1b) on Dec 13, 2026
+7. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/6aff5a5c7725e199377b19194f035d6f470f74d5) on Dec 12, 2026
+8. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/337c1f3f702ca6361bb0ed5cdc234743cdba9027) on Dec 12, 2026
+9. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/5b6d2af7e81b5a9914ab91cc4cc26e65e2728a90) on Dec 12, 2026
+10. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/9f33973ba4afec5bea4ae74b11067f965aed9b88) on Dec 13, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
