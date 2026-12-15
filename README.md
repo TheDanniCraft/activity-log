@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/887bdc6c903ffa8832988c116dcb84d6dbf86803) on Dec 13, 2026
-2. 🚀 Committed to analysis-guide-slim in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/650e85cc013740db465068ed75bb7a138c1f8b17) on Dec 13, 2026
-3. 🚀 Committed to analysis-guide-slim in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/400f76bb8262a8fa2b14c355733c20f019a1b0f7) on Dec 13, 2026
-4. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/0a1fac33b9e9c47c131b2f591b94fc11a255859a) on Dec 13, 2026
-5. 🚀 Committed to analysis-guide-slim in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/b9ef1be71ac3c48276e625d825b9297778c56d09) on Dec 13, 2026
-6. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/80d24f63c41cf74be298e59a93601db0050f59af) on Dec 13, 2026
-7. 🔀 Merged PR #633 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/633) on Dec 14, 2026
-8. 🏷️ Added a label to PR #633 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/633) on Dec 14, 2026
-9. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/c1e2420b4419153d8b381b7c5394b3101589e5a4) on Dec 13, 2026
-10. 🚀 Committed to master in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/ffa0f12ba9590d85a082f6cbaa1182333b584cda) on Dec 13, 2026
+1. 🚀 Published release v4.11.0 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/releases/tag/v4.11.0) on Dec 15, 2026
+2. 🔀 Merged PR #615 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/615) on Dec 15, 2026
+3. ✨ Created a new branch feature/eventsub-single-url in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/feature/eventsub-single-url) on Dec 14, 2026
+4. 🚀 Committed to feature/payloadbay-crane in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/5092227dd7ea8ba0585c3490c38c8eab0297fd34) on Dec 14, 2026
+5. 🚀 Committed to feat/161-route-through-groups in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/1c7c54995054ba851ff08925f3bcb5fbda58b1e2) on Dec 13, 2026
+6. 🚀 Committed to analysis-guide-slim in [TheDanniCraft/cs-stats-mcp](https://github.com/TheDanniCraft/cs-stats-mcp/commit/bae54eab4e4e7fb5971412c7f85d5e91b8d82842) on Dec 13, 2026
+7. 🚀 Committed to feature/payloadbay-crane in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/2575b3b3a5819597f310417465fc4b675384e383) on Dec 14, 2026
+8. 🚀 Committed to feature/creem-migration in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/acf8f4b9220930f754ff1361022c98eae79ddf7e) on Dec 14, 2026
+9. ✨ Created a new branch feature/payloadbay-crane in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/feature/payloadbay-crane) on Dec 14, 2026
+10. 🏷️ Added a label to issue #169 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/169) on Dec 15, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
