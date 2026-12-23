@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to feat/faster-ffmpeg in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/707628b41a823daa222471de0bd532f1ecde59d0) on Dec 22, 2026
-2. 🚀 Committed to feat/render-worker in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/08255328808e5bbc3847468a662af530f3d361a5) on Dec 22, 2026
-3. 🚀 Committed to feat/clip-autopost in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/5fba96e4160cb325d75225b4acc79cd7a774a2ce) on Dec 22, 2026
-4. 🚀 Committed to feat/render-worker in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/2ea1e0d6697e0958d7a806edbd45b1ddbe4a6d8a) on Dec 22, 2026
-5. 🚀 Committed to feat/render-worker in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/3463ed1bd24898810cabff34c6d026c394b09de7) on Dec 22, 2026
-6. 🗣 Commented on PR #649 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/issues/649#issuecomment-7963607579) on Dec 22, 2026
-7. ❌ Closed PR #649 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/649) on Dec 22, 2026
-8. 🚀 Committed to feat/affectionate-einstein-d1d417 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/22c3c92c7d59d1a474b44c7bc9dd97938dfee9de) on Dec 21, 2026
-9. 🚀 Committed to feat/clip-autopost in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/9a88fbff5ebd8619e6d6d7d60ef15a2d1baf8cc5) on Dec 22, 2026
-10. 🔥 Deleted a branch renovate/npm/major-motion-dependency-update in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Dec 21, 2026
+1. 🔥 Deleted a branch feat/clip-autopost in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Dec 23, 2026
+2. 🚀 Published release v4.14.0 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/releases/tag/v4.14.0) on Dec 23, 2026
+3. 🔀 Merged PR #652 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/652) on Dec 23, 2026
+4. 🔀 Opened PR #652 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/652) on Dec 23, 2026
+5. 🚀 Committed to feat/clip-autopost in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/0014563db1f8ac16b4311f44db15e6de3f332b9f) on Dec 22, 2026
+6. 🚀 Published release v4.13.0 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/releases/tag/v4.13.0) on Dec 23, 2026
+7. 🔀 Merged PR #645 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/645) on Dec 23, 2026
+8. 🚀 Committed to feat/clip-autopost in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/0cbc2c9ebf18eb0bf7b483ce363bfba938101a23) on Dec 22, 2026
+9. 🚀 Committed to feat/clip-autopost in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/7c9c341b9f8de274c56fa5bd943381ad7cbabfa9) on Dec 22, 2026
+10. 🚀 Committed to feat/faster-ffmpeg in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/707628b41a823daa222471de0bd532f1ecde59d0) on Dec 22, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
