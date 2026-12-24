@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/71e19c30e6a0717e701cf58ce094ffccb9b72866) on Dec 23, 2026
-2. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/b87ffb3077e497fd9014ac596007bacec61faec7) on Dec 23, 2026
-3. 🚀 Committed to master in a private repository on Dec 23, 2026
-4. 🏷️ Added a label to issue #181 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/181) on Dec 23, 2026
-5. 🏷️ Added a label to issue #181 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/181) on Dec 23, 2026
-6. 🏷️ Added a label to issue #181 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/181) on Dec 23, 2026
-7. 🏷️ Added a label to issue #181 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/181) on Dec 23, 2026
-8. 🆕 Opened issue #181 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/181) on Dec 23, 2026
-9. 🏷️ Added a label to issue #181 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/181) on Dec 23, 2026
-10. 🏷️ Added a label to issue #181 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/issues/181) on Dec 23, 2026
+1. 🚀 Committed to deps/december-updates in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/commit/5823841b2658c0164e1a7d9fe5990ea94d0230f7) on Dec 23, 2026
+2. ✨ Created a new branch deps/december-updates in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/tree/deps/december-updates) on Dec 23, 2026
+3. ✨ Created a new branch deps/december-updates in a private repository on Dec 23, 2026
+4. ✨ Created a new branch fix/public-creem-prices in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/fix/public-creem-prices) on Dec 24, 2026
+5. 🚀 Published release v4.14.1 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/releases/tag/v4.14.1) on Dec 24, 2026
+6. 🔀 Merged PR #654 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/654) on Dec 24, 2026
+7. 🔀 Opened PR #654 in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/pull/654) on Dec 24, 2026
+8. 🚀 Committed to master in a private repository on Dec 23, 2026
+9. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/71e19c30e6a0717e701cf58ce094ffccb9b72866) on Dec 23, 2026
+10. 🚀 Committed to master in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/commit/b87ffb3077e497fd9014ac596007bacec61faec7) on Dec 23, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
