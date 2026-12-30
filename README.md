@@ -38,16 +38,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to feat/discord-bot-creator-pages in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/7d39328cb916bd6e054a6845083fdd9bab89db2b) on Dec 29, 2026
-2. 🚀 Committed to renovate/bun/major-c15t-consent-stack in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/commit/e1623b1db095d0e0257f1b8b3bb6c50a2f0204ac) on Dec 30, 2026
-3. 🔀 Opened PR #186 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/186) on Dec 30, 2026
-4. 🔀 Merged PR #229 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/229) on Dec 30, 2026
-5. 🔀 Merged PR #12 in [payloadbay/website](https://github.com/payloadbay/website/pull/12) on Dec 30, 2026
-6. 🔀 Merged PR #13 in [payloadbay/docs](https://github.com/payloadbay/docs/pull/13) on Dec 30, 2026
-7. 🏷️ Added a label to PR #229 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/229) on Dec 30, 2026
-8. 🔀 Opened PR #229 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/229) on Dec 30, 2026
-9. 🔀 Merged PR #228 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/228) on Dec 30, 2026
-10. 🏷️ Added a label to PR #228 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/228) on Dec 30, 2026
+1. 🔥 Deleted a branch ci/cla-label in [payloadbay/.github](https://github.com/payloadbay/.github) on Dec 30, 2026
+2. ✨ Created a new branch docs/181-editions-page in [payloadbay/docs](https://github.com/payloadbay/docs/tree/docs/181-editions-page) on Dec 30, 2026
+3. 🚀 Committed to master in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/commit/35c0b1dc882889f24b36e7880141a2a7182dc624) on Dec 30, 2026
+4. ✨ Created a new branch fix/example-tabs in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/tree/fix/example-tabs) on Dec 30, 2026
+5. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/e3e7ac863fec1203c999e4f77478b68e5b626bb5) on Dec 29, 2026
+6. 🚀 Committed to feat/clipify-shorts-skill in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/f25c496fcfe13d97fc8895119d797c29752d4526) on Dec 29, 2026
+7. 🚀 Committed to feat/181-edition-licenses in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/ff4b5c1edadc107e00646111fd23131f3a74ceb0) on Dec 30, 2026
+8. 🔥 Deleted a branch feat/discord-bot-creator-pages in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Dec 30, 2026
+9. 🚀 Committed to feat/discord-bot-creator-pages in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/bc3684d41176ce6376e81867129e5d3a40dfb2b6) on Dec 30, 2026
+10. ✨ Created a new branch docs/181-editions in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/docs/181-editions) on Dec 30, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
