@@ -263,7 +263,11 @@ This action respects these limits by design:
 ## 💛 Sponsors
 
 <!-- portal:sponsors:start -->
-<p align="center"><sub>There is room for your name or logo. <a href="https://donate.thedannicraft.de/">Become a backer or sponsor</a></sub></p>
+<p align="center"><strong>Backers</strong></p>
+<p align="center">
+  <img src="https://donate.thedannicraft.de/readme/avatar/backer/f6853513-b826-434b-b83c-902e66e5a0c5" alt="TheDanniCraft" title="TheDanniCraft" height="40">
+  <a href="https://donate.thedannicraft.de/"><img src="https://donate.thedannicraft.de/readme/join.svg" alt="Become a backer or sponsor" title="Become a backer or sponsor" height="40"></a>
+</p>
 <!-- portal:sponsors:end -->
 
 ## 📜License
