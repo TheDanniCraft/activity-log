@@ -1,3 +1,7 @@
+<!-- portal:top:start -->
+<p align="center"><sub>The top place in this README is free. <a href="https://donate.thedannicraft.de/top/activity-log">Put your logo here</a></sub></p>
+<!-- portal:top:end -->
+
 <h1 align="center" id="title">Activity Log</h1>
 
 ![activity log](https://socialify.git.ci/TheDanniCraft/activity-log/image?forks=1&issues=1&language=1&logo=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F66677362&name=1&owner=1&pattern=Solid&pulls=1&stargazers=1&theme=Auto)
@@ -255,6 +259,12 @@ This action respects these limits by design:
 - It waits and retries using GitHub's `retry-after` values.
 - It stands down/backs off when GitHub signals throttling.
 - It may run longer in heavy cases instead of failing immediately.
+
+## 💛 Sponsors
+
+<!-- portal:sponsors:start -->
+<p align="center"><sub>There is room for your logo. <a href="https://donate.thedannicraft.de/#sponsors">Become a sponsor</a></sub></p>
+<!-- portal:sponsors:end -->
 
 ## 📜License
 

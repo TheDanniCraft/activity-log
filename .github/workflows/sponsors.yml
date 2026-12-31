@@ -1,0 +1,20 @@
+name: Sponsors
+
+on:
+  schedule:
+    - cron: "10 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write the current sponsors into the README
+        uses: TheDanniCraft/readme-sponsors@v1
+        with:
+          project: activity-log
+          token: ${{ secrets.TOKEN }} # may write to the protected branch
+          message: "📝 chore: Update sponsors in README"
