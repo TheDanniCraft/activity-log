@@ -126,6 +126,8 @@ test('the card links every public entry, keeps private ones unlinked and uses re
     const readme = formatActivity([entry, { ...entry, url: '' }], { outputMode: 'card', outputPath: 'docs/README.md', cardPath: 'my images/log' });
     assert.match(readme, /<a href="https:\/\/github\.com\/owner\/repo\/pull\/1\?a=1&amp;b=2"><picture><source media="\(max-width: 767px\)" srcset="\.\.\/my%20images\/log\/1-phone\.svg"><img src="\.\.\/my%20images\/log\/1\.svg"/);
     assert.equal(readme.match(/<a /g).length, 1);
+    assert.match(readme, /alt="[^"]*, Oct 31, 2026"/);
+    assert.match(formatActivity([{ ...entry, description: `Done on ${row.date}` }], { outputMode: 'card' }), /alt="Done on Oct 31, 2026"/);
     assert.doesNotMatch(readme, /\n/);
     for (const outputMode of ['card', 'svg']) assert.equal(formatActivity([], { outputMode }), '');
 });

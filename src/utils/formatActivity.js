@@ -19,7 +19,8 @@ function linkedCard(rows, options) {
     const strips = files.filter((file) => !file.phone).map((file) => {
         const phone = files.find((other) => other.phone && other.name === file.name);
         const row = rows[Number(file.name) - 1];
-        const alt = row ? `${plainText(row.description)}, ${row.date}` : '';
+        const text = row ? plainText(row.description) : '';
+        const alt = !row || text.includes(row.date) ? text : `${text}, ${row.date}`;
         const image = `<img src="${source(file)}" alt="${escapeXml(alt)}" align="top">`;
         const picture = phone ? `<picture><source media="(max-width: 767px)" srcset="${source(phone)}">${image}</picture>` : image;
         return row?.url ? `<a href="${escapeXml(row.url)}">${picture}</a>` : picture;
