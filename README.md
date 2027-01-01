@@ -24,11 +24,11 @@
 This list is live. The action updates it every 30 minutes.
 
 <!--START_SECTION:activity-->
-1. 🚀 Committed to feat/portal-donate-login in a private repository on Dec 31, 2026 (3×)
-2. ✨ Created a new branch chore/refresh-readme in [payloadbay/crane](https://github.com/payloadbay/crane/tree/chore/refresh-readme) on Dec 31, 2026
-3. 🔥 Deleted a branch ci/partial-rerun-coverage in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay) on Dec 31, 2026
-4. 🚀 Committed to master in [TheDanniCraft/widgetbee](https://github.com/TheDanniCraft/widgetbee/commit/d12ee4db54e5ae35ea6099099ceec8105619fb0b) on Jan 1, 2027 (4×)
-5. ✨ Created a new branch fix/login-revoked-twitch-access in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/tree/fix/login-revoked-twitch-access) on Dec 31, 2026
+1. 🔀 Merged PR in a private repository on Jan 1, 2027
+2. 🔀 Merged PR #6 in [TheDanniCraft/datadeal](https://github.com/TheDanniCraft/datadeal/pull/6) on Jan 1, 2027
+3. 🔀 Merged PR #232 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/232) on Jan 1, 2027
+4. 🔀 Merged PR in a private repository on Jan 1, 2027
+5. 🚀 Committed to feat/145-pay-as-you-go in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/commit/1c4558bea6a25f3d97b4d50daa4ae02630806d07) on Jan 1, 2027
 <!--END_SECTION:activity-->
 
 Commits, pull requests, issues, reviews, comments, stars, forks, releases and more: you choose [what shows up](#events) and [how it looks](#make-it-yours).
