@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { notice, setFailed, warning } from '@actions/core';
 import { context } from '@actions/github';
-import { commitMessage, readmePath, token, dryRun } from '../config.js';
+import { commitMessage, outputMode, outputPath, token, dryRun } from '../config.js';
 import { createOctokit } from './octokit.js';
 
 // Helper function for debug output logic
@@ -18,7 +18,7 @@ function logDebugActivity(activity) {
     }
 }
 
-function getRepoRelativeReadmePath(filePath) {
+function getRepoRelativeOutputPath(filePath) {
     const normalized = filePath.replace(/\\/g, '/');
 
     if (!path.isAbsolute(filePath)) {
@@ -37,71 +37,58 @@ function getRepoRelativeReadmePath(filePath) {
     return path.basename(normalized);
 }
 
-// Function to update README.md and push changes
-async function updateReadme(activity) {
+function replaceActivitySection(content, activity) {
+    const startMarker = '<!--START_SECTION:activity-->';
+    const endMarker = '<!--END_SECTION:activity-->';
+    const start = content.indexOf(startMarker);
+    const end = content.indexOf(endMarker);
+    if (start === -1 || end === -1 || start > end) {
+        throw new Error('Section markers not found or invalid in output file.');
+    }
+    const previous = content.substring(start + startMarker.length, end).trim();
+    if (previous.replace(/\s+/g, ' ').trim() === activity.replace(/\s+/g, ' ').trim()) {
+        return null;
+    }
+    return `${content.substring(0, start + startMarker.length)}\n${activity}\n${content.substring(end)}`;
+}
+
+// Reads the output file from the commit that the update builds on, so edits made during the run are kept.
+async function readRemoteFile(octokit, repository, ref) {
+    const { data } = await octokit.rest.repos.getContent({ ...repository, path: getRepoRelativeOutputPath(outputPath), ref });
+    if (data.type !== 'file' || data.encoding !== 'base64') {
+        throw new Error('OUTPUT_PATH must point to a readable file');
+    }
+    return Buffer.from(data.content, 'base64').toString('utf-8');
+}
+
+// Update the requested output file, plus any extra files it needs, and push them as one commit.
+async function updateOutput(activity, extraFiles = []) {
     try {
         if (!activity || activity.trim().length === 0) {
-            warning('⚠️ No activity to update. The README.md will not be changed.');
+            warning('⚠️ No activity to update. The output file will not be changed.');
             return;
         }
 
-        const preview = Boolean(process.env.ACT || dryRun);
-        const octokit = preview ? null : createOctokit(token);
-        const repoPath = getRepoRelativeReadmePath(readmePath);
-        let owner, repo, branch, lastCommitSha, readmeContent;
-
-        if (preview) {
-            readmeContent = fs.readFileSync(readmePath, 'utf-8');
-        } else {
-            ({ owner, repo } = context.repo);
-            branch = context.ref.replace('refs/heads/', '');
-            const { data: refData } = await octokit.rest.git.getRef({
-                owner, repo, ref: `heads/${branch}`
-            });
-            lastCommitSha = refData.object.sha;
-            // Read from the exact parent commit so newer README edits are preserved.
-            const { data: file } = await octokit.rest.repos.getContent({
-                owner, repo, path: repoPath, ref: lastCommitSha
-            });
-            if (Array.isArray(file) || file.type !== 'file' || file.encoding !== 'base64') {
-                throw new Error('README_PATH must point to a readable file');
-            }
-            readmeContent = Buffer.from(file.content, 'base64').toString('utf-8');
-        }
-        const startMarker = '<!--START_SECTION:activity-->';
-        const endMarker = '<!--END_SECTION:activity-->';
-
-        const startIdx = readmeContent.indexOf(startMarker);
-        const endIdx = readmeContent.indexOf(endMarker);
-
-        if (startIdx === -1 || endIdx === -1 || startIdx > endIdx) {
-            setFailed('❌ Section markers not found or invalid in README.md.');
-            return;
-        }
-
-        const currentSection = readmeContent.substring(startIdx + startMarker.length, endIdx).trim();
-        const updatedContent = [
-            readmeContent.substring(0, startIdx + startMarker.length),
-            '\n',
-            activity,
-            '\n',
-            readmeContent.substring(endIdx)
-        ].join('');
-
-        // Don't run if section didn't change
-        if (currentSection.replace(/\s+/g, ' ').trim() === activity.replace(/\s+/g, ' ').trim()) {
-            notice('📄 No changes in README.md, skipping...');
-            if (process.env.ACT || dryRun) {
-                logDebugActivity(activity);
-            }
-            return;
-        }
-
-        // Log debug activity and skip update if ACT or dryRun is enabled
+        // Only show the result if ACT or dryRun is enabled
         if (process.env.ACT || dryRun) {
+            if (outputMode !== 'svg') replaceActivitySection(fs.readFileSync(outputPath, 'utf-8'), activity);
             logDebugActivity(activity);
             return;
         }
+
+        // Use @actions/github to commit and push changes
+        const octokit = createOctokit(token);
+        const { owner, repo } = context.repo;
+        const branch = context.ref.replace('refs/heads/', '');
+
+        // Get the last commit SHA
+        const { data: refData } = await octokit.rest.git.getRef({
+            owner,
+            repo,
+            ref: `heads/${branch}`
+        });
+
+        const lastCommitSha = refData.object.sha;
 
         // Get the tree SHA
         const { data: commitData } = await octokit.rest.git.getCommit({
@@ -112,20 +99,35 @@ async function updateReadme(activity) {
 
         const treeSha = commitData.tree.sha;
 
-        // Create a new tree with the updated README
+        const content = outputMode === 'svg'
+            ? activity
+            : replaceActivitySection(await readRemoteFile(octokit, { owner, repo }, lastCommitSha), activity);
+        const files = content === null ? extraFiles : [...extraFiles, { path: outputPath, content }];
+        if (files.length === 0) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
+
+        // Create a new tree with the updated output.
         const { data: newTree } = await octokit.rest.git.createTree({
             owner,
             repo,
             base_tree: treeSha,
-            tree: [{
-                path: repoPath,
+            tree: files.map((file) => ({
+                path: getRepoRelativeOutputPath(file.path),
                 mode: '100644',
                 type: 'blob',
-                content: updatedContent
-            }]
+                content: file.content
+            }))
         });
 
-        notice('✅ README.md updated successfully!');
+        // The same tree means that every file already has this content.
+        if (newTree.sha === treeSha) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
+
+        notice('✅ Output generated successfully!');
 
         // Create a new commit with the author set to github-actions[bot]
         const { data: newCommit } = await octokit.rest.git.createCommit({
@@ -154,10 +156,10 @@ async function updateReadme(activity) {
         const commitUrl = `https://github.com/${owner}/${repo}/commit/${newCommit.sha}`;
         notice(`✅ Changes pushed to the repository! Commit: ${commitUrl}`);
     } catch (error) {
-        setFailed(`❌ Error updating README.md: ${error.message}`);
+        setFailed(`❌ Error updating output: ${error.message}`);
     }
 }
 
 export {
-    updateReadme,
+    updateOutput,
 };

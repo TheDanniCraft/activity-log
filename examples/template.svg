@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 160" role="img">
+<title>{title}</title>
+{styles}
+<g class="tilt">
+<rect class="card" x="16" y="18" width="808" height="{height-36}" rx="{radius}"/>
+<text class="title" x="42" y="62">{title}</text>
+<!--ROW y=82 height=46-->
+<path class="rule" d="M42 82H798"/>
+<text class="event" x="42" y="111">{event:46}</text>
+<text class="repo" x="798" y="111" text-anchor="end">{repo:38}</text>
+<!--/ROW-->
+</g>
+</svg>

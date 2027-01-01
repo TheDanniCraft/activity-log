@@ -38954,9 +38954,64 @@ exports.visitAsync = visitAsync;
 /******/ /* webpack/runtime/asset-relocator-loader */
 /******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = decodeURIComponent(new URL('.', import.meta.url).pathname).slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
 /******/ 
+/******/ /* webpack/runtime/define property getters */
+/******/ (() => {
+/******/ 	// define getter functions for harmony exports
+/******/ 	__nccwpck_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__nccwpck_require__.o(definition, key) && !__nccwpck_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ })();
+/******/ 
+/******/ /* webpack/runtime/hasOwnProperty shorthand */
+/******/ (() => {
+/******/ 	__nccwpck_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ })();
+/******/ 
+/******/ /* webpack/runtime/make namespace object */
+/******/ (() => {
+/******/ 	// define __esModule on exports
+/******/ 	__nccwpck_require__.r = (exports) => {
+/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 		}
+/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 	};
+/******/ })();
+/******/ 
 /************************************************************************/
 var __webpack_exports__ = {};
 
+// NAMESPACE OBJECT: ./src/config.js
+var config_namespaceObject = {};
+__nccwpck_require__.r(config_namespaceObject);
+__nccwpck_require__.d(config_namespaceObject, {
+  cardPath: () => (cardPath),
+  commitMessage: () => (commitMessage),
+  dryRun: () => (dryRun),
+  eventEmojiMap: () => (eventEmojiMap),
+  eventLimit: () => (eventLimit),
+  eventTemplate: () => (eventTemplate),
+  groupEvents: () => (groupEvents),
+  hideDetailsOnPrivateRepos: () => (hideDetailsOnPrivateRepos),
+  hidePrivateRepoActivity: () => (hidePrivateRepoActivity),
+  ignoreEvents: () => (ignoreEvents),
+  outputMode: () => (outputMode),
+  outputPath: () => (outputPath),
+  style: () => (style),
+  svgCss: () => (svgCss),
+  svgStyle: () => (svgStyle),
+  svgTemplate: () => (svgTemplate),
+  svgTemplatePhone: () => (svgTemplatePhone),
+  token: () => (token),
+  username: () => (username)
+});
+
+;// CONCATENATED MODULE: external "fs"
+const external_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("fs");
 ;// CONCATENATED MODULE: external "os"
 const external_os_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("os");
 ;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/utils.js
@@ -39089,8 +39144,6 @@ function escapeProperty(s) {
 //# sourceMappingURL=command.js.map
 ;// CONCATENATED MODULE: external "crypto"
 const external_crypto_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("crypto");
-;// CONCATENATED MODULE: external "fs"
-const external_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("fs");
 ;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/file-command.js
 // For internal use, subject to change.
 // We use any as a valid input type
@@ -41904,7 +41957,144 @@ function getIDToken(aud) {
 //# sourceMappingURL=core.js.map
 // EXTERNAL MODULE: ./node_modules/yaml/dist/index.js
 var dist = __nccwpck_require__(8815);
+;// CONCATENATED MODULE: ./src/utils/cardTemplates.js
+// The built-in drawings. They use the same format as a custom SVG_TEMPLATE.
+const WIDE_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 160" role="img">
+<title>{title}</title>
+{styles}
+<g class="tilt">
+<rect class="card" x="16" y="18" width="808" height="{height-36}" rx="{radius}"/>
+<text class="title" x="42" y="62">{title}</text>
+<!--ROW y=82 height=46-->
+<path class="rule" d="M42 82H798"/>
+<text class="event" x="42" y="111">{event:46}</text>
+<text class="repo" x="798" y="111" text-anchor="end">{repo:38}</text>
+<!--/ROW-->
+</g>
+</svg>
+`;
+
+const PHONE_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 160" role="img">
+<title>{title}</title>
+{styles}
+<g class="tilt">
+<rect class="card" x="8" y="10" width="324" height="{height-20}" rx="{radius}"/>
+<text class="title" x="26" y="48">{title}</text>
+<!--ROW y=66 height=62-->
+<path class="rule" d="M26 66H314"/>
+<text class="event" x="26" y="92">{event:32}</text>
+<text class="repo" x="26" y="114">{repo:36}</text>
+<!--/ROW-->
+</g>
+</svg>
+`;
+
+;// CONCATENATED MODULE: ./src/utils/svg.js
+
+
+const LIGHT = { background: '#ffffff', text: '#24292f', muted: '#59636e', border: '#d0d7de' };
+const DARK = { background: '#0d1117', text: '#e6edf3', muted: '#9198a1', border: '#3d444d' };
+// `accent` has no default, so the newest event only stands out when someone asks for it.
+const SVG_COLORS = [...Object.keys(LIGHT), 'accent'];
+
+function escapeXml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
+    })[character]);
+}
+
+function plainText(value) {
+    return value.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`([^`]+)`/g, '$1');
+}
+
+const colorRules = colors => [
+    colors.text && `text { fill: ${colors.text}; }`,
+    colors.muted && `.repo { fill: ${colors.muted}; }`,
+    colors.background && `.card { fill: ${colors.background}; }`,
+    colors.border && `.card, .rule { stroke: ${colors.border}; }`,
+    colors.accent && `.newest .event { fill: ${colors.accent}; }`
+].filter(Boolean).join(' ');
+
+// A color set at the top level counts for both modes, `dark` only for dark mode.
+function stylesheet(style, css) {
+    const pick = colors => Object.fromEntries(SVG_COLORS.filter(key => colors?.[key]).map(key => [key, colors[key]]));
+    const own = pick(style);
+    return `<style>
+text { font: 16px system-ui, -apple-system, "Segoe UI", sans-serif; } .title { font-size: 22px; font-weight: 700; } .event { font-weight: 600; } .repo { font-size: 15px; }
+.card, .rule { stroke-width: 2; } .tilt { transform: rotate(${style.rotate || 0}deg); transform-box: fill-box; transform-origin: center; }
+${colorRules({ ...LIGHT, ...own })}
+@media (prefers-color-scheme: dark) { ${colorRules({ ...DARK, ...own, ...pick(style.dark) })} }${css ? `\n${css.replace(/&/g, '&amp;')}` : ''}
+</style>`;
+}
+
+// A template is a normal SVG for one entry. Its ROW part is repeated for every entry.
+function parseTemplate(source) {
+    const open = source.match(/<svg\b[^>]*>/);
+    const size = open?.[0].match(/\sviewBox="0 0 (\d+) (\d+)"/);
+    if (!size) throw new Error('needs an <svg> with a viewBox such as "0 0 840 160" in whole numbers');
+    const parts = source.match(/^([\s\S]*?)<!--ROW y=(\d+) height=(\d+)-->([\s\S]*?)<!--\/ROW-->([\s\S]*)$/);
+    if (!parts) throw new Error('needs one row between <!--ROW y=82 height=46--> and <!--/ROW-->');
+    const [, before, top, rowHeight, row, after] = parts;
+    const template = { before, row, after, width: Number(size[1]), height: Number(size[2]), top: Number(top), rowHeight: Number(rowHeight) };
+    if (!template.rowHeight || template.top + template.rowHeight > template.height) {
+        throw new Error('has a row that is empty or lies outside of its viewBox');
+    }
+    return template;
+}
+
+function shorten(value, length) {
+    const characters = Array.from(value);
+    return length && characters.length > length ? `${characters.slice(0, length - 1).join('').trimEnd()}…` : value;
+}
+
+// Fills {name}, {name:20} for at most 20 characters and {height-20} for sums with the height.
+function fill(source, values) {
+    return source
+        .replace(/\{height(?:([+-])(\d+))?\}/g, (_, sign, number) => values.height + (number ? Number(sign + number) : 0))
+        .replace(/\{(\w+)(?::(\d+))?\}/g, (match, name, length) => !Object.hasOwn(values, name) ? match
+            : name === 'styles' ? values.styles : escapeXml(shorten(String(values[name] ?? ''), Number(length))));
+}
+
+const rowValues = (row, index) => ({
+    ...row.data, index: index + 1, event: row.event ?? '', repo: row.repo, date: row.date,
+    description: plainText(row.description), url: row.url ?? ''
+});
+
+// Returns the whole card and the same card cut into a header, one strip per entry and a footer.
+function renderCard(rows, { svgStyle = {}, svgCss = '', svgTemplate } = {}, template = parseTemplate(svgTemplate || WIDE_TEMPLATE)) {
+    const { width, top, rowHeight } = template;
+    const height = template.height + (rows.length - 1) * rowHeight;
+    const shared = { height, title: svgStyle.title || 'Recent activity', radius: svgStyle.radius ?? 12, styles: stylesheet(svgStyle, svgCss) };
+    const drawing = [
+        fill(template.before, shared),
+        ...rows.map((row, index) => `<g class="row${index ? '' : ' newest'}" transform="translate(0 ${index * rowHeight})">${fill(template.row, { ...shared, ...rowValues(row, index) })}</g>\n`),
+        fill(template.after, shared)
+    ].join('');
+    const crop = (from, to) => drawing.replace(/<svg\b[^>]*>/, tag => tag
+        .replace(/\s(?:width|height|viewBox)="[^"]*"/g, '')
+        .replace('<svg', `<svg width="${width}" height="${to - from}" viewBox="0 ${from} ${width} ${to - from}"`));
+    const cuts = [0, ...rows.map((_, index) => top + index * rowHeight), top + rows.length * rowHeight, height];
+    const names = ['top', ...rows.map((_, index) => String(index + 1)), 'bottom'];
+    const strips = names.map((name, index) => ({ name, from: cuts[index], to: cuts[index + 1] }))
+        .filter(({ from, to }) => to > from)
+        .map(({ name, from, to }) => ({ name, content: crop(from, to) }));
+    return { full: crop(0, height), strips };
+}
+
+// Every file of the clickable card. Without an own template there is also a version for phones.
+function renderCardFiles(rows, options = {}) {
+    if (!rows.length) return [];
+    const folder = options.cardPath || 'activity-log';
+    const phone = options.svgTemplatePhone || (!options.svgTemplate && PHONE_TEMPLATE);
+    return [
+        ...renderCard(rows, options).strips.map(({ name, content }) => ({ name, path: `${folder}/${name}.svg`, content })),
+        ...(phone ? renderCard(rows, options, parseTemplate(phone)).strips.map(({ name, content }) => ({ name, phone: true, path: `${folder}/${name}-phone.svg`, content })) : [])
+    ];
+}
+
 ;// CONCATENATED MODULE: ./src/config.js
+
+
 
 
 
@@ -41949,10 +42139,10 @@ function processEventLimit(value) {
 }
 
 function processStyle(value) {
-    const style = value.toUpperCase();
+    const style = value.trim().toUpperCase();
 
-    if (style !== "MARKDOWN" && style !== "HTML") {
-        setFailed('❌ OUTPUT_STYLE is not MARKDOWN or HTML');
+    if (!["MARKDOWN", "HTML", "SVG"].includes(style)) {
+        setFailed('❌ OUTPUT_STYLE must be MARKDOWN, HTML or SVG');
         process.exit(1);
     }
 
@@ -42071,6 +42261,99 @@ function processEventEmojiMap(value) {
     return map;
 }
 
+function fail(message) {
+    setFailed(`❌ ${message}`);
+    process.exit(1);
+}
+
+function processOutputMode(value, outputStyle) {
+    const mode = (value || 'list').trim().toLowerCase();
+    if (!['list', 'table', 'svg', 'card'].includes(mode)) {
+        fail('OUTPUT_MODE must be list, table, svg or card');
+    }
+    if (outputStyle !== 'SVG') return mode;
+    if (['table', 'card'].includes(mode)) {
+        fail(`OUTPUT_STYLE SVG cannot be combined with OUTPUT_MODE ${mode}`);
+    }
+    return 'svg';
+}
+
+function processOutputPath(value, mode) {
+    const path = value || (mode === 'svg' ? 'activity-log.svg' : 'README.md');
+    if ((mode === 'svg') !== /\.svg$/i.test(path)) {
+        fail('OUTPUT_PATH must end in .svg for OUTPUT_MODE svg and must not end in .svg for everything else');
+    }
+    return path;
+}
+
+function processCardPath(value) {
+    const path = (value || 'activity-log').trim().replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
+    if (!path || /^\/|^[a-z]:/i.test(path) || path.split('/').some((part) => ['', '.', '..'].includes(part))) {
+        fail('CARD_PATH must be a folder inside the repository');
+    }
+    return path;
+}
+
+// Colors end up in a stylesheet, so only plain CSS colors are allowed.
+function processSvgColors(values, name) {
+    return Object.fromEntries(SVG_COLORS.filter((key) => values[key] !== undefined).map((key) => {
+        const color = String(values[key]).trim();
+        if (!/^(#[\da-f]{3,8}|[a-z]+|(rgb|hsl)a?\([\d\s.,%/]+\))$/i.test(color)) {
+            fail(`${name}.${key} must be a CSS color, for example "#ffcb2e"`);
+        }
+        return [key, color];
+    }));
+}
+
+function processSvgStyle(value) {
+    if (!value || value.trim() === '') return {};
+    let input;
+    try {
+        input = (0,dist/* parse */.qg)(value);
+    } catch (error) {
+        fail(`Failed to parse SVG_STYLE YAML: ${error.message}`);
+    }
+    const isMap = (entry) => entry && typeof entry === 'object' && !Array.isArray(entry);
+    if (!isMap(input) || (input.dark !== undefined && !isMap(input.dark))) {
+        fail('SVG_STYLE and SVG_STYLE.dark must be YAML objects');
+    }
+
+    const numbers = { radius: [0, 100], rotate: [-2, 2] };
+    const unknown = [
+        ...Object.keys(input).filter((key) => ![...SVG_COLORS, ...Object.keys(numbers), 'title', 'dark'].includes(key)),
+        ...Object.keys(input.dark || {}).filter((key) => !SVG_COLORS.includes(key)).map((key) => `dark.${key}`)
+    ];
+    if (unknown.length) fail(`SVG_STYLE does not know ${unknown.join(', ')}`);
+
+    const result = processSvgColors(input, 'SVG_STYLE');
+    if (input.title !== undefined) result.title = String(input.title);
+    if (input.dark) result.dark = processSvgColors(input.dark, 'SVG_STYLE.dark');
+    for (const [key, [min, max]] of Object.entries(numbers)) {
+        if (input[key] === undefined) continue;
+        if (typeof input[key] !== 'number' || !(input[key] >= min && input[key] <= max)) {
+            fail(`SVG_STYLE.${key} must be a number from ${min} to ${max}`);
+        }
+        result[key] = input[key];
+    }
+    return result;
+}
+
+function processSvgCss(value) {
+    if (value.includes('<')) fail('SVG_CSS cannot contain "<"');
+    return value.trim();
+}
+
+function processSvgTemplate(value, inputName) {
+    if (!value) return '';
+    try {
+        const template = (0,external_fs_namespaceObject.readFileSync)(value, 'utf-8');
+        parseTemplate(template);
+        return template;
+    } catch (error) {
+        fail(`${inputName} ${error.code === 'ENOENT' ? `was not found at ${value}` : error.message}`);
+    }
+}
+
 // Load inputs from GitHub Actions
 const username = getInput('GITHUB_USERNAME', { required: true });
 const token = getInput('GITHUB_TOKEN', { required: true });
@@ -42078,7 +42361,15 @@ const eventLimit = processEventLimit(getInput('EVENT_LIMIT'));
 const style = processStyle(getInput('OUTPUT_STYLE'));
 const ignoreEvents = processIgnoreEvents(getInput('IGNORE_EVENTS'));
 const hideDetailsOnPrivateRepos = processBooleanInput(getInput('HIDE_DETAILS_ON_PRIVATE_REPOS'), 'HIDE_DETAILS_ON_PRIVATE_REPOS');
-const readmePath = getInput('README_PATH');
+const hidePrivateRepoActivity = processBooleanInput(getInput('HIDE_PRIVATE_REPO_ACTIVITY'), 'HIDE_PRIVATE_REPO_ACTIVITY');
+const groupEvents = processBooleanInput(getInput('GROUP_EVENTS'), 'GROUP_EVENTS');
+const outputMode = processOutputMode(getInput('OUTPUT_MODE'), style);
+const outputPath = processOutputPath(getInput('OUTPUT_PATH') || getInput('README_PATH'), outputMode);
+const cardPath = processCardPath(getInput('CARD_PATH'));
+const svgStyle = processSvgStyle(getInput('SVG_STYLE'));
+const svgCss = processSvgCss(getInput('SVG_CSS'));
+const svgTemplate = processSvgTemplate(getInput('SVG_TEMPLATE'), 'SVG_TEMPLATE');
+const svgTemplatePhone = processSvgTemplate(getInput('SVG_TEMPLATE_PHONE'), 'SVG_TEMPLATE_PHONE');
 const commitMessage = getInput('COMMIT_MESSAGE');
 const eventEmojiMap = processEventEmojiMap(getInput('EVENT_EMOJI_MAP'));
 const eventTemplate = processEventTemplate(getInput('EVENT_TEMPLATE'));
@@ -42087,9 +42378,7 @@ const dryRun = processBooleanInput(getInput('DRY_RUN'), 'DRY_RUN');
 
 
 ;// CONCATENATED MODULE: ./src/utils/eventDescriptions.js
-
-
-const eventDescriptions = {
+const createEventDescriptions = (eventEmojiMap) => ({
     'PushEvent': ({ repo, isPrivate, payload }) => {
         const commitSha = payload.head;
         return isPrivate
@@ -42334,9 +42623,9 @@ const eventDescriptions = {
 
         return description;
     },
-};
+});
 
-/* harmony default export */ const utils_eventDescriptions = (eventDescriptions);
+/* harmony default export */ const eventDescriptions = (createEventDescriptions);
 
 ;// CONCATENATED MODULE: ./src/utils/templateEngine.js
 function escapeRegExp(input) {
@@ -42346,6 +42635,7 @@ function escapeRegExp(input) {
 function getTemplatePlaceholders(data) {
     return {
         '{emoji}': data.emoji || '',
+        '{count}': String(data.count || 1),
         '{event_type}': data.event_type || '',
         '{action}': data.action || '',
         '{verb}': data.verb || '',
@@ -42392,7 +42682,7 @@ function applyTemplate(template, data) {
     return normalizeRenderedTemplate(rendered);
 }
 
-function getEventVerb(type, payload = {}) {
+function getEventVerb(type) {
     const verbByType = {
         PushEvent: 'in',
         CreateEvent: 'in',
@@ -42729,9 +43019,8 @@ function extractEventData(event, eventEmojiMap, hideDetailsOnPrivateRepos = fals
     const isPrivate = !event.public;
     const payload = event.payload;
     const rawAction = getEventAction(type, payload);
-    const action = toSentenceAction(getDisplayAction(type, rawAction));
     const emoji = getEventEmoji(type, rawAction, eventEmojiMap, payload);
-    const verb = getEventVerb(type, payload);
+    const verb = getEventVerb(type);
     const subject = getEventSubject(type, payload);
 
     const repoName = isPrivate ? 'a private repository' : repo.name;
@@ -42740,9 +43029,11 @@ function extractEventData(event, eventEmojiMap, hideDetailsOnPrivateRepos = fals
     const number = getEventNumber(payload, isPrivate);
     const url = getEventUrl(type, payload, repo.name, isPrivate);
     const ref = getEventRef(type, payload, isPrivate, hideDetailsOnPrivateRepos);
+    const action = toSentenceAction(type === 'PushEvent' && !ref ? 'committed' : getDisplayAction(type, rawAction));
 
     return {
         emoji,
+        count: event.count || 1,
         event_type: type,
         action,
         verb,
@@ -42759,6 +43050,60 @@ function extractEventData(event, eventEmojiMap, hideDetailsOnPrivateRepos = fals
 
 
 
+
+;// CONCATENATED MODULE: ./src/utils/activityRows.js
+
+
+
+
+function buildActivityRows(events, { eventEmojiMap, eventTemplate, hideDetailsOnPrivateRepos = false }) {
+    const descriptions = eventDescriptions(eventEmojiMap);
+    return events.map(event => {
+        const { type, repo, payload } = event;
+        const isPrivate = !event.public;
+        const pr = payload.pull_request || {};
+        const action = pr.merged ? 'merged' : payload.action;
+        const data = extractEventData(event, eventEmojiMap, hideDetailsOnPrivateRepos);
+        let description = applyTemplate(eventTemplate, data);
+        if (!description) {
+            const formatter = typeof descriptions[type] === 'function' ? descriptions[type] : descriptions[type]?.[action];
+            if (formatter) {
+                description = formatter({ repo, isPrivate, pr, payload, hideDetailsOnPrivateRepos });
+            } else {
+                warning(`Unknown event type or action: ${type}/${action || ''}`);
+                description = `Unknown event in ${data.repo}`;
+            }
+        }
+        // The short form without the repository, for pictures that show it separately.
+        const summary = [data.emoji, data.action, data.subject, data.ref, data.number].filter(Boolean).join(' ') + (event.count > 1 ? ` (${event.count}×)` : '');
+        if (event.count > 1 && !eventTemplate?.includes('{count}')) description += ` (${event.count}×)`;
+        return { data, event: summary, description, date: data.date, type: data.event_type, repo: data.repo, repoUrl: data.repo_url, url: data.url };
+    });
+}
+
+;// CONCATENATED MODULE: ./src/utils/groupEvents.js
+function groupActivityEvents(events) {
+    const groups = new Map();
+    const result = [];
+    const seen = new Set();
+    for (const event of events) {
+        if (event.id && seen.has(event.id)) continue;
+        if (event.id) seen.add(event.id);
+        // Pushes share a destination; other events retain their individual subjects and links.
+        const key = event.type === 'PushEvent'
+            ? JSON.stringify([event.type, event.repo.name, event.payload.ref, event.actor?.login, event.public])
+            : null;
+        const previous = key && groups.get(key);
+        if (previous) {
+            previous.count++;
+        } else {
+            const group = { ...event, count: 1 };
+            result.push(group);
+            if (key) groups.set(key, group);
+        }
+    }
+    return result;
+}
 
 ;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/context.js
 
@@ -47172,7 +47517,7 @@ async function fetchAllStarredRepos() {
             starredRepos = starredRepos.concat(pageStarredRepos);
             page++;
         } catch (error) {
-            throw new Error(`Error fetching starred repositories: ${error.message}`);
+            throw new Error(`Error fetching starred repositories: ${error.message}`, { cause: error });
         }
     }
 
@@ -47234,17 +47579,16 @@ async function isTriggeredByGitHubActions(event) {
     }
 }
 
-// Helper function to encode URLs
-function encodeHTML(str) {
-    return str
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
-}
-
 // Function to fetch all events with pagination and apply filtering
 async function fetchEvents(page) {
     try {
-        const { data: events } = await octokit.rest.activity.listEventsForAuthenticatedUser({
+        // When private activity is hidden, use the public-only timeline so private
+        // events don't use up GitHub's 300-event window.
+        const listEvents = hidePrivateRepoActivity
+            ? octokit.rest.activity.listPublicEventsForUser
+            : octokit.rest.activity.listEventsForAuthenticatedUser;
+
+        const { data: events } = await listEvents({
             username: username,
             per_page: 100,
             page
@@ -47257,34 +47601,36 @@ async function fetchEvents(page) {
 
         return events;
     } catch (error) {
-        throw new Error(`Error fetching events: ${error.message}`);
+        throw new Error(`Error fetching events: ${error.message}`, { cause: error });
     }
 }
 
 // Function to fetch and filter events
-async function fetchAndFilterEvents() {
+async function fetchActivityRows() {
     const { starredRepoNames } = await fetchAllStarredRepos();
     let page = 1;
     let allEvents = await fetchEvents(page);
 
     let filteredEvents = [];
 
-    while (filteredEvents.length < eventLimit) {
+    while (groupEvents || filteredEvents.length < eventLimit) {
+        // Tell stars apart first, so that IGNORE_EVENTS sees the type that is displayed.
         const candidates = allEvents
             .map((event) => event.type === 'WatchEvent' && starredRepoNames.has(event.repo.name)
                 ? { ...event, type: 'StarEvent' }
                 : event)
-            .filter((event) => !ignoreEvents.includes(event.type));
+            .filter((event) =>
+                !ignoreEvents.includes(event.type) &&
+                !(hidePrivateRepoActivity && event.public === false)
+            );
 
         const keepFlags = await Promise.all(
             candidates.map(async (event) => !(await isTriggeredByGitHubActions(event)))
         );
 
-        filteredEvents = candidates
-            .filter((_, i) => keepFlags[i])
-            .slice(0, eventLimit);
+        filteredEvents = candidates.filter((_, i) => keepFlags[i]);
 
-        if (filteredEvents.length < eventLimit) {
+        if (groupEvents || filteredEvents.length < eventLimit) {
             page++;
             if (page > 3) {
                 warning(`Due to GitHub limitations, only the last ${allEvents.length} events (${filteredEvents.length} after filtering) will be displayed.`);
@@ -47299,61 +47645,69 @@ async function fetchAndFilterEvents() {
         }
     }
 
-    filteredEvents = filteredEvents.slice(0, eventLimit);
+    filteredEvents = (groupEvents ? groupActivityEvents(filteredEvents) : filteredEvents).slice(0, eventLimit);
 
     const fetchedEventCount = filteredEvents.length;
     const totalFetchedEvents = allEvents.length;
 
     if (fetchedEventCount < eventLimit) {
-        warning(`Only ${fetchedEventCount} events met the criteria. ${totalFetchedEvents - fetchedEventCount} events were skipped due to filters.`);
+        warning(`Only ${fetchedEventCount} activity rows are available from ${totalFetchedEvents} fetched events after filtering and grouping.`);
     }
 
-    if (filteredEvents.length === 0) return '';
-
-    // Generate ordered list of events with descriptions
-    const listItems = filteredEvents.map((event, index) => {
-        const type = event.type;
-        const repo = event.repo;
-        const isPrivate = !event.public;
-        const action = event.payload.pull_request
-            ? (event.payload.pull_request.merged ? 'merged' : event.payload.action)
-            : event.payload.action;
-
-        const pr = event.payload.pull_request || {};
-        const payload = event.payload;
-
-        let description = null;
-
-        if (eventTemplate) {
-            const eventData = extractEventData(event, eventEmojiMap, hideDetailsOnPrivateRepos);
-            description = applyTemplate(eventTemplate, eventData);
-        }
-
-        if (!description) {
-            if (!utils_eventDescriptions[type]) {
-                warning(`Unknown event type: ${type}`);
-                description = `Unknown event in ${repo.name}`;
-            } else if (typeof utils_eventDescriptions[type] === 'function') {
-                description = utils_eventDescriptions[type]({ repo, isPrivate, pr, payload, hideDetailsOnPrivateRepos: hideDetailsOnPrivateRepos });
-            } else if (utils_eventDescriptions[type][action]) {
-                description = utils_eventDescriptions[type][action]({ repo, pr, isPrivate, payload, hideDetailsOnPrivateRepos: hideDetailsOnPrivateRepos });
-            } else {
-                warning(`Unknown action "${action}" for event type "${type}"`);
-                description = `Unknown ${type} action in ${repo.name}`;
-            }
-        }
-
-        return style === 'MARKDOWN'
-            ? `${index + 1}. ${description}`
-            : `<li>${encodeHTML(description)}</li>`;
-    });
-
-    return style === 'MARKDOWN'
-        ? listItems.join('\n')
-        : `<ol>\n${listItems.join('\n')}\n</ol>`;
+    return buildActivityRows(filteredEvents, { eventEmojiMap: eventEmojiMap, eventTemplate: eventTemplate, hideDetailsOnPrivateRepos: hideDetailsOnPrivateRepos });
 }
 
 
+
+;// CONCATENATED MODULE: ./src/utils/formatActivity.js
+
+
+
+function htmlText(value) {
+    return escapeXml(value)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$1</a>');
+}
+
+function tableCell(value) {
+    return value.replace(/\|/g, '&#124;').replace(/\r?\n/g, '<br>');
+}
+
+// The strips of the card without spaces in between, so that they look like one picture.
+function linkedCard(rows, options) {
+    const files = renderCardFiles(rows, options);
+    const folder = external_path_namespaceObject.posix.dirname(options.outputPath || 'README.md');
+    const source = (file) => external_path_namespaceObject.posix.relative(folder, file.path).split('/').map(encodeURIComponent).join('/');
+    const strips = files.filter((file) => !file.phone).map((file) => {
+        const phone = files.find((other) => other.phone && other.name === file.name);
+        const row = rows[Number(file.name) - 1];
+        const alt = row ? `${plainText(row.description)}, ${row.date}` : '';
+        const image = `<img src="${source(file)}" alt="${escapeXml(alt)}" align="top">`;
+        const picture = phone ? `<picture><source media="(max-width: 767px)" srcset="${source(phone)}">${image}</picture>` : image;
+        return row?.url ? `<a href="${escapeXml(row.url)}">${picture}</a>` : picture;
+    });
+    return `<p align="center">${strips.join('<br>')}</p>`;
+}
+
+function formatActivity(rows, options = {}) {
+    // Nothing to show: the caller keeps what is already there.
+    if (!rows.length) return '';
+    const { style = 'MARKDOWN', outputMode = 'list' } = options;
+    if (outputMode === 'svg') return renderCard(rows, options).full;
+    if (outputMode === 'card') return linkedCard(rows, options);
+    if (outputMode === 'table') {
+        const headers = ['Date', 'Event', 'Repository', 'Description'];
+        const cells = rows.map(row => [row.date, row.type, row.repoUrl ? `[${row.repo}](${row.repoUrl})` : row.repo, row.description]);
+        if (style === 'HTML') {
+            return `<table>\n<thead><tr>${headers.map(label => `<th>${label}</th>`).join('')}</tr></thead>\n<tbody>\n${cells.map(row => `<tr>${row.map(cell => `<td>${htmlText(cell)}</td>`).join('')}</tr>`).join('\n')}\n</tbody>\n</table>`;
+        }
+        return [`| ${headers.join(' | ')} |`, '| --- | --- | --- | --- |', ...cells.map(row => `| ${row.map(tableCell).join(' | ')} |`)].join('\n');
+    }
+    const items = rows.map((row, index) => style === 'HTML'
+        ? `<li>${htmlText(row.description)}</li>`
+        : `${index + 1}. ${row.description}`);
+    return style === 'HTML' ? `<ol>\n${items.join('\n')}\n</ol>` : items.join('\n');
+}
 
 ;// CONCATENATED MODULE: ./src/utils/file.js
 
@@ -47376,7 +47730,7 @@ function logDebugActivity(activity) {
     }
 }
 
-function getRepoRelativeReadmePath(filePath) {
+function getRepoRelativeOutputPath(filePath) {
     const normalized = filePath.replace(/\\/g, '/');
 
     if (!external_path_namespaceObject.isAbsolute(filePath)) {
@@ -47395,71 +47749,58 @@ function getRepoRelativeReadmePath(filePath) {
     return external_path_namespaceObject.basename(normalized);
 }
 
-// Function to update README.md and push changes
-async function updateReadme(activity) {
+function replaceActivitySection(content, activity) {
+    const startMarker = '<!--START_SECTION:activity-->';
+    const endMarker = '<!--END_SECTION:activity-->';
+    const start = content.indexOf(startMarker);
+    const end = content.indexOf(endMarker);
+    if (start === -1 || end === -1 || start > end) {
+        throw new Error('Section markers not found or invalid in output file.');
+    }
+    const previous = content.substring(start + startMarker.length, end).trim();
+    if (previous.replace(/\s+/g, ' ').trim() === activity.replace(/\s+/g, ' ').trim()) {
+        return null;
+    }
+    return `${content.substring(0, start + startMarker.length)}\n${activity}\n${content.substring(end)}`;
+}
+
+// Reads the output file from the commit that the update builds on, so edits made during the run are kept.
+async function readRemoteFile(octokit, repository, ref) {
+    const { data } = await octokit.rest.repos.getContent({ ...repository, path: getRepoRelativeOutputPath(outputPath), ref });
+    if (data.type !== 'file' || data.encoding !== 'base64') {
+        throw new Error('OUTPUT_PATH must point to a readable file');
+    }
+    return Buffer.from(data.content, 'base64').toString('utf-8');
+}
+
+// Update the requested output file, plus any extra files it needs, and push them as one commit.
+async function updateOutput(activity, extraFiles = []) {
     try {
         if (!activity || activity.trim().length === 0) {
-            warning('⚠️ No activity to update. The README.md will not be changed.');
+            warning('⚠️ No activity to update. The output file will not be changed.');
             return;
         }
 
-        const preview = Boolean(process.env.ACT || dryRun);
-        const octokit = preview ? null : createOctokit(token);
-        const repoPath = getRepoRelativeReadmePath(readmePath);
-        let owner, repo, branch, lastCommitSha, readmeContent;
-
-        if (preview) {
-            readmeContent = external_fs_namespaceObject.readFileSync(readmePath, 'utf-8');
-        } else {
-            ({ owner, repo } = github_context.repo);
-            branch = github_context.ref.replace('refs/heads/', '');
-            const { data: refData } = await octokit.rest.git.getRef({
-                owner, repo, ref: `heads/${branch}`
-            });
-            lastCommitSha = refData.object.sha;
-            // Read from the exact parent commit so newer README edits are preserved.
-            const { data: file } = await octokit.rest.repos.getContent({
-                owner, repo, path: repoPath, ref: lastCommitSha
-            });
-            if (Array.isArray(file) || file.type !== 'file' || file.encoding !== 'base64') {
-                throw new Error('README_PATH must point to a readable file');
-            }
-            readmeContent = Buffer.from(file.content, 'base64').toString('utf-8');
-        }
-        const startMarker = '<!--START_SECTION:activity-->';
-        const endMarker = '<!--END_SECTION:activity-->';
-
-        const startIdx = readmeContent.indexOf(startMarker);
-        const endIdx = readmeContent.indexOf(endMarker);
-
-        if (startIdx === -1 || endIdx === -1 || startIdx > endIdx) {
-            setFailed('❌ Section markers not found or invalid in README.md.');
-            return;
-        }
-
-        const currentSection = readmeContent.substring(startIdx + startMarker.length, endIdx).trim();
-        const updatedContent = [
-            readmeContent.substring(0, startIdx + startMarker.length),
-            '\n',
-            activity,
-            '\n',
-            readmeContent.substring(endIdx)
-        ].join('');
-
-        // Don't run if section didn't change
-        if (currentSection.replace(/\s+/g, ' ').trim() === activity.replace(/\s+/g, ' ').trim()) {
-            notice('📄 No changes in README.md, skipping...');
-            if (process.env.ACT || dryRun) {
-                logDebugActivity(activity);
-            }
-            return;
-        }
-
-        // Log debug activity and skip update if ACT or dryRun is enabled
+        // Only show the result if ACT or dryRun is enabled
         if (process.env.ACT || dryRun) {
+            if (outputMode !== 'svg') replaceActivitySection(external_fs_namespaceObject.readFileSync(outputPath, 'utf-8'), activity);
             logDebugActivity(activity);
             return;
         }
+
+        // Use @actions/github to commit and push changes
+        const octokit = createOctokit(token);
+        const { owner, repo } = github_context.repo;
+        const branch = github_context.ref.replace('refs/heads/', '');
+
+        // Get the last commit SHA
+        const { data: refData } = await octokit.rest.git.getRef({
+            owner,
+            repo,
+            ref: `heads/${branch}`
+        });
+
+        const lastCommitSha = refData.object.sha;
 
         // Get the tree SHA
         const { data: commitData } = await octokit.rest.git.getCommit({
@@ -47470,20 +47811,35 @@ async function updateReadme(activity) {
 
         const treeSha = commitData.tree.sha;
 
-        // Create a new tree with the updated README
+        const content = outputMode === 'svg'
+            ? activity
+            : replaceActivitySection(await readRemoteFile(octokit, { owner, repo }, lastCommitSha), activity);
+        const files = content === null ? extraFiles : [...extraFiles, { path: outputPath, content }];
+        if (files.length === 0) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
+
+        // Create a new tree with the updated output.
         const { data: newTree } = await octokit.rest.git.createTree({
             owner,
             repo,
             base_tree: treeSha,
-            tree: [{
-                path: repoPath,
+            tree: files.map((file) => ({
+                path: getRepoRelativeOutputPath(file.path),
                 mode: '100644',
                 type: 'blob',
-                content: updatedContent
-            }]
+                content: file.content
+            }))
         });
 
-        notice('✅ README.md updated successfully!');
+        // The same tree means that every file already has this content.
+        if (newTree.sha === treeSha) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
+
+        notice('✅ Output generated successfully!');
 
         // Create a new commit with the author set to github-actions[bot]
         const { data: newCommit } = await octokit.rest.git.createCommit({
@@ -47512,13 +47868,15 @@ async function updateReadme(activity) {
         const commitUrl = `https://github.com/${owner}/${repo}/commit/${newCommit.sha}`;
         notice(`✅ Changes pushed to the repository! Commit: ${commitUrl}`);
     } catch (error) {
-        setFailed(`❌ Error updating README.md: ${error.message}`);
+        setFailed(`❌ Error updating output: ${error.message}`);
     }
 }
 
 
 
 ;// CONCATENATED MODULE: ./src/index.js
+
+
 
 
 
@@ -47581,8 +47939,8 @@ function failWithSupportMessage(error) {
 
 // Main function to execute the update process
 async function main() {
-    const activity = await fetchAndFilterEvents({ username: username, token: token, eventLimit: eventLimit, ignoreEvents: ignoreEvents });
-    await updateReadme(activity, readmePath);
+    const rows = await fetchActivityRows();
+    await updateOutput(formatActivity(rows, config_namespaceObject), outputMode === 'card' ? renderCardFiles(rows, config_namespaceObject) : []);
 }
 
 process.on('unhandledRejection', (error) => failWithSupportMessage(error));

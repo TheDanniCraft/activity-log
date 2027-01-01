@@ -3,6 +3,7 @@ import { afterEach, mock, test } from 'node:test';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { formatActivity } from '../src/utils/formatActivity.js';
 
 const configUrl = new URL('../src/config.js', import.meta.url).href;
 const octokitUrl = new URL('../src/utils/octokit.js', import.meta.url).href;
@@ -22,7 +23,7 @@ function configure(overrides = {}, getOctokit = () => {}) {
     mock.module(configUrl, { namedExports: {
         username: 'human', token: 'test-token', eventLimit: 10, style: 'MARKDOWN',
         ignoreEvents: [], hideDetailsOnPrivateRepos: false, eventEmojiMap: {},
-        eventTemplate: '{event_type} [{repo}]({url})', readmePath: 'README.md',
+        eventTemplate: '{event_type} [{repo}]({url})', outputPath: 'README.md', outputMode: 'list', groupEvents: false, hidePrivateRepoActivity: false,
         commitMessage: 'Update activity', dryRun: false, ...overrides
     } });
 }
@@ -56,8 +57,8 @@ async function activity({ events = [], starred = [], commit, config = {} } = {})
         repos: { getCommit }
     };
     mockClient(rest);
-    const { fetchAndFilterEvents } = await fresh('github');
-    return { output: await fetchAndFilterEvents(), getCommit, rest };
+    const { fetchActivityRows } = await fresh('github');
+    return { output: formatActivity(await fetchActivityRows(), config), getCommit, rest };
 }
 
 for (const message of ['chore: Update docs', 'build(deps): Update packages', 'fix: Repair CI', 'fix: Handle dependabot configuration']) {
@@ -102,8 +103,8 @@ for (const style of ['MARKDOWN', 'HTML']) {
             assert.equal(output, '');
             const getRef = mock.fn();
             rest.git = { getRef };
-            const { updateReadme } = await fresh('file');
-            await updateReadme(output);
+            const { updateOutput } = await fresh('file');
+            await updateOutput(output);
             assert.equal(getRef.mock.callCount(), 0);
             assert.deepEqual(failures, []);
         });
@@ -122,7 +123,7 @@ async function readmeClient({ remote = readme('New remote introduction', 'old'),
     temporaryDirectories.push(directory);
     const readmePath = path.join(directory, 'README.md');
     fs.writeFileSync(readmePath, readme('Stale local introduction', 'old'));
-    configure({ readmePath, dryRun });
+    configure({ outputPath: readmePath, dryRun });
     const git = {
         getRef: mock.fn(async () => ({ data: { object: { sha: 'remote-parent' } } })),
         getCommit: mock.fn(async () => ({ data: { tree: { sha: 'remote-tree' } } })),
@@ -132,13 +133,13 @@ async function readmeClient({ remote = readme('New remote introduction', 'old'),
     };
     const getContent = mock.fn(async () => ({ data: { type: 'file', encoding: 'base64', content: Buffer.from(remote).toString('base64') } }));
     mockClient({ git, repos: { getContent } });
-    const { updateReadme } = await fresh('file');
-    return { updateReadme, git, getContent, readmePath };
+    const { updateOutput } = await fresh('file');
+    return { updateOutput, git, getContent, readmePath };
 }
 
 test('preserve remote edits outside the activity section using the exact parent SHA', async () => {
-    const { updateReadme, git, getContent } = await readmeClient();
-    await updateReadme('1. New activity');
+    const { updateOutput, git, getContent } = await readmeClient();
+    await updateOutput('1. New activity');
     assert.equal(getContent.mock.calls[0].arguments[0].ref, 'remote-parent');
     const tree = git.createTree.mock.calls[0].arguments[0];
     assert.equal(tree.base_tree, 'remote-tree');
@@ -149,14 +150,14 @@ test('preserve remote edits outside the activity section using the exact parent 
 });
 
 test('skip a commit when the remote activity is already current despite a stale checkout', async () => {
-    const { updateReadme, git } = await readmeClient({ remote: readme('Remote intro', '1. New activity') });
-    await updateReadme('1. New activity');
+    const { updateOutput, git } = await readmeClient({ remote: readme('Remote intro', '1. New activity') });
+    await updateOutput('1. New activity');
     assert.equal(git.createTree.mock.callCount(), 0);
 });
 
 test('dry run reads the local README without making remote requests', async () => {
-    const { updateReadme, git, getContent, readmePath } = await readmeClient({ dryRun: true });
-    await updateReadme('1. New activity');
+    const { updateOutput, git, getContent, readmePath } = await readmeClient({ dryRun: true });
+    await updateOutput('1. New activity');
     assert.equal(git.getRef.mock.callCount(), 0);
     assert.equal(getContent.mock.callCount(), 0);
     assert.equal(fs.readFileSync(readmePath, 'utf8'), readme('Stale local introduction', 'old'));
@@ -164,8 +165,8 @@ test('dry run reads the local README without making remote requests', async () =
 });
 
 test('fail safely when the remote branch advances again during the update', async () => {
-    const { updateReadme, git } = await readmeClient({ rejectUpdate: true });
-    await updateReadme('1. New activity');
+    const { updateOutput, git } = await readmeClient({ rejectUpdate: true });
+    await updateOutput('1. New activity');
     assert.equal(git.updateRef.mock.callCount(), 1);
     assert.match(failures[0], /not a fast forward/);
 });
@@ -187,7 +188,7 @@ test('exhausted secondary rate limits propagate without another retry loop', asy
     configure();
     const request = mock.fn(async () => { throw Object.assign(new Error('secondary rate limit'), { status: 403 }); });
     mockClient({ activity: { listReposStarredByAuthenticatedUser: request } });
-    const { fetchAndFilterEvents } = await fresh('github');
-    await assert.rejects(fetchAndFilterEvents(), /secondary rate limit/);
+    const { fetchActivityRows } = await fresh('github');
+    await assert.rejects(fetchActivityRows(), /secondary rate limit/);
     assert.equal(request.mock.callCount(), 1);
 });

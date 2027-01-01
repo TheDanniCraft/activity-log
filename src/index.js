@@ -1,6 +1,8 @@
-import { fetchAndFilterEvents } from './utils/github.js';
-import { updateReadme } from './utils/file.js';
-import { username, token, eventLimit, ignoreEvents, readmePath } from './config.js';
+import * as config from './config.js';
+import { fetchActivityRows } from './utils/github.js';
+import { formatActivity } from './utils/formatActivity.js';
+import { renderCardFiles } from './utils/svg.js';
+import { updateOutput } from './utils/file.js';
 import { setFailed } from '@actions/core';
 
 function buildWorkflowLink() {
@@ -60,8 +62,8 @@ function failWithSupportMessage(error) {
 
 // Main function to execute the update process
 async function main() {
-    const activity = await fetchAndFilterEvents({ username, token, eventLimit, ignoreEvents });
-    await updateReadme(activity, readmePath);
+    const rows = await fetchActivityRows();
+    await updateOutput(formatActivity(rows, config), config.outputMode === 'card' ? renderCardFiles(rows, config) : []);
 }
 
 process.on('unhandledRejection', (error) => failWithSupportMessage(error));

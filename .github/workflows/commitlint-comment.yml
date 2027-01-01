@@ -1,7 +1,10 @@
 name: Commitlint Comment
 
 on:
-  workflow_run:
+  # workflow_run is needed so this workflow gets a write token to comment on PRs after
+  # the unprivileged Commitlint run. It is safe here because it never checks out code,
+  # downloads artifacts or interpolates untrusted input: it only posts a static comment.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [Commitlint]
     types: [completed]
 
@@ -15,7 +18,7 @@ jobs:
     if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'failure'
     steps:
       - name: Add comment on PR failure
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
