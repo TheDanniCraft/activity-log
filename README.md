@@ -42,16 +42,16 @@ A GitHub Action that automatically updates your README file with the latest acti
 ## ✍️ Example
 
 <!--START_SECTION:activity-->
-1. 🔀 Merged PR #202 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/202) on Dec 31, 2026
-2. 🏷️ Added a label to PR #202 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/202) on Dec 31, 2026
-3. 🔀 Opened PR #203 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/203) on Dec 31, 2026
-4. 🔀 Opened PR #202 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/202) on Dec 31, 2026
-5. ✨ Created a new branch feat/stream-deck-rewards in a private repository on Dec 31, 2026
-6. 🚀 Committed to master in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/commit/ab225e463fe34ca1a5bbe1429e2ff993a42ba9b8) on Dec 31, 2026
-7. 🔀 Merged PR #201 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/201) on Dec 31, 2026
-8. 🏷️ Added a label to PR #201 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/201) on Dec 31, 2026
-9. 🚀 Committed to master in a private repository on Dec 31, 2026
-10. ✨ Created a new branch master in a private repository on Dec 30, 2026
+1. 🔀 Merged PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
+2. 🏷️ Added a label to PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
+3. 🔀 Opened PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
+4. 🔥 Deleted a branch chore/profile-sponsors in [payloadbay/.github](https://github.com/payloadbay/.github) on Dec 31, 2026
+5. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/e1926b954af65c44140b12ac0a17c23b04af4d74) on Dec 31, 2026
+6. 🔥 Deleted a branch remove-termius in [TheDanniCraft/TerminalWebsite](https://github.com/TheDanniCraft/TerminalWebsite) on Dec 31, 2026
+7. ✨ Created a new branch docs/sponsors in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/tree/docs/sponsors) on Dec 31, 2026
+8. 🔀 Merged PR #502084 in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/502084) on Jan 1, 2027
+9. ✨ Created a new branch fix/145-editor-quick-save in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/fix/145-editor-quick-save) on Dec 31, 2026
+10. 🔀 Merged PR #202 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/202) on Dec 31, 2026
 <!--END_SECTION:activity-->
 
 ## 📖Usage
