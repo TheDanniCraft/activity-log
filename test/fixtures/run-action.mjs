@@ -10,7 +10,7 @@ const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'activity-log-test-'));
 const outputPath = path.join(workspace, mode === 'svg' ? 'images/activity.svg' : 'README.md');
 Object.assign(process.env, {
     INPUT_GITHUB_USERNAME: 'tester', INPUT_GITHUB_TOKEN: 'dummy', INPUT_EVENT_LIMIT: '2',
-    INPUT_OUTPUT_STYLE: 'MARKDOWN', INPUT_OUTPUT_MODE: mode, INPUT_OUTPUT_PATH: outputPath,
+    INPUT_OUTPUT_STYLE: 'MARKDOWN', INPUT_OUTPUT_MODE: mode, INPUT_OUTPUT_PATH: outputPath, INPUT_CARDS_PATH: 'cards',
     INPUT_GROUP_EVENTS: 'true', INPUT_IGNORE_EVENTS: '["CreateEvent"]',
     INPUT_EVENT_TEMPLATE: '{emoji} {action} [{repo}]({url})',
     INPUT_COMMIT_MESSAGE: 'Update activity', INPUT_DRY_RUN: scenario === 'dry' ? 'true' : 'false',
@@ -60,23 +60,19 @@ mock.module('../../src/utils/octokit.js', { namedExports: {
         }
     } })
 } });
+const startFolder = process.cwd();
 try {
-    const { fetchAndFilterEvents, fetchActivityRows } = await import('../../src/utils/github.js');
+    const config = await import('../../src/config.js');
+    const { fetchActivityRows } = await import('../../src/utils/github.js');
     const { formatActivity } = await import('../../src/utils/formatActivity.js');
+    const { renderCards } = await import('../../src/utils/svg.js');
     const { updateOutput } = await import('../../src/utils/file.js');
-    let activity;
-    if (scenario === 'reuse') {
-        const rows = await fetchActivityRows();
-        const requestCount = requests.length;
-        for (const outputMode of ['list', 'table', 'svg']) {
-            const rendered = formatActivity(rows, { outputMode });
-            assert.match(rendered, /3×/);
-        }
-        assert.equal(requests.length, requestCount, 'Rendering extra modes must not refetch events');
-        activity = formatActivity(rows, { outputMode: mode });
-    } else {
-        activity = await fetchAndFilterEvents();
-    }
+    process.chdir(workspace);
+    const rows = await fetchActivityRows();
+    const requestCount = requests.length;
+    const activity = formatActivity(rows, { ...config, outputPath: 'README.md' });
+    const cards = mode === 'cards' ? renderCards(rows).map((content, index) => ({ path: `cards/${index + 1}.svg`, content })) : [];
+    assert.equal(requests.length, requestCount, 'Rendering must not fetch events again');
     assert.deepEqual(pages, [1, 2, 3]);
     assert.match(activity, /3×/);
     assert.match(activity, /owner\/other/);
@@ -85,13 +81,21 @@ try {
         fs.mkdirSync(path.dirname(outputPath), { recursive: true });
         fs.writeFileSync(outputPath, mode === 'svg' ? activity : `Before\n<!--START_SECTION:activity-->\n${scenario === 'same' ? activity : 'old'}\n<!--END_SECTION:activity-->\nAfter`);
     }
-    await updateOutput(activity);
+    if (scenario === 'same') {
+        for (const card of cards) {
+            fs.mkdirSync(path.dirname(card.path), { recursive: true });
+            fs.writeFileSync(card.path, card.content);
+        }
+    }
+    await updateOutput(activity, cards);
     assert.equal(process.exitCode || 0, 0);
     const writes = requests.filter(request => request.method !== 'GET');
     if (scenario === 'same' || scenario === 'dry') assert.equal(writes.length, 0);
     else {
         assert.equal(writes.length, 3);
-        const entry = writes[0].body.tree[0];
+        const tree = writes[0].body.tree;
+        assert.deepEqual(tree.slice(0, -1).map(file => file.path), cards.map(card => card.path));
+        const entry = tree.at(-1);
         assert.equal(entry.path, mode === 'svg' ? 'images/activity.svg' : 'README.md');
         assert.equal(writes[2].body.force || false, false);
         if (mode === 'svg') assert.equal(entry.content, activity);
@@ -102,5 +106,6 @@ try {
     }
     console.log('Integration passed');
 } finally {
+    process.chdir(startFolder);
     fs.rmSync(workspace, { recursive: true, force: true });
 }

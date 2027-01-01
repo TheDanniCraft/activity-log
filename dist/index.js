@@ -38954,8 +38954,59 @@ exports.visitAsync = visitAsync;
 /******/ /* webpack/runtime/asset-relocator-loader */
 /******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = decodeURIComponent(new URL('.', import.meta.url).pathname).slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
 /******/ 
+/******/ /* webpack/runtime/define property getters */
+/******/ (() => {
+/******/ 	// define getter functions for harmony exports
+/******/ 	__nccwpck_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__nccwpck_require__.o(definition, key) && !__nccwpck_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ })();
+/******/ 
+/******/ /* webpack/runtime/hasOwnProperty shorthand */
+/******/ (() => {
+/******/ 	__nccwpck_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ })();
+/******/ 
+/******/ /* webpack/runtime/make namespace object */
+/******/ (() => {
+/******/ 	// define __esModule on exports
+/******/ 	__nccwpck_require__.r = (exports) => {
+/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 		}
+/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 	};
+/******/ })();
+/******/ 
 /************************************************************************/
 var __webpack_exports__ = {};
+
+// NAMESPACE OBJECT: ./src/config.js
+var config_namespaceObject = {};
+__nccwpck_require__.r(config_namespaceObject);
+__nccwpck_require__.d(config_namespaceObject, {
+  cardsPath: () => (cardsPath),
+  commitMessage: () => (commitMessage),
+  dryRun: () => (dryRun),
+  eventEmojiMap: () => (eventEmojiMap),
+  eventLimit: () => (eventLimit),
+  eventTemplate: () => (eventTemplate),
+  groupEvents: () => (groupEvents),
+  hideDetailsOnPrivateRepos: () => (hideDetailsOnPrivateRepos),
+  hidePrivateRepoActivity: () => (hidePrivateRepoActivity),
+  ignoreEvents: () => (ignoreEvents),
+  outputMode: () => (outputMode),
+  outputPath: () => (outputPath),
+  style: () => (style),
+  svgCss: () => (svgCss),
+  svgStyle: () => (svgStyle),
+  token: () => (token),
+  username: () => (username)
+});
 
 ;// CONCATENATED MODULE: external "os"
 const external_os_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("os");
@@ -41902,6 +41953,403 @@ function getIDToken(aud) {
  */
 
 //# sourceMappingURL=core.js.map
+// EXTERNAL MODULE: ./node_modules/yaml/dist/index.js
+var dist = __nccwpck_require__(8815);
+;// CONCATENATED MODULE: ./src/utils/svg.js
+const LIGHT = { background: '#ffffff', text: '#24292f', muted: '#59636e', accent: '#2da44e', border: '#d0d7de' };
+const DARK = { background: '#0d1117', text: '#e6edf3', muted: '#9198a1', accent: '#3fb950', border: '#3d444d' };
+const SVG_COLORS = Object.keys(LIGHT);
+
+function escapeXml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
+    })[character]);
+}
+
+function plainText(value) {
+    return value.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`([^`]+)`/g, '$1');
+}
+
+// Emojis and East Asian characters take about twice the space of a Latin letter.
+const characterWidth = character => /\p{Extended_Pictographic}|[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uff60]/u.test(character) ? 2 : 1;
+const textWidth = value => Array.from(value).reduce((sum, character) => sum + characterWidth(character), 0);
+
+function wrapText(value, width = 80) {
+    const lines = [];
+    let line = '';
+    for (let word of value.split(/\s+/u)) {
+        if (line && textWidth(line) + textWidth(word) + 1 > width) {
+            lines.push(line);
+            line = '';
+        }
+        while (textWidth(word) > width) {
+            let part = '';
+            for (const character of word) {
+                if (textWidth(part + character) > width) break;
+                part += character;
+            }
+            lines.push(part);
+            word = word.slice(part.length);
+        }
+        if (word) line += (line ? ' ' : '') + word;
+    }
+    if (line) lines.push(line);
+    return lines.length ? lines : [''];
+}
+
+const colorRules = colors => [
+    colors.text && `text { fill: ${colors.text}; }`,
+    colors.muted && `.date { fill: ${colors.muted}; }`,
+    colors.background && `.card { fill: ${colors.background}; }`,
+    colors.border && `.card { stroke: ${colors.border}; } .line { fill: ${colors.border}; }`,
+    colors.accent && `.newest .line { fill: ${colors.accent}; }`
+].filter(Boolean).join(' ');
+
+// A color set at the top level counts for both modes, `dark` only for dark mode.
+function stylesheet(style, font, css) {
+    const pick = colors => Object.fromEntries(SVG_COLORS.filter(key => colors?.[key]).map(key => [key, colors[key]]));
+    const own = pick(style);
+    return `<style>text { font: ${font}; } .card { stroke-width: 2; } ${colorRules({ ...LIGHT, ...own })} @media (prefers-color-scheme: dark) { ${colorRules({ ...DARK, ...own, ...pick(style.dark) })} }${css ? `\n${css.replace(/&/g, '&amp;')}` : ''}</style>`;
+}
+
+// Draws the content on an optional card and leaves enough room for its tilt and some space around it.
+function draw({ width, height, margin = 0, title, content, card, tilt, className, styles }) {
+    const angle = Math.abs(tilt) * Math.PI / 180;
+    const outerWidth = Math.ceil(width * Math.cos(angle) + height * Math.sin(angle)) + 2 * margin;
+    const outerHeight = Math.ceil(height * Math.cos(angle) + width * Math.sin(angle)) + 2 * margin;
+    const transform = tilt || margin
+        ? ` transform="rotate(${tilt} ${outerWidth / 2} ${outerHeight / 2}) translate(${(outerWidth - width) / 2} ${(outerHeight - height) / 2})"`
+        : '';
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${outerWidth}" height="${outerHeight}" viewBox="0 0 ${outerWidth} ${outerHeight}" role="img" aria-labelledby="title">
+<title id="title">${escapeXml(title)}</title>
+${styles}
+<g class="${className}"${transform}>
+${card}${content}
+</g>
+</svg>\n`;
+}
+
+const cardShape = (width, height, radius) => `<rect class="card" x="1" y="1" width="${width - 2}" height="${height - 2}" rx="${radius}"/>\n`;
+
+// All entries in one picture.
+function renderList(rows, style = {}, css = '') {
+    const width = style.width || 900;
+    const textX = 20 + (String(rows.length).length + 2) * 10;
+    let y = 52;
+    const body = rows.map((row, index) => {
+        const rowY = y;
+        const lines = wrapText(plainText(row.description), Math.floor((width - textX - 20) / 10)).map(line => {
+            const element = `<text class="description" x="${textX}" y="${y}" dominant-baseline="hanging">${escapeXml(line)}</text>`;
+            y += 22;
+            return element;
+        }).join('\n');
+        y += 12;
+        return `<g class="activity-row"><text class="ordinal" x="${textX - 12}" y="${rowY}" text-anchor="end" dominant-baseline="hanging">${index + 1}.</text>\n${lines}</g>`;
+    }).join('\n');
+    const height = y + 12;
+    return draw({
+        width, height, title: 'Recent Activity', className: 'list', tilt: style.rotate || 0,
+        styles: stylesheet(style, '16px ui-monospace, monospace', css),
+        // Without a background or border the picture stays transparent.
+        card: style.background || style.border ? cardShape(width, height, style.radius ?? 6) : '',
+        content: `<text class="heading" x="20" y="16" dominant-baseline="hanging" font-weight="bold">Recent Activity</text>\n${body}`
+    });
+}
+
+// One picture per entry, so that every entry can have its own link.
+function renderCards(rows, style = {}, css = '') {
+    const width = style.width || 400;
+    const maxLines = 3;
+    const wrapped = rows.map(row => {
+        const lines = wrapText(plainText(row.description), Math.floor((width - 56) / 8.6));
+        return lines.length > maxLines ? [...lines.slice(0, maxLines - 1), `${lines[maxLines - 1].slice(0, -1)}…`] : lines;
+    });
+    // The default template has no date, but a custom one may already show it.
+    const showDate = !rows.some(row => row.date && row.description.includes(row.date));
+    const height = (showDate ? 62 : 38) + Math.max(0, ...wrapped.map(lines => lines.length)) * 21;
+    return rows.map((row, index) => draw({
+        width, height, margin: 5, title: `${plainText(row.description)}, ${row.date}`, className: index ? 'entry' : 'entry newest',
+        tilt: (index % 2 ? -1 : 1) * (style.rotate || 0) || 0,
+        styles: stylesheet(style, '600 15px system-ui, -apple-system, "Segoe UI", sans-serif', `.date { font-size: 13px; font-weight: 400; }${css ? `\n${css}` : ''}`),
+        card: cardShape(width, height, style.radius ?? 10),
+        content: [
+            `<rect class="line" x="18" y="20" width="5" height="${height - 40}" rx="2.5"/>`,
+            ...wrapped[index].map((line, number) => `<text class="description" x="38" y="${34 + number * 21}">${escapeXml(line)}</text>`),
+            ...(showDate ? [`<text class="date" x="38" y="${height - 21}">${escapeXml(row.date)}</text>`] : [])
+        ].join('\n')
+    }));
+}
+
+;// CONCATENATED MODULE: ./src/config.js
+
+
+
+
+function processIgnoreEvents(value) {
+    if (!value || value.trim() === '') {
+        return [];
+    }
+
+    try {
+        const parsed = JSON.parse(value);
+        if (Array.isArray(parsed)) {
+            return parsed
+                .map((event) => String(event).trim())
+                .filter(Boolean);
+        }
+    } catch {
+        // Fallback for non-JSON comma-separated input.
+    }
+
+    return value
+        .replace(/^\[|\]$/g, '')
+        .split(',')
+        .map((event) => event.trim().replace(/^['"]|['"]$/g, ''))
+        .filter(Boolean);
+}
+
+function processEventLimit(value) {
+    const limit = parseInt(value, 10);
+    if (isNaN(limit)) {
+        setFailed('❌ EVENT_LIMIT is not a number');
+        process.exit(1);
+    }
+    if (limit < 1) {
+        setFailed('❌ EVENT_LIMIT cannot be smaller than 1');
+        process.exit(1);
+    }
+    if (limit > 250) {
+        setFailed('❌ EVENT_LIMIT cannot be greater than 250.');
+        process.exit(1);
+    }
+    return limit;
+}
+
+function processStyle(value) {
+    const style = value.trim().toUpperCase();
+
+    if (!["MARKDOWN", "HTML", "SVG"].includes(style)) {
+        setFailed('❌ OUTPUT_STYLE must be MARKDOWN, HTML or SVG');
+        process.exit(1);
+    }
+
+    return style;
+}
+
+function processBooleanInput(value, inputName) {
+    if (value === undefined || value === '') {
+        return false;
+    }
+
+    const boolValue = value.trim().toLowerCase();
+
+    if (!['true', 'false'].includes(boolValue)) {
+        setFailed(`❌ ${inputName} must be "true" or "false"`);
+        process.exit(1);
+    }
+
+    return boolValue === 'true';
+}
+
+function processEventTemplate(value) {
+    if (!value || value.trim() === '') {
+        notice('ℹ️ No custom EVENT_TEMPLATE provided, using default event descriptions.');
+        return null;
+    }
+    const template = value.trim();
+    notice(`🧩 Using EVENT_TEMPLATE: ${template}`);
+    return template;
+}
+
+function processEventEmojiMap(value) {
+    const map = {
+        PushEvent: "📝",
+        CreateEvent: "🎉",
+        DeleteEvent: "🗑️",
+        IssuesEvent: {
+            opened: "🆕",
+            edited: "🔧",
+            closed: "❌",
+            reopened: "🔄",
+            assigned: "👤",
+            unassigned: "👤",
+            labeled: "🏷️",
+            unlabeled: "🏷️",
+        },
+        PullRequestEvent: {
+            opened: "📥",
+            edited: "📝",
+            closed: "❌",
+            merged: "🔀",
+            reopened: "🔄",
+            assigned: "👤",
+            unassigned: "👤",
+            review_requested: "🔍",
+            review_request_removed: "🔍",
+            labeled: "🏷️",
+            unlabeled: "🏷️",
+            synchronize: "🔄",
+        },
+        ReleaseEvent: {
+            draft: "✏️",
+            published: "🚀",
+        },
+        ForkEvent: "🍴",
+        CommitCommentEvent: "🗣",
+        IssueCommentEvent: "🗣",
+        PullRequestReviewEvent: "🔎",
+        PullRequestReviewCommentEvent: "🗣",
+        PullRequestReviewThreadEvent: "🧵",
+        RepositoryEvent: "📋",
+        WatchEvent: "🔔",
+        StarEvent: "⭐",
+        PublicEvent: "🌍",
+        GollumEvent: "📝",
+    };
+
+    if (!value || (typeof value === 'string' && value.trim() === '')) {
+        notice('ℹ️ No custom emoji mapping provided, using default emojis.');
+        return map;
+    }
+
+    if (typeof value === 'string') {
+        let userMap;
+        try {
+            userMap = (0,dist/* parse */.qg)(value);
+        } catch (error) {
+            setFailed(`❌ Failed to parse user-provided EVENT_EMOJI_MAP YAML: ${error.message}`);
+            process.exit(1);
+        }
+
+        Object.keys(userMap).forEach(event => {
+            let userValue = userMap[event];
+            // If the value is a string, attempt to parse it as YAML to handle nested objects
+            if (typeof userValue === 'string') {
+                try {
+                    userValue = (0,dist/* parse */.qg)(userValue);
+                } catch (error) {
+                    setFailed(`❌ Failed to parse nested YAML structure in EVENT_EMOJI_MAP for "${event}": ${error.message}`);
+                    process.exit(1);
+                }
+            }
+            if (typeof map[event] === 'object' && typeof userValue === 'string') {
+                setFailed(`❌ EVENT_EMOJI_MAP for "${event}" must be an object, not a string`);
+                process.exit(1);
+            }
+            if (typeof map[event] === 'object' && typeof userValue === 'object') {
+                Object.assign(map[event], userValue);
+            } else {
+                map[event] = userValue;
+            }
+        });
+    }
+
+    notice(`🔣 Using event emoji map keys: ${JSON.stringify(map)}`);
+    return map;
+}
+
+function fail(message) {
+    setFailed(`❌ ${message}`);
+    process.exit(1);
+}
+
+function processOutputMode(value, outputStyle) {
+    const mode = (value || 'list').trim().toLowerCase();
+    if (!['list', 'table', 'svg', 'cards'].includes(mode)) {
+        fail('OUTPUT_MODE must be list, table, svg or cards');
+    }
+    if (outputStyle !== 'SVG') return mode;
+    if (['table', 'cards'].includes(mode)) {
+        fail(`OUTPUT_STYLE SVG cannot be combined with OUTPUT_MODE ${mode}`);
+    }
+    return 'svg';
+}
+
+function processOutputPath(value, mode) {
+    const path = value || (mode === 'svg' ? 'activity-log.svg' : 'README.md');
+    if ((mode === 'svg') !== /\.svg$/i.test(path)) {
+        fail('OUTPUT_PATH must end in .svg for OUTPUT_MODE svg and must not end in .svg for everything else');
+    }
+    return path;
+}
+
+function processCardsPath(value) {
+    const path = (value || 'activity-log').trim().replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
+    if (!path || /^\/|^[a-z]:/i.test(path) || path.split('/').some((part) => ['', '.', '..'].includes(part))) {
+        fail('CARDS_PATH must be a folder inside the repository');
+    }
+    return path;
+}
+
+// Colors end up in a stylesheet, so only plain CSS colors are allowed.
+function processSvgColors(values, name) {
+    return Object.fromEntries(SVG_COLORS.filter((key) => values[key] !== undefined).map((key) => {
+        const color = String(values[key]).trim();
+        if (!/^(#[\da-f]{3,8}|[a-z]+|(rgb|hsl)a?\([\d\s.,%/]+\))$/i.test(color)) {
+            fail(`${name}.${key} must be a CSS color, for example "#ffcb2e"`);
+        }
+        return [key, color];
+    }));
+}
+
+function processSvgStyle(value) {
+    if (!value || value.trim() === '') return {};
+    let input;
+    try {
+        input = (0,dist/* parse */.qg)(value);
+    } catch (error) {
+        fail(`Failed to parse SVG_STYLE YAML: ${error.message}`);
+    }
+    const isMap = (entry) => entry && typeof entry === 'object' && !Array.isArray(entry);
+    if (!isMap(input) || (input.dark !== undefined && !isMap(input.dark))) {
+        fail('SVG_STYLE and SVG_STYLE.dark must be YAML objects');
+    }
+
+    const numbers = { radius: [0, 100], rotate: [-15, 15], width: [200, 1200] };
+    const unknown = [
+        ...Object.keys(input).filter((key) => ![...SVG_COLORS, ...Object.keys(numbers), 'dark'].includes(key)),
+        ...Object.keys(input.dark || {}).filter((key) => !SVG_COLORS.includes(key)).map((key) => `dark.${key}`)
+    ];
+    if (unknown.length) fail(`SVG_STYLE does not know ${unknown.join(', ')}`);
+
+    const result = processSvgColors(input, 'SVG_STYLE');
+    if (input.dark) result.dark = processSvgColors(input.dark, 'SVG_STYLE.dark');
+    for (const [key, [min, max]] of Object.entries(numbers)) {
+        if (input[key] === undefined) continue;
+        if (typeof input[key] !== 'number' || !(input[key] >= min && input[key] <= max)) {
+            fail(`SVG_STYLE.${key} must be a number from ${min} to ${max}`);
+        }
+        result[key] = input[key];
+    }
+    return result;
+}
+
+function processSvgCss(value) {
+    if (value.includes('<')) fail('SVG_CSS cannot contain "<"');
+    return value.trim();
+}
+
+// Load inputs from GitHub Actions
+const username = getInput('GITHUB_USERNAME', { required: true });
+const token = getInput('GITHUB_TOKEN', { required: true });
+const eventLimit = processEventLimit(getInput('EVENT_LIMIT'));
+const style = processStyle(getInput('OUTPUT_STYLE'));
+const ignoreEvents = processIgnoreEvents(getInput('IGNORE_EVENTS'));
+const hideDetailsOnPrivateRepos = processBooleanInput(getInput('HIDE_DETAILS_ON_PRIVATE_REPOS'), 'HIDE_DETAILS_ON_PRIVATE_REPOS');
+const hidePrivateRepoActivity = processBooleanInput(getInput('HIDE_PRIVATE_REPO_ACTIVITY'), 'HIDE_PRIVATE_REPO_ACTIVITY');
+const groupEvents = processBooleanInput(getInput('GROUP_EVENTS'), 'GROUP_EVENTS');
+const outputMode = processOutputMode(getInput('OUTPUT_MODE'), style);
+const outputPath = processOutputPath(getInput('OUTPUT_PATH') || getInput('README_PATH'), outputMode);
+const cardsPath = processCardsPath(getInput('CARDS_PATH'));
+const svgStyle = processSvgStyle(getInput('SVG_STYLE'));
+const svgCss = processSvgCss(getInput('SVG_CSS'));
+const commitMessage = getInput('COMMIT_MESSAGE');
+const eventEmojiMap = processEventEmojiMap(getInput('EVENT_EMOJI_MAP'));
+const eventTemplate = processEventTemplate(getInput('EVENT_TEMPLATE'));
+const dryRun = processBooleanInput(getInput('DRY_RUN'), 'DRY_RUN');
+
+
+
 ;// CONCATENATED MODULE: ./src/utils/eventDescriptions.js
 const createEventDescriptions = (eventEmojiMap) => ({
     'PushEvent': ({ repo, isPrivate, payload }) => {
@@ -42600,7 +43048,7 @@ function buildActivityRows(events, { eventEmojiMap, eventTemplate, hideDetailsOn
             }
         }
         if (event.count > 1 && !eventTemplate?.includes('{count}')) description += ` (${event.count}×)`;
-        return { description, date: data.date, type: data.event_type, repo: data.repo, repoUrl: data.repo_url };
+        return { description, date: data.date, type: data.event_type, repo: data.repo, repoUrl: data.repo_url, url: data.url };
     });
 }
 
@@ -42626,81 +43074,6 @@ function groupActivityEvents(events) {
         }
     }
     return result;
-}
-
-;// CONCATENATED MODULE: ./src/utils/formatActivity.js
-function escapeXml(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
-    })[character]);
-}
-
-function plainText(value) {
-    return value.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`([^`]+)`/g, '$1');
-}
-
-function htmlText(value) {
-    return escapeXml(value)
-        .replace(/`([^`]+)`/g, '<code>$1</code>')
-        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$1</a>');
-}
-
-function tableCell(value) {
-    return value.replace(/\|/g, '&#124;').replace(/\r?\n/g, '<br>');
-}
-
-function wrapText(value, width = 80) {
-    const lines = [];
-    let line = '';
-    for (const word of value.split(/\s+/u)) {
-        const characters = Array.from(word);
-        if (line && Array.from(line).length + characters.length + 1 > width) {
-            lines.push(line);
-            line = '';
-        }
-        while (characters.length > width) {
-            lines.push(characters.splice(0, width).join(''));
-        }
-        if (characters.length) line += (line ? ' ' : '') + characters.join('');
-    }
-    if (line) lines.push(line);
-    return lines.length ? lines : [''];
-}
-
-function formatActivity(rows, { style = 'MARKDOWN', outputMode = 'list', svgOutput = false } = {}) {
-    if (svgOutput || outputMode === 'svg' || style === 'SVG') {
-        let y = 52;
-        const textX = 20 + (String(rows.length).length + 2) * 10;
-        const text = rows.map((row, index) => {
-            const rowY = y;
-            const lines = wrapText(plainText(row.description));
-            const body = lines.map(line => {
-                const element = `<text class="description" x="${textX}" y="${y}" dominant-baseline="hanging">${escapeXml(line)}</text>`;
-                y += 22;
-                return element;
-            }).join('\n');
-            y += 12;
-            return `<g class="activity-row"><text class="ordinal" x="${textX - 12}" y="${rowY}" text-anchor="end" dominant-baseline="hanging">${index + 1}.</text>\n${body}</g>`;
-        }).join('\n');
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${y + 12}" viewBox="0 0 900 ${y + 12}" role="img" aria-labelledby="title">
-<title id="title">Recent Activity</title>
-<style>text { font: 16px ui-monospace, monospace; fill: #24292f; } @media (prefers-color-scheme: dark) { text { fill: #c9d1d9; } }</style>
-<text x="20" y="16" dominant-baseline="hanging" font-weight="bold">Recent Activity</text>
-${text}
-</svg>\n`;
-    }
-    if (outputMode === 'table') {
-        const headers = ['Date', 'Event', 'Repository', 'Description'];
-        const cells = rows.map(row => [row.date, row.type, row.repoUrl ? `[${row.repo}](${row.repoUrl})` : row.repo, row.description]);
-        if (style === 'HTML') {
-            return `<table>\n<thead><tr>${headers.map(label => `<th>${label}</th>`).join('')}</tr></thead>\n<tbody>\n${cells.map(row => `<tr>${row.map(cell => `<td>${htmlText(cell)}</td>`).join('')}</tr>`).join('\n')}\n</tbody>\n</table>`;
-        }
-        return [`| ${headers.join(' | ')} |`, '| --- | --- | --- | --- |', ...cells.map(row => `| ${row.map(tableCell).join(' | ')} |`)].join('\n');
-    }
-    const items = rows.map((row, index) => style === 'HTML'
-        ? `<li>${htmlText(row.description)}</li>`
-        : `${index + 1}. ${row.description}`);
-    return style === 'HTML' ? `<ol>\n${items.join('\n')}\n</ol>` : items.join('\n');
 }
 
 ;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/context.js
@@ -47081,204 +47454,7 @@ function createOctokit(token) {
 
 
 
-// EXTERNAL MODULE: ./node_modules/yaml/dist/index.js
-var dist = __nccwpck_require__(8815);
-;// CONCATENATED MODULE: ./src/config.js
-
-
-
-function processIgnoreEvents(value) {
-    if (!value || value.trim() === '') {
-        return [];
-    }
-
-    try {
-        const parsed = JSON.parse(value);
-        if (Array.isArray(parsed)) {
-            return parsed
-                .map((event) => String(event).trim())
-                .filter(Boolean);
-        }
-    } catch {
-        // Fallback for non-JSON comma-separated input.
-    }
-
-    return value
-        .replace(/^\[|\]$/g, '')
-        .split(',')
-        .map((event) => event.trim().replace(/^['"]|['"]$/g, ''))
-        .filter(Boolean);
-}
-
-function processEventLimit(value) {
-    const limit = parseInt(value, 10);
-    if (isNaN(limit)) {
-        setFailed('❌ EVENT_LIMIT is not a number');
-        process.exit(1);
-    }
-    if (limit < 1) {
-        setFailed('❌ EVENT_LIMIT cannot be smaller than 1');
-        process.exit(1);
-    }
-    if (limit > 250) {
-        setFailed('❌ EVENT_LIMIT cannot be greater than 250.');
-        process.exit(1);
-    }
-    return limit;
-}
-
-function processStyle(value) {
-    const style = value.trim().toUpperCase();
-
-    if (!["MARKDOWN", "HTML", "SVG"].includes(style)) {
-        setFailed('❌ OUTPUT_STYLE must be MARKDOWN, HTML or SVG');
-        process.exit(1);
-    }
-
-    return style;
-}
-
-function processBooleanInput(value, inputName) {
-    if (value === undefined || value === '') {
-        return false;
-    }
-
-    const boolValue = value.trim().toLowerCase();
-
-    if (!['true', 'false'].includes(boolValue)) {
-        setFailed(`❌ ${inputName} must be "true" or "false"`);
-        process.exit(1);
-    }
-
-    return boolValue === 'true';
-}
-
-function processEventTemplate(value) {
-    if (!value || value.trim() === '') {
-        notice('ℹ️ No custom EVENT_TEMPLATE provided, using default event descriptions.');
-        return null;
-    }
-    const template = value.trim();
-    notice(`🧩 Using EVENT_TEMPLATE: ${template}`);
-    return template;
-}
-
-function processEventEmojiMap(value) {
-    const map = {
-        PushEvent: "📝",
-        CreateEvent: "🎉",
-        DeleteEvent: "🗑️",
-        IssuesEvent: {
-            opened: "🆕",
-            edited: "🔧",
-            closed: "❌",
-            reopened: "🔄",
-            assigned: "👤",
-            unassigned: "👤",
-            labeled: "🏷️",
-            unlabeled: "🏷️",
-        },
-        PullRequestEvent: {
-            opened: "📥",
-            edited: "📝",
-            closed: "❌",
-            merged: "🔀",
-            reopened: "🔄",
-            assigned: "👤",
-            unassigned: "👤",
-            review_requested: "🔍",
-            review_request_removed: "🔍",
-            labeled: "🏷️",
-            unlabeled: "🏷️",
-            synchronize: "🔄",
-        },
-        ReleaseEvent: {
-            draft: "✏️",
-            published: "🚀",
-        },
-        ForkEvent: "🍴",
-        CommitCommentEvent: "🗣",
-        IssueCommentEvent: "🗣",
-        PullRequestReviewEvent: "🔎",
-        PullRequestReviewCommentEvent: "🗣",
-        PullRequestReviewThreadEvent: "🧵",
-        RepositoryEvent: "📋",
-        WatchEvent: "🔔",
-        StarEvent: "⭐",
-        PublicEvent: "🌍",
-        GollumEvent: "📝",
-    };
-
-    if (!value || (typeof value === 'string' && value.trim() === '')) {
-        notice('ℹ️ No custom emoji mapping provided, using default emojis.');
-        return map;
-    }
-
-    if (typeof value === 'string') {
-        let userMap;
-        try {
-            userMap = (0,dist/* parse */.qg)(value);
-        } catch (error) {
-            setFailed(`❌ Failed to parse user-provided EVENT_EMOJI_MAP YAML: ${error.message}`);
-            process.exit(1);
-        }
-
-        Object.keys(userMap).forEach(event => {
-            let userValue = userMap[event];
-            // If the value is a string, attempt to parse it as YAML to handle nested objects
-            if (typeof userValue === 'string') {
-                try {
-                    userValue = (0,dist/* parse */.qg)(userValue);
-                } catch (error) {
-                    setFailed(`❌ Failed to parse nested YAML structure in EVENT_EMOJI_MAP for "${event}": ${error.message}`);
-                    process.exit(1);
-                }
-            }
-            if (typeof map[event] === 'object' && typeof userValue === 'string') {
-                setFailed(`❌ EVENT_EMOJI_MAP for "${event}" must be an object, not a string`);
-                process.exit(1);
-            }
-            if (typeof map[event] === 'object' && typeof userValue === 'object') {
-                Object.assign(map[event], userValue);
-            } else {
-                map[event] = userValue;
-            }
-        });
-    }
-
-    notice(`🔣 Using event emoji map keys: ${JSON.stringify(map)}`);
-    return map;
-}
-
-// Load inputs from GitHub Actions
-const username = getInput('GITHUB_USERNAME', { required: true });
-const token = getInput('GITHUB_TOKEN', { required: true });
-const eventLimit = processEventLimit(getInput('EVENT_LIMIT'));
-const style = processStyle(getInput('OUTPUT_STYLE'));
-const ignoreEvents = processIgnoreEvents(getInput('IGNORE_EVENTS'));
-const hideDetailsOnPrivateRepos = processBooleanInput(getInput('HIDE_DETAILS_ON_PRIVATE_REPOS'), 'HIDE_DETAILS_ON_PRIVATE_REPOS');
-const outputMode = (getInput('OUTPUT_MODE') || 'list').trim().toLowerCase();
-if (!['list', 'table', 'svg'].includes(outputMode)) {
-    throw new Error('OUTPUT_MODE must be list, table or svg');
-}
-if (style === 'SVG' && outputMode === 'table') {
-    throw new Error('OUTPUT_STYLE SVG cannot be combined with table mode');
-}
-const svgOutput = outputMode === 'svg' || style === 'SVG';
-const outputPath = getInput('OUTPUT_PATH') || getInput('README_PATH') || (svgOutput ? 'activity-log.svg' : 'README.md');
-if (svgOutput ? !/\.svg$/i.test(outputPath) : !/\.(md|markdown)$/i.test(outputPath)) {
-    throw new Error('OUTPUT_PATH must end in .svg for SVG output or .md/.markdown for list/table output');
-}
-const groupEvents = processBooleanInput(getInput('GROUP_EVENTS'), 'GROUP_EVENTS');
-const commitMessage = getInput('COMMIT_MESSAGE');
-const eventEmojiMap = processEventEmojiMap(getInput('EVENT_EMOJI_MAP'));
-const eventTemplate = processEventTemplate(getInput('EVENT_TEMPLATE'));
-const dryRun = processBooleanInput(getInput('DRY_RUN'), 'DRY_RUN');
-
-
-
 ;// CONCATENATED MODULE: ./src/utils/github.js
-
 
 
 
@@ -47364,7 +47540,7 @@ async function fetchAllStarredRepos() {
             starredRepos = starredRepos.concat(pageStarredRepos);
             page++;
         } catch (error) {
-            throw new Error(`Error fetching starred repositories: ${error.message}`);
+            throw new Error(`Error fetching starred repositories: ${error.message}`, { cause: error });
         }
     }
 
@@ -47441,8 +47617,14 @@ async function isTriggeredByGitHubActions(event) {
 // Function to fetch all events with pagination and apply filtering
 async function fetchEvents(page) {
     try {
+        // When private activity is hidden, use the public-only timeline so private
+        // events don't use up GitHub's 300-event window.
+        const listEvents = hidePrivateRepoActivity
+            ? octokit.rest.activity.listPublicEventsForUser
+            : octokit.rest.activity.listEventsForAuthenticatedUser;
+
         const { data: events } = await withRateLimitRetry(
-            () => octokit.rest.activity.listEventsForAuthenticatedUser({
+            () => listEvents({
                 username: username,
                 per_page: 100,
                 page
@@ -47457,7 +47639,7 @@ async function fetchEvents(page) {
 
         return events;
     } catch (error) {
-        throw new Error(`Error fetching events: ${error.message}`);
+        throw new Error(`Error fetching events: ${error.message}`, { cause: error });
     }
 }
 
@@ -47470,7 +47652,10 @@ async function fetchActivityRows() {
     let filteredEvents = [];
 
     while (groupEvents || filteredEvents.length < eventLimit) {
-        const candidates = allEvents.filter((event) => !ignoreEvents.includes(event.type));
+        const candidates = allEvents.filter((event) =>
+            !ignoreEvents.includes(event.type) &&
+            !(hidePrivateRepoActivity && event.public === false)
+        );
 
         const keepFlags = await Promise.all(
             candidates.map(async (event) => !(await isTriggeredByGitHubActions(event)))
@@ -47513,12 +47698,50 @@ async function fetchActivityRows() {
     return buildActivityRows(filteredEvents, { eventEmojiMap: eventEmojiMap, eventTemplate: eventTemplate, hideDetailsOnPrivateRepos: hideDetailsOnPrivateRepos });
 }
 
-async function fetchAndFilterEvents() {
-    const rows = await fetchActivityRows();
-    return formatActivity(rows, { style: style, outputMode: outputMode, svgOutput: svgOutput });
+
+
+;// CONCATENATED MODULE: ./src/utils/formatActivity.js
+
+
+
+function htmlText(value) {
+    return escapeXml(value)
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$1</a>');
 }
 
+function tableCell(value) {
+    return value.replace(/\|/g, '&#124;').replace(/\r?\n/g, '<br>');
+}
 
+// Linked pictures without spaces in between, so GitHub places them side by side.
+function cardList(rows, outputPath, cardsPath) {
+    if (!rows.length) return '';
+    const folder = external_path_namespaceObject.posix.relative(external_path_namespaceObject.posix.dirname(outputPath), cardsPath);
+    const cards = rows.map((row, index) => {
+        const src = `${folder}/${index + 1}.svg`.split('/').map(encodeURIComponent).join('/');
+        const image = `<img src="${src}" alt="${escapeXml(`${plainText(row.description)}, ${row.date}`)}">`;
+        return row.url ? `<a href="${escapeXml(row.url)}">${image}</a>` : image;
+    });
+    return `<p>${cards.join('')}</p>`;
+}
+
+function formatActivity(rows, { style = 'MARKDOWN', outputMode = 'list', outputPath = 'README.md', cardsPath = 'activity-log', svgStyle, svgCss } = {}) {
+    if (outputMode === 'svg') return renderList(rows, svgStyle, svgCss);
+    if (outputMode === 'cards') return cardList(rows, outputPath, cardsPath);
+    if (outputMode === 'table') {
+        const headers = ['Date', 'Event', 'Repository', 'Description'];
+        const cells = rows.map(row => [row.date, row.type, row.repoUrl ? `[${row.repo}](${row.repoUrl})` : row.repo, row.description]);
+        if (style === 'HTML') {
+            return `<table>\n<thead><tr>${headers.map(label => `<th>${label}</th>`).join('')}</tr></thead>\n<tbody>\n${cells.map(row => `<tr>${row.map(cell => `<td>${htmlText(cell)}</td>`).join('')}</tr>`).join('\n')}\n</tbody>\n</table>`;
+        }
+        return [`| ${headers.join(' | ')} |`, '| --- | --- | --- | --- |', ...cells.map(row => `| ${row.map(tableCell).join(' | ')} |`)].join('\n');
+    }
+    const items = rows.map((row, index) => style === 'HTML'
+        ? `<li>${htmlText(row.description)}</li>`
+        : `${index + 1}. ${row.description}`);
+    return style === 'HTML' ? `<ol>\n${items.join('\n')}\n</ol>` : items.join('\n');
+}
 
 ;// CONCATENATED MODULE: ./src/utils/file.js
 
@@ -47575,27 +47798,31 @@ function replaceActivitySection(content, activity) {
     return `${content.substring(0, start + startMarker.length)}\n${activity}\n${content.substring(end)}`;
 }
 
-function prepareOutput(activity) {
-    const current = svgOutput && !external_fs_namespaceObject.existsSync(outputPath) ? '' : external_fs_namespaceObject.readFileSync(outputPath, 'utf-8');
-    const updated = svgOutput ? activity : replaceActivitySection(current, activity);
-    if (updated === null || updated === current) {
-        notice('📄 No changes in output file, skipping...');
-        logDebugActivity(activity);
-        return null;
+// Returns the files that differ from the checked-out repository.
+function prepareOutput(activity, extraFiles) {
+    const read = (file) => external_fs_namespaceObject.existsSync(file) ? external_fs_namespaceObject.readFileSync(file, 'utf-8') : null;
+    const changed = extraFiles.filter((file) => read(file.path) !== file.content);
+    const content = outputMode === 'svg' ? activity : replaceActivitySection(external_fs_namespaceObject.readFileSync(outputPath, 'utf-8'), activity);
+    if (content !== null && content !== read(outputPath)) {
+        changed.push({ path: outputPath, content });
     }
-    return updated;
+    return changed;
 }
 
-// Update the requested output file and push changes.
-async function updateOutput(activity) {
+// Update the requested output file, plus any extra files it needs, and push them as one commit.
+async function updateOutput(activity, extraFiles = []) {
     try {
         if (!activity || activity.trim().length === 0) {
             warning('⚠️ No activity to update. The output file will not be changed.');
             return;
         }
 
-        const updatedContent = prepareOutput(activity);
-        if (updatedContent === null) return;
+        const changedFiles = prepareOutput(activity, extraFiles);
+        if (changedFiles.length === 0) {
+            notice('📄 No changes in output, skipping...');
+            logDebugActivity(activity);
+            return;
+        }
 
         // Log debug activity and skip update if ACT or dryRun is enabled
         if (process.env.ACT || dryRun) {
@@ -47631,12 +47858,12 @@ async function updateOutput(activity) {
             owner,
             repo,
             base_tree: treeSha,
-            tree: [{
-                path: getRepoRelativeOutputPath(outputPath),
+            tree: changedFiles.map((file) => ({
+                path: getRepoRelativeOutputPath(file.path),
                 mode: '100644',
                 type: 'blob',
-                content: updatedContent
-            }]
+                content: file.content
+            }))
         });
 
         notice('✅ Output generated successfully!');
@@ -47674,6 +47901,9 @@ async function updateOutput(activity) {
 
 
 ;// CONCATENATED MODULE: ./src/index.js
+
+
+
 
 
 
@@ -47735,8 +47965,12 @@ function failWithSupportMessage(error) {
 
 // Main function to execute the update process
 async function main() {
-    const activity = await fetchAndFilterEvents();
-    await updateOutput(activity);
+    const { outputMode, cardsPath, svgStyle, svgCss } = config_namespaceObject;
+    const rows = await fetchActivityRows();
+    const cards = outputMode === 'cards'
+        ? renderCards(rows, svgStyle, svgCss).map((content, index) => ({ path: `${cardsPath}/${index + 1}.svg`, content }))
+        : [];
+    await updateOutput(formatActivity(rows, config_namespaceObject), cards);
 }
 
 process.on('unhandledRejection', (error) => failWithSupportMessage(error));

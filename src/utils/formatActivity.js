@@ -1,12 +1,5 @@
-function escapeXml(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;'
-    })[character]);
-}
-
-function plainText(value) {
-    return value.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/`([^`]+)`/g, '$1');
-}
+import path from 'path';
+import { escapeXml, plainText, renderList } from './svg.js';
 
 function htmlText(value) {
     return escapeXml(value)
@@ -18,46 +11,21 @@ function tableCell(value) {
     return value.replace(/\|/g, '&#124;').replace(/\r?\n/g, '<br>');
 }
 
-export function wrapText(value, width = 80) {
-    const lines = [];
-    let line = '';
-    for (const word of value.split(/\s+/u)) {
-        const characters = Array.from(word);
-        if (line && Array.from(line).length + characters.length + 1 > width) {
-            lines.push(line);
-            line = '';
-        }
-        while (characters.length > width) {
-            lines.push(characters.splice(0, width).join(''));
-        }
-        if (characters.length) line += (line ? ' ' : '') + characters.join('');
-    }
-    if (line) lines.push(line);
-    return lines.length ? lines : [''];
+// Linked pictures without spaces in between, so GitHub places them side by side.
+function cardList(rows, outputPath, cardsPath) {
+    if (!rows.length) return '';
+    const folder = path.posix.relative(path.posix.dirname(outputPath), cardsPath);
+    const cards = rows.map((row, index) => {
+        const src = `${folder}/${index + 1}.svg`.split('/').map(encodeURIComponent).join('/');
+        const image = `<img src="${src}" alt="${escapeXml(`${plainText(row.description)}, ${row.date}`)}">`;
+        return row.url ? `<a href="${escapeXml(row.url)}">${image}</a>` : image;
+    });
+    return `<p>${cards.join('')}</p>`;
 }
 
-export function formatActivity(rows, { style = 'MARKDOWN', outputMode = 'list', svgOutput = false } = {}) {
-    if (svgOutput || outputMode === 'svg' || style === 'SVG') {
-        let y = 52;
-        const textX = 20 + (String(rows.length).length + 2) * 10;
-        const text = rows.map((row, index) => {
-            const rowY = y;
-            const lines = wrapText(plainText(row.description));
-            const body = lines.map(line => {
-                const element = `<text class="description" x="${textX}" y="${y}" dominant-baseline="hanging">${escapeXml(line)}</text>`;
-                y += 22;
-                return element;
-            }).join('\n');
-            y += 12;
-            return `<g class="activity-row"><text class="ordinal" x="${textX - 12}" y="${rowY}" text-anchor="end" dominant-baseline="hanging">${index + 1}.</text>\n${body}</g>`;
-        }).join('\n');
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${y + 12}" viewBox="0 0 900 ${y + 12}" role="img" aria-labelledby="title">
-<title id="title">Recent Activity</title>
-<style>text { font: 16px ui-monospace, monospace; fill: #24292f; } @media (prefers-color-scheme: dark) { text { fill: #c9d1d9; } }</style>
-<text x="20" y="16" dominant-baseline="hanging" font-weight="bold">Recent Activity</text>
-${text}
-</svg>\n`;
-    }
+export function formatActivity(rows, { style = 'MARKDOWN', outputMode = 'list', outputPath = 'README.md', cardsPath = 'activity-log', svgStyle, svgCss } = {}) {
+    if (outputMode === 'svg') return renderList(rows, svgStyle, svgCss);
+    if (outputMode === 'cards') return cardList(rows, outputPath, cardsPath);
     if (outputMode === 'table') {
         const headers = ['Date', 'Event', 'Repository', 'Description'];
         const cells = rows.map(row => [row.date, row.type, row.repoUrl ? `[${row.repo}](${row.repoUrl})` : row.repo, row.description]);

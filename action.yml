@@ -15,11 +15,26 @@ inputs:
     description:  Specifies the format in which the output should be rendered (MARKDOWN, HTML or SVG).
     default:  MARKDOWN
   OUTPUT_MODE:
-    description: Output layout (list, table or svg). SVG creates a standalone image.
+    description: Output layout. list, table, svg (one standalone image) or cards (one linked image per event).
     default: list
   OUTPUT_PATH:
-    description: Output file path (.md for list/table, .svg for SVG). Overrides README_PATH.
+    description: Output file path (.svg for OUTPUT_MODE svg, otherwise the README). Overrides README_PATH.
     required: false
+  CARDS_PATH:
+    description: The folder for the images of OUTPUT_MODE cards.
+    required: false
+    default: activity-log
+  SVG_STYLE:
+    description: |
+      Optional YAML object with the look of the images in OUTPUT_MODE svg and cards.
+      Colors: background, text, muted, accent, border. Numbers: radius, rotate, width.
+      Colors for dark mode only go below dark.
+    required: false
+    default: ""
+  SVG_CSS:
+    description: Optional CSS that is added to the images in OUTPUT_MODE svg and cards.
+    required: false
+    default: ""
   GROUP_EVENTS:
     description: Group repeated pushes to the same repository and branch before applying EVENT_LIMIT.
     default: 'false'
@@ -29,6 +44,10 @@ inputs:
     default:  '[]'
   HIDE_DETAILS_ON_PRIVATE_REPOS:
     description:  Hide details (branch/tag name) on private repositories
+    required: false
+    default:  'false'
+  HIDE_PRIVATE_REPO_ACTIVITY:
+    description:  Hide all activity from private repositories
     required: false
     default:  'false'
   README_PATH:

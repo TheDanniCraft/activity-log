@@ -21,6 +21,6 @@ export function buildActivityRows(events, { eventEmojiMap, eventTemplate, hideDe
             }
         }
         if (event.count > 1 && !eventTemplate?.includes('{count}')) description += ` (${event.count}×)`;
-        return { description, date: data.date, type: data.event_type, repo: data.repo, repoUrl: data.repo_url };
+        return { description, date: data.date, type: data.event_type, repo: data.repo, repoUrl: data.repo_url, url: data.url };
     });
 }

@@ -1,389 +1,232 @@
-<h1 align="center" id="title">Activity Log</h1>
+<!-- portal:top:start -->
+<p align="center"><sub>The top place in this README is free. <a href="https://donate.thedannicraft.de/top/activity-log">Put your logo here</a></sub></p>
+<!-- portal:top:end -->
 
-![activity log](https://socialify.git.ci/TheDanniCraft/activity-log/image?forks=1&issues=1&language=1&logo=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F66677362&name=1&owner=1&pattern=Solid&pulls=1&stargazers=1&theme=Auto)
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/logo-dark.svg">
+    <img src="brand/logo/logo-light.svg" alt="Activity Log" width="420">
+  </picture>
+</h1>
+
+<p align="center"><strong>Your README, always up to date.</strong><br>A GitHub Action that writes your latest GitHub activity into your README.</p>
 
 <p align="center">
-    <img src="https://img.shields.io/badge/Made%20with%20Love%E2%9D%A4%EF%B8%8F-black?style=for-the-badge" alt="made with love">
-    <img src="https://img.shields.io/badge/Node.JS-node?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white&amp;color=%235FA04E" alt="nodejs">
-    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TheDanniCraft/endpoints/refs/heads/master/badge/activity-log.json&style=for-the-badge" alt="Count of Action Users">
-    <img src="https://www.codefactor.io/repository/github/thedannicraft/activity-log/badge?style=for-the-badge" alt="CodeFactor Grade">
-    <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-<a href="#contributors"><img src="https://img.shields.io/github/all-contributors/TheDanniCraft/activity-log?style=for-the-badge" alt="All Contributors"></a>
+  <a href="https://github.com/marketplace/actions/github-activity-log"><img src="https://img.shields.io/badge/GitHub-Marketplace-2da44e?style=flat-square" alt="GitHub Marketplace"></a>
+  <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TheDanniCraft/endpoints/refs/heads/master/badge/activity-log.json&style=flat-square&color=2da44e" alt="Number of users">
+  <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
+<a href="#contributors"><img src="https://img.shields.io/github/all-contributors/TheDanniCraft/activity-log?style=flat-square&color=2da44e" alt="All Contributors"></a>
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 </p>
 
-A GitHub Action that displays the latest activity from your GitHub account in a Markdown list, a table, or a standalone SVG image. Customize the displayed events, set a limit on the number of events, and ignore specific event types. Ideal for keeping your personal README file current with recent contributions and changes.
+## What it looks like
 
-> [!WARNING]
-> GitHub recently changed rate limits. See [Rate Limiting](#-rate-limiting) for more info.
-
-## 📚 Project Docs
-
-- [Contributing Guidelines](./CONTRIBUTING.md)
-- [Security Policy](./SECURITY.md)
-- [Support Guide](./SUPPORT.md)
-- [Code of Conduct](./CODE_OF_CONDUCT.md)
-
-## 🛠️Features
-
-- Customizable Event Limits
-- Event Filtering
-- Flexibility with Inputs
-- Customizable
-- Dry Run Mode (preview changes without committing)
-- Custom Commit Messages
-- List, Table and SVG Output Modes
-- Markdown or HTML Output Styles
-- Optional Grouping of Repeated Pushes
-- Hide Details on Private Repositories
-
-## ✍️ Example
+This list is live. The action updates it every 30 minutes.
 
 <!--START_SECTION:activity-->
-1. 🔥 Deleted a branch renovate/github-actions/daily-non-major in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Oct 31, 2026
-2. 🔥 Deleted a branch fix/newsletter-horizontal-verification in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify) on Oct 31, 2026
-3. 🚀 Committed to fix/newsletter-horizontal-verification in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/24d9f922015a9813fb1fcd4b12c0998dc417aa64) on Oct 31, 2026
-4. 🚀 Committed to fix/newsletter-horizontal-verification in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/566b959680d801a1ae48eeb270e310fbc5157916) on Oct 31, 2026
-5. 🚀 Committed to fix/newsletter-horizontal-verification in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/81f826c8c733f427e71717740e1af25d558f4e22) on Oct 31, 2026
-6. 🚀 Committed to fix/public-page-navigation in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/89d7b4c326876fe90b7115d76533ef615b48c1c1) on Oct 31, 2026
-7. 🚀 Committed to fix/newsletter-horizontal-verification in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/b8b0eb70deb5b5b868144103347084faa09ebbc1) on Oct 31, 2026
-8. 🚀 Committed to fix/grafana-guide-labels in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/af6e9dae54e1ddab6b7c65bd65ae27959541b576) on Oct 31, 2026
-9. 🚀 Committed to fix/public-page-navigation in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/99adee023dd9d090fa66ad96598316e8817a637a) on Oct 31, 2026
-10. 🚀 Committed to fix/public-page-navigation in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/60049a067595517708c228e6ecb5b9d7bc6f58db) on Oct 31, 2026
+1. 🔀 Merged PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
+2. 🏷️ Added a label to PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
+3. 🔀 Opened PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
+4. 🔥 Deleted a branch chore/profile-sponsors in [payloadbay/.github](https://github.com/payloadbay/.github) on Dec 31, 2026
+5. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/e1926b954af65c44140b12ac0a17c23b04af4d74) on Dec 31, 2026
 <!--END_SECTION:activity-->
 
-This repository keeps the linked Markdown list so individual event links work in
-the README. Grouping reduces repeated entries; automated updates still edit this
-section. SVG is optional and does not support interactive links when embedded.
+Commits, pull requests, issues, reviews, comments, stars, forks, releases and more: you choose [what shows up](#events) and [how it looks](#make-it-yours).
 
-## 📖Usage
+## Quick start
 
-### 1. Choose How to Display Activity
-
-For the **default Markdown list**, add section markers to your README:
+**1. Mark the place in your `README.md`**
 
 ```markdown
 <!--START_SECTION:activity-->
 <!--END_SECTION:activity-->
 ```
 
-For **SVG**, add an image link instead (no section markers needed):
+**2. Create a token**
 
-```markdown
-![Recent GitHub activity](./activity-log.svg)
-```
+[Create a personal access token](https://github.com/settings/tokens/new?description=Github%20Activity%20Log%20(TheDanniCraft/activity-log)&scopes=repo) (the link fills in everything you need) and copy it. Then save it in your repository under **Settings > Secrets and variables > Actions** as a new secret named `TOKEN`.
 
-Choose the matching inputs in [Output Modes](#-output-modes). Keep one active
-workflow and choose one output mode for it. This repository uses the default list option.
+The `repo` scope also includes your private activity. You decide [how much of it is shown](#private-activity).
 
-### 2. Create a Personal Access Token
-
-<details open>
-  <summary><strong>Quick Setup</strong> <i>(Recommended)</i></summary>
-
-  1. To create a personal access token with the necessary permissions, click this [link to create a new token](https://github.com/settings/tokens/new?description=Github%20Activity%20Log%20(TheDanniCraft/activity-log)&scopes=repo). This link pre-fills the token description and scopes for your convenience.
-  2. On the token creation page, review the pre-filled data and set the expiration date to "Never".
-  3. Click "Generate token" and copy the token (be sure to save it as you won’t be able to see it again).
-
-</details>
-
-<details>
-  <summary><strong>Manual Setup</strong></summary>
-
-  1. Go to your GitHub [Personal Access Tokens settings](https://github.com/settings/tokens).
-  2. Click on "Generate new token".
-  3. Provide a descriptive name for the token, such as `Github Activity Log (TheDanniCraft/activity-log)`.
-  4. Select the `repo` scope (recommended if you want private repo activity to show up).
-  5. Set the expiration date to "Never".
-  6. Click "Generate token" and copy the token (be sure to save it as you won’t be able to see it again).
-
-</details>
-
-### 3. Add the Token as a Repository Secret
-
-1. Navigate to your GitHub repository.
-2. Go to "Settings" > "Secrets and variables" > "Actions".
-3. Click "New repository secret".
-4. Name the secret (e.g., `TOKEN`).
-5. Paste the personal access token into the value field.
-6. Click "Add secret".
-
-### 4. Create the Workflow File
-
-Create a new file in your repository under `.github/workflows/`, for example, `activity-log.yml`. Add the following content to this file:
+**3. Add the workflow** as `.github/workflows/activity-log.yml`
 
 ```yml
-# .github/workflows/update-activity.yml:
-
 name: Update GitHub Activity
 
 on:
   schedule:
-    - cron: "*/30 * * * *" # Runs every 30 minutes
-  workflow_dispatch: # Allows manual triggering
+    - cron: "*/30 * * * *" # every 30 minutes
+  workflow_dispatch: # lets you start it by hand
+
+permissions:
+  contents: write
 
 jobs:
   update-activity:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update GitHub Activity
-        uses: TheDanniCraft/activity-log@v1
+      - uses: TheDanniCraft/activity-log@v1
         with:
-          GITHUB_USERNAME: "thedannicraft"
-          GITHUB_TOKEN: ${{ secrets.TOKEN }} # Ensure this matches the secret name in repository settings
+          GITHUB_USERNAME: "your-username"
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
 ```
 
-Take a look at all possible [Inputs](#inputs) for customization
+That's it. Start the workflow once by hand or wait for the next run.
 
-The above job runs every half an hour, you can change it as you wish based on the [cron syntax](https://crontab.guru).
+## Sponsors
 
-Please note that only those public events that belong to the following list show up:
+Activity Log is free and open source. Sponsors and backers help keep it that way.
 
-- `CreateEvent`
-- `PushEvent`
-- `IssuesEvent`
-  - `opened`
-  - `edited`
-  - `closed`
-  - `reopened`
-  - `assigned`
-  - `unassigned`
-  - `labeled`
-  - `unlabeled`
-- `PullRequestEvent`
-  - `opened`
-  - `edited`
-  - `closed`
-  - `merged`
-  - `reopened`
-  - `assigned`
-  - `unassigned`
-  - `review_requested`
-  - `review_request_removed`
-  - `labeled`
-  - `unlabeled`
-  - `synchronize`
-- `ReleaseEvent`
-- `ForkEvent`
-- `CommitCommentEvent`
-- `IssueCommentEvent`
-- `PullRequestReviewEvent`
-- `PullRequestReviewCommentEvent`
-- `RepositoryEvent`
-- `WatchEvent`
-- `StarEvent`
-- `PublicEvent`
-- `GollumEvent`
+<!-- portal:sponsors:start -->
+<p align="center"><strong>Backers</strong></p>
+<p align="center">
+  <a href="https://donate.thedannicraft.de/"><img src="https://donate.thedannicraft.de/readme/join.svg" alt="Become a backer or sponsor" title="Become a backer or sponsor" height="40"></a>
+</p>
+<!-- portal:sponsors:end -->
 
-You can find an example [here](https://github.com/TheDanniCraft/activity-log/blob/master/.github/workflows/update-activity.yml).
+## Inputs
 
-### Inputs
+Only `GITHUB_USERNAME` and `GITHUB_TOKEN` are required. The token has to belong to that user.
 
-| **Input**                       | **Description**                                                                                                                                                                 | **Required**     | **Default**                             | **Possible Options**                                                        |
-|---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|-----------------------------------------|-----------------------------------------------------------------------------|
-| `GITHUB_USERNAME`               | Your GitHub username.                                                                                                                                                           | ✅               | `-`                                     | A valid GitHub username                                                     |
-| `GITHUB_TOKEN`                  | Your GitHub token.                                                                                                                                                              | ✅               | `-`                                     | A valid GitHub access token (must belong to the specified GitHub username)  |
-| `EVENT_LIMIT`                   | The maximum number of rows to display (after grouping, when enabled). See [Rate Limiting](#-rate-limiting).                                                                                                 | ❌               | `10`                                    | Any positive integer (250 max.)                                             |
-| `OUTPUT_STYLE`                  | Specifies the format in which your output should be rendered. <br> <ins>Must be one of:</ins> <br> - `MARKDOWN`: Output in Markdown format <br> - `HTML`: Output in HTML format <br> - `SVG`: Standalone transparent SVG | ❌               | `MARKDOWN`                              | `MARKDOWN`, `HTML` or `SVG`                                                        |
-| `IGNORE_EVENTS`                 | The events to ignore, specified as a JSON array.                                                                                                                                | ❌               | `[]`                                    | JSON array of event types (e.g., `["PushEvent", "PullRequestEvent"]`)       |
-| `HIDE_DETAILS_ON_PRIVATE_REPOS` | Hide details (branch/tag name) on private repositories                                                                                                                          | ❌               | `false`                                 | `true` or `false`                                                           |
-| `OUTPUT_MODE` | Layout: `list`, `table`, or `svg` (standalone image). | ❌ | `list` | `list`, `table`, `svg` |
-| `OUTPUT_PATH` | Output file; takes precedence over `README_PATH`. | ❌ | `README.md` (`activity-log.svg` for SVG) | `.md` / `.markdown`, or `.svg` for SVG |
-| `GROUP_EVENTS` | Combine repeated pushes to the same repository, branch, actor and visibility. | ❌ | `false` | `true`, `false` |
-| `README_PATH`                   | Deprecated alias for `OUTPUT_PATH`.                                                                                                                                                   | ❌               | `README.md`                             | Any valid file path                                                         |
-| `COMMIT_MESSAGE`                | Commit message used when updating the README file.                                                                                                                              | ❌               | `Update README.md with latest activity`  | Any valid commit message                                                    |
-| `EVENT_EMOJI_MAP`               | Optional YAML object mapping event types to emojis. (See [🎨 Customizing Emojis](https://github.com/TheDanniCraft/activity-log#-customizing-emojis))                            | ❌               | `""`                                    | YAML object mapping event types to emojis                                   |
-| `EVENT_TEMPLATE`                | Template used to render all events. Placeholders: `{emoji}`, `{event_type}`, `{action}`, `{subject}`, `{verb}`, `{repo}`, `{repo_url}`, `{date}`, `{number}`, `{url}`, `{ref}`, `{ref_type}`, `{count}`            | ❌              | `"{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"`                                    | Template string                                                             |
-| `DRY_RUN`                       | Enable dry run mode (no changes will be committed)                                                                                                                              | ❌               | `false`                                 | `true` or `false`                                                           |
+| Input | What it does | Default |
+| --- | --- | --- |
+| `EVENT_LIMIT` | How many entries are shown, up to 250 | `10` |
+| `GROUP_EVENTS` | Combines repeated pushes to the same branch into one entry | `false` |
+| `OUTPUT_MODE` | `list`, `table`, [`svg` or `cards`](#pictures) | `list` |
+| `OUTPUT_STYLE` | `MARKDOWN` or `HTML`, for `list` and `table` | `MARKDOWN` |
+| `IGNORE_EVENTS` | Events to leave out, as a JSON array such as `["PushEvent", "ForkEvent"]` | `[]` |
+| `EVENT_TEMPLATE` | The [template](#make-it-yours) for every entry | see below |
+| `EVENT_EMOJI_MAP` | Your own [emojis](#make-it-yours) for each event | built-in emojis |
+| `HIDE_DETAILS_ON_PRIVATE_REPOS` | Hides branch and tag names of private repositories | `false` |
+| `HIDE_PRIVATE_REPO_ACTIVITY` | Leaves out [private activity](#private-activity) completely | `false` |
+| `OUTPUT_PATH` | The file to update. Replaces `README_PATH`, which still works. | `README.md`, for `svg` `activity-log.svg` |
+| `CARDS_PATH` | The folder for the [cards](#pictures) | `activity-log` |
+| `SVG_STYLE` | Colours and shape of the [pictures](#pictures) | GitHub's colours |
+| `SVG_CSS` | Your own CSS for the [pictures](#pictures) | empty |
+| `COMMIT_MESSAGE` | The message of the update commit | `Update README.md with latest activity` |
+| `DRY_RUN` | Shows the result in the log without committing | `false` |
 
-## 🎨 Customizing Emojis
+## Make it yours
 
-You can personalize the emojis shown for each event type using the `EVENT_EMOJI_MAP` input. This input accepts a YAML object mapping event types (and subtypes) to your preferred emojis.
-
-**Example usage in your workflow:**
-
-```yaml
-uses: TheDanniCraft/activity-log@v1
-with:
-  GITHUB_USERNAME: "thedannicraft"
-  GITHUB_TOKEN: ${{ secrets.TOKEN }}
-  EVENT_EMOJI_MAP: |
-    PushEvent: "🚀"
-    CreateEvent: "✨"
-    DeleteEvent: "🔥"
-    IssuesEvent: |
-      opened: "🆕"
-      closed: "✅"
-```
-
-Reference the `EVENT_EMOJI_MAP` input in the [Inputs](#inputs) table above for more details.
-
-## 🖼️ Output Modes
-
-Use the same workflow shown above and choose **one** configuration below. All
-modes share templates, emojis, private-repository redaction and UTC dates.
-`OUTPUT_PATH` overrides the deprecated `README_PATH` alias.
-
-### Default: Markdown List
-
-Existing workflows need no changes. The list replaces only the content between
-the README activity markers.
-
-```yaml
-with:
-  GITHUB_USERNAME: your-username
-  GITHUB_TOKEN: ${{ secrets.TOKEN }}
-  OUTPUT_MODE: list
-  OUTPUT_STYLE: MARKDOWN
-  OUTPUT_PATH: README.md
-```
-
-Example: `1. 📝 Committed to main in octocat/hello-world (3×)`.
-
-### Table
-
-Use the same README markers. The table has Date, Event, Repository and Description
-columns. For an HTML list or HTML table inside Markdown, set `OUTPUT_STYLE: HTML`.
-
-```yaml
-with:
-  GITHUB_USERNAME: your-username
-  GITHUB_TOKEN: ${{ secrets.TOKEN }}
-  OUTPUT_MODE: table
-  OUTPUT_STYLE: MARKDOWN
-  OUTPUT_PATH: README.md
-```
-
-### Optional SVG Image
-
-SVG writes a standalone transparent image. The README embeds it once; later runs
-commit changes to the image, avoiding repeated edits to the README. Text stays
-selectable when the SVG is opened directly; an embedded image behaves as an image.
-Links inside event descriptions become plain text in SVG. Browsers disable
-interaction inside SVG images embedded with `<img>` or Markdown image syntax;
-adding anchors inside the SVG does not enable individual event links there.
-Use list/table when clickable event links are required in the README. Long descriptions wrap, including long branch names. Wrapped lines align beneath the event text rather than the number column.
-
-```yaml
-with:
-  GITHUB_USERNAME: your-username
-  GITHUB_TOKEN: ${{ secrets.TOKEN }}
-  OUTPUT_MODE: svg
-  OUTPUT_PATH: activity-log.svg
-  GROUP_EVENTS: 'true'
-```
-
-`OUTPUT_STYLE: SVG` also selects SVG output. SVG paths must end in `.svg`;
-list/table paths must end in `.md` or `.markdown` and contain the section markers.
-When paths are omitted, defaults are `README.md` or `activity-log.svg` for SVG.
-No existing SVG file is needed. `OUTPUT_STYLE: SVG` cannot be combined with table mode.
-
-For a separate automation repository, embed its raw image URL in your profile README:
-
-```markdown
-![Recent activity](https://raw.githubusercontent.com/YOUR_USER/YOUR_AUTOMATION_REPO/main/activity-log.svg)
-```
-
-The action still commits the image into the repository and branch running the
-workflow. Only the embedded image link is needed in the profile repository.
-See [the single active reference workflow](.github/workflows/update-activity.yml).
-
-### Group Repeated Pushes
-
-Set `GROUP_EVENTS: 'true'` to combine pushes to the same repository and branch by
-the same actor and visibility, including nonadjacent pushes. Groups keep the
-newest position and commit link. Other event types stay separate so their subjects
-and links are preserved. Ignored events and bot pushes are filtered first;
-`EVENT_LIMIT` applies to rows **after** grouping. Grouping is off by default.
-
-Grouping scans the available window, up to GitHub's last 300 events; it can use
-more API requests than the ungrouped mode, which can stop once the limit is met.
-Custom templates can use `{count}` (1 for an individual event). If omitted, grouped
-rows append a count such as `(3×)`.
-
-### Examples and Screenshots
-
-Browse the committed [examples](examples/README.md) for list, table and SVG output,
-with light/dark screenshots covering grouped pushes, issues, merged PRs, reviews,
-comments, releases, branches, stars, forks, wiki edits, private activity and long
-text. The SVG examples demonstrate image layout, not clickable embedded links.
-
-Regenerate the examples manually from one offline fixture:
-
-```bash
-bun install --frozen-lockfile
-bun run preview
-bunx playwright install --with-deps chromium
-bun run preview:screenshots
-```
-
-Open `examples/index.html` for a local comparison. These commands prepare events
-once and render every mode with **zero GitHub API requests**. They write ordinary
-files directly into `examples/`. There is no preview CI job or archive generation.
-The HTML wrapper approximates Markdown presentation; GitHub's styling may vary.
-
-To reuse a saved GitHub events JSON array:
-
-```bash
-bun run preview -- examples path/to/events.json
-```
-
-Application code can call `fetchActivityRows()` once and pass the returned rows
-to `formatActivity()` for each mode. Rendering requires no further API calls;
-only the selected production mode is committed by the scheduled workflow.
-For a production preview without committing, use `DRY_RUN: 'true'` (fetches real events).
-
-## 🎯 Custom Event Templates
-
-You can customize event rendering with one global template using `EVENT_TEMPLATE`.
-
-Supported placeholders:
-
-- `{count}`: Number of grouped events (1 for an individual event)
-- `{emoji}`: Event emoji from the default map or `EVENT_EMOJI_MAP` (example: `🚀`)
-- `{event_type}`: Raw GitHub event type (example: `PushEvent`)
-- `{action}`: Human-readable action text (example: `Committed`, `Opened`, `Merged`)
-- `{subject}`: Event object for readable phrasing (example: `PR`, `issue`, `commit`, `release`)
-- `{verb}`: Connector based on legacy phrasing (example: `to`, `in`, or empty)
-- `{repo}`: Repository name (or `a private repository` for private events)
-- `{repo_url}`: Repository URL (example: `https://github.com/TheDanniCraft/activity-log`)
-- `{date}`: Formatted event date in UTC (example: `Mar 10, 2026`)
-- `{number}`: Issue/PR number when available (example: `#110`)
-- `{url}`: Link to the related resource (commit/comment/review/PR/issue/release when available, otherwise the repository URL for public events)
-- `{ref}`: Branch/tag ref when available (example: `main`, `v1.2.0`)
-- `{ref_type}`: Ref type for create/delete events (example: `branch`, `tag`, `repository`)
-
-Example:
+**Template.** `EVENT_TEMPLATE` sets the wording of every entry. This is the default:
 
 ```yaml
 EVENT_TEMPLATE: "{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"
 ```
 
-## ⚠️ Rate Limiting
+<details>
+<summary>All placeholders</summary>
 
-GitHub has API rate limits. They are documented here:
+| Placeholder | Meaning | Example |
+| --- | --- | --- |
+| `{emoji}` | Emoji of the event | `🚀` |
+| `{event_type}` | GitHub's name of the event | `PushEvent` |
+| `{action}` | What happened | `Committed`, `Opened`, `Merged` |
+| `{subject}` | What it happened to | `PR`, `issue`, `release` |
+| `{verb}` | Connecting word, can be empty | `to`, `in` |
+| `{repo}` | Repository, or `a private repository` | `TheDanniCraft/activity-log` |
+| `{repo_url}` | Link to the repository | `https://github.com/TheDanniCraft/activity-log` |
+| `{url}` | Link to the commit, issue or pull request, otherwise to the repository | |
+| `{number}` | Number of the issue or pull request | `#110` |
+| `{ref}` | Branch or tag | `main`, `v1.2.0` |
+| `{ref_type}` | Kind of ref | `branch`, `tag`, `repository` |
+| `{date}` | Date in UTC | `Mar 10, 2026` |
+| `{count}` | How many events an entry stands for, see `GROUP_EVENTS` | `3` |
 
-- [REST API rate limits](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api)
-- [Secondary rate limits](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)
+</details>
 
-This action respects these limits by design:
+**Emojis.** Change only the ones you want:
 
-- It waits and retries using GitHub's `retry-after` values.
-- It stands down/backs off when GitHub signals throttling.
-- It may run longer in heavy cases instead of failing immediately.
+```yaml
+EVENT_EMOJI_MAP: |
+  PushEvent: "🚀"
+  CreateEvent: "✨"
+  IssuesEvent: |
+    opened: "🆕"
+    closed: "✅"
+```
 
-## 📜License
+## Pictures
 
-[MIT](https://choosealicense.com/licenses/mit/)
+With `OUTPUT_MODE: cards` every entry becomes its own picture with its own link. They go into your README between the same two comments as the list.
 
-## ✍️Authors
+<p align="center"><img src="examples/styled/1.svg" alt="Example card: three commits to main"><img src="examples/styled/2.svg" alt="Example card: an opened issue"></p>
 
-- [@thedannicraft](https://www.github.com/thedannicraft)
+```yaml
+OUTPUT_MODE: cards
+GROUP_EVENTS: true
+SVG_STYLE: |
+  background: "#ffcb2e"
+  text: "#140c13"
+  muted: "#5b2a55"
+  accent: "#e0261e"
+  border: "#ffffff"
+  radius: 18
+  rotate: 1.5
+SVG_CSS: |
+  .card { stroke-width: 6; }
+  .description { font-weight: 800; }
+```
 
-## ✨Contributors 
+`OUTPUT_MODE: svg` draws [all entries in one picture](examples/activity-log.svg) instead and saves it as `activity-log.svg`. Your README stays untouched, so put the picture there yourself: `![Recent activity](activity-log.svg)`. GitHub does not allow links inside a picture.
 
-Thanks goes to these wonderful people: [Emoji key for contribution types](https://allcontributors.org/docs/en/emoji-key).
+<details>
+<summary>All style options</summary>
+
+| Option | What it changes |
+| --- | --- |
+| `background`, `border` | The card. With `svg` there is no card until you set one of them. |
+| `text`, `muted` | The description and the date |
+| `accent` | The line on the newest card |
+| `radius` | Roundness of the corners, 0 to 100 |
+| `rotate` | Tilt in degrees, -15 to 15. Every second card tilts the other way. |
+| `width` | Width in pixels, 200 to 1200. `400` for cards, `900` for `svg`. |
+| `dark` | Other colours for dark mode, for example `dark: { background: "#140c13" }` |
+
+`SVG_CSS` can use `.card`, `.description`, `.date`, `.line`, `.entry` and `.newest`, in `svg` also `.heading` and `.ordinal`. Pictures cannot load fonts or images from other websites, but embedded `data:` fonts work.
+
+</details>
+
+## Events
+
+<details>
+<summary>Everything that can show up</summary>
+
+| Event | Activity |
+| --- | --- |
+| `PushEvent` | Commits |
+| `PullRequestEvent` | Pull requests: `opened`, `edited`, `closed`, `merged`, `reopened`, `assigned`, `unassigned`, `review_requested`, `review_request_removed`, `labeled`, `unlabeled`, `synchronize` |
+| `PullRequestReviewEvent`, `PullRequestReviewCommentEvent`, `PullRequestReviewThreadEvent` | Reviews and their comments |
+| `IssuesEvent` | Issues: `opened`, `edited`, `closed`, `reopened`, `assigned`, `unassigned`, `labeled`, `unlabeled` |
+| `IssueCommentEvent`, `CommitCommentEvent` | Comments |
+| `WatchEvent`, `StarEvent` | Stars |
+| `ForkEvent` | Forks |
+| `ReleaseEvent` | Releases |
+| `CreateEvent`, `DeleteEvent` | New and deleted branches, tags and repositories |
+| `RepositoryEvent`, `PublicEvent` | Changes to a repository, or making it public |
+| `GollumEvent` | Wiki pages |
+
+</details>
+
+## Private activity
+
+Private entries are shown without the repository name, as `a private repository`. Two inputs hide more:
+
+- `HIDE_DETAILS_ON_PRIVATE_REPOS: true` also hides branch and tag names.
+- `HIDE_PRIVATE_REPO_ACTIVITY: true` leaves private activity out completely.
+
+GitHub only returns your [300 most recent events](https://docs.github.com/en/rest/activity/events), and private ones count toward that. With `HIDE_PRIVATE_REPO_ACTIVITY`, the action reads only your public events, so private ones take up no space.
+
+## Rate limits
+
+When GitHub [limits requests](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api), the action waits for as long as GitHub asks and then tries again. A run can take longer because of that.
+
+## Contributing
+
+Ideas, bug reports and pull requests are welcome. Start with the [contributing guidelines](./CONTRIBUTING.md). Need help? See the [support guide](./SUPPORT.md). Found a security problem? Follow the [security policy](./SECURITY.md).
+
+Thanks to everyone who has helped ([what the emojis mean](https://allcontributors.org/docs/en/emoji-key)):
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -402,21 +245,6 @@ Thanks goes to these wonderful people: [Emoji key for contribution types](https:
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+**Read more:** [How to automate your GitHub README](https://thedannicraft.blog/how-to-automate-your-github-readme/). Wrote about Activity Log yourself? [Open an issue](https://github.com/TheDanniCraft/activity-log/issues/new) with the link.
 
-## 📝 Blog Posts
-
-<table>
-  <tr>
-    <td>
-      <a href="https://thedannicraft.blog/how-to-automate-your-github-readme/">
-        <img width="140px" src="https://n8n.thedannicraft.de/webhook/bb79c6e2-3bfb-44a3-a111-f983a4410487/grabPostImage/6878fdd7970ad800016c79c0">
-      </a>
-    </td>
-    <td>
-      <a href="https://thedannicraft.blog/how-to-automate-your-github-readme/">How to automate your GitHub README</a><br/>Oct 23, 2025 • by TheDanniCraft
-    </td>
-  </tr>
-</table>
-
-Wrote a blog post about activity-log? [Open an issue](https://github.com/TheDanniCraft/activity-log/issues/new) and share the article link.
+[MIT](./LICENSE) · Made by [TheDanniCraft](https://github.com/TheDanniCraft)

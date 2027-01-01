@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="413" height="125" viewBox="0 0 413 125" role="img" aria-labelledby="title">
+<title id="title">🔀 Merged PR #56 in octocat/hello-world, Oct 31, 2026</title>
+<style>text { font: 600 15px system-ui, -apple-system, "Segoe UI", sans-serif; } .card { stroke-width: 2; } text { fill: #140c13; } .date { fill: #5b2a55; } .card { fill: #ffcb2e; } .card { stroke: #ffffff; } .line { fill: #ffffff; } .newest .line { fill: #e0261e; } @media (prefers-color-scheme: dark) { text { fill: #140c13; } .date { fill: #5b2a55; } .card { fill: #ffcb2e; } .card { stroke: #ffffff; } .line { fill: #ffffff; } .newest .line { fill: #e0261e; } }
+.date { font-size: 13px; font-weight: 400; }
+.card { stroke-width: 6; } .description { font-weight: 800; }</style>
+<g class="entry" transform="rotate(1.5 206.5 62.5) translate(6.5 10.5)">
+<rect class="card" x="1" y="1" width="398" height="102" rx="18"/>
+<rect class="line" x="18" y="20" width="5" height="64" rx="2.5"/>
+<text class="description" x="38" y="34">🔀 Merged PR #56 in octocat/hello-world</text>
+<text class="date" x="38" y="83">Oct 31, 2026</text>
+</g>
+</svg>

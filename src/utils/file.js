@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { notice, setFailed, warning } from '@actions/core';
 import { context } from '@actions/github';
-import { commitMessage, outputPath, token, dryRun, svgOutput } from '../config.js';
+import { commitMessage, outputMode, outputPath, token, dryRun } from '../config.js';
 import { createOctokit } from './octokit.js';
 
 // Helper function for debug output logic
@@ -52,27 +52,31 @@ function replaceActivitySection(content, activity) {
     return `${content.substring(0, start + startMarker.length)}\n${activity}\n${content.substring(end)}`;
 }
 
-function prepareOutput(activity) {
-    const current = svgOutput && !fs.existsSync(outputPath) ? '' : fs.readFileSync(outputPath, 'utf-8');
-    const updated = svgOutput ? activity : replaceActivitySection(current, activity);
-    if (updated === null || updated === current) {
-        notice('📄 No changes in output file, skipping...');
-        logDebugActivity(activity);
-        return null;
+// Returns the files that differ from the checked-out repository.
+function prepareOutput(activity, extraFiles) {
+    const read = (file) => fs.existsSync(file) ? fs.readFileSync(file, 'utf-8') : null;
+    const changed = extraFiles.filter((file) => read(file.path) !== file.content);
+    const content = outputMode === 'svg' ? activity : replaceActivitySection(fs.readFileSync(outputPath, 'utf-8'), activity);
+    if (content !== null && content !== read(outputPath)) {
+        changed.push({ path: outputPath, content });
     }
-    return updated;
+    return changed;
 }
 
-// Update the requested output file and push changes.
-async function updateOutput(activity) {
+// Update the requested output file, plus any extra files it needs, and push them as one commit.
+async function updateOutput(activity, extraFiles = []) {
     try {
         if (!activity || activity.trim().length === 0) {
             warning('⚠️ No activity to update. The output file will not be changed.');
             return;
         }
 
-        const updatedContent = prepareOutput(activity);
-        if (updatedContent === null) return;
+        const changedFiles = prepareOutput(activity, extraFiles);
+        if (changedFiles.length === 0) {
+            notice('📄 No changes in output, skipping...');
+            logDebugActivity(activity);
+            return;
+        }
 
         // Log debug activity and skip update if ACT or dryRun is enabled
         if (process.env.ACT || dryRun) {
@@ -108,12 +112,12 @@ async function updateOutput(activity) {
             owner,
             repo,
             base_tree: treeSha,
-            tree: [{
-                path: getRepoRelativeOutputPath(outputPath),
+            tree: changedFiles.map((file) => ({
+                path: getRepoRelativeOutputPath(file.path),
                 mode: '100644',
                 type: 'blob',
-                content: updatedContent
-            }]
+                content: file.content
+            }))
         });
 
         notice('✅ Output generated successfully!');

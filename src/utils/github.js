@@ -1,20 +1,17 @@
 import { warning } from '@actions/core';
 import { buildActivityRows } from './activityRows.js';
 import { groupActivityEvents } from './groupEvents.js';
-import { formatActivity } from './formatActivity.js';
 import { createOctokit } from './octokit.js';
 import {
     username,
     token,
     eventLimit,
-    style,
     ignoreEvents,
     hideDetailsOnPrivateRepos,
+    hidePrivateRepoActivity,
     eventEmojiMap,
     eventTemplate,
-    groupEvents,
-    outputMode,
-    svgOutput
+    groupEvents
 } from '../config.js';
 
 // Create an authenticated Octokit client
@@ -96,7 +93,7 @@ async function fetchAllStarredRepos() {
             starredRepos = starredRepos.concat(pageStarredRepos);
             page++;
         } catch (error) {
-            throw new Error(`Error fetching starred repositories: ${error.message}`);
+            throw new Error(`Error fetching starred repositories: ${error.message}`, { cause: error });
         }
     }
 
@@ -173,8 +170,14 @@ async function isTriggeredByGitHubActions(event) {
 // Function to fetch all events with pagination and apply filtering
 async function fetchEvents(page) {
     try {
+        // When private activity is hidden, use the public-only timeline so private
+        // events don't use up GitHub's 300-event window.
+        const listEvents = hidePrivateRepoActivity
+            ? octokit.rest.activity.listPublicEventsForUser
+            : octokit.rest.activity.listEventsForAuthenticatedUser;
+
         const { data: events } = await withRateLimitRetry(
-            () => octokit.rest.activity.listEventsForAuthenticatedUser({
+            () => listEvents({
                 username,
                 per_page: 100,
                 page
@@ -189,7 +192,7 @@ async function fetchEvents(page) {
 
         return events;
     } catch (error) {
-        throw new Error(`Error fetching events: ${error.message}`);
+        throw new Error(`Error fetching events: ${error.message}`, { cause: error });
     }
 }
 
@@ -202,7 +205,10 @@ async function fetchActivityRows() {
     let filteredEvents = [];
 
     while (groupEvents || filteredEvents.length < eventLimit) {
-        const candidates = allEvents.filter((event) => !ignoreEvents.includes(event.type));
+        const candidates = allEvents.filter((event) =>
+            !ignoreEvents.includes(event.type) &&
+            !(hidePrivateRepoActivity && event.public === false)
+        );
 
         const keepFlags = await Promise.all(
             candidates.map(async (event) => !(await isTriggeredByGitHubActions(event)))
@@ -245,12 +251,6 @@ async function fetchActivityRows() {
     return buildActivityRows(filteredEvents, { eventEmojiMap, eventTemplate, hideDetailsOnPrivateRepos });
 }
 
-async function fetchAndFilterEvents() {
-    const rows = await fetchActivityRows();
-    return formatActivity(rows, { style, outputMode, svgOutput });
-}
-
 export {
-    fetchAndFilterEvents,
     fetchActivityRows,
 };

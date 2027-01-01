@@ -1,5 +1,6 @@
 import { getInput, notice, setFailed } from '@actions/core';
 import { parse } from 'yaml';
+import { SVG_COLORS } from './utils/svg.js';
 
 function processIgnoreEvents(value) {
     if (!value || value.trim() === '') {
@@ -164,6 +165,87 @@ function processEventEmojiMap(value) {
     return map;
 }
 
+function fail(message) {
+    setFailed(`❌ ${message}`);
+    process.exit(1);
+}
+
+function processOutputMode(value, outputStyle) {
+    const mode = (value || 'list').trim().toLowerCase();
+    if (!['list', 'table', 'svg', 'cards'].includes(mode)) {
+        fail('OUTPUT_MODE must be list, table, svg or cards');
+    }
+    if (outputStyle !== 'SVG') return mode;
+    if (['table', 'cards'].includes(mode)) {
+        fail(`OUTPUT_STYLE SVG cannot be combined with OUTPUT_MODE ${mode}`);
+    }
+    return 'svg';
+}
+
+function processOutputPath(value, mode) {
+    const path = value || (mode === 'svg' ? 'activity-log.svg' : 'README.md');
+    if ((mode === 'svg') !== /\.svg$/i.test(path)) {
+        fail('OUTPUT_PATH must end in .svg for OUTPUT_MODE svg and must not end in .svg for everything else');
+    }
+    return path;
+}
+
+function processCardsPath(value) {
+    const path = (value || 'activity-log').trim().replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
+    if (!path || /^\/|^[a-z]:/i.test(path) || path.split('/').some((part) => ['', '.', '..'].includes(part))) {
+        fail('CARDS_PATH must be a folder inside the repository');
+    }
+    return path;
+}
+
+// Colors end up in a stylesheet, so only plain CSS colors are allowed.
+function processSvgColors(values, name) {
+    return Object.fromEntries(SVG_COLORS.filter((key) => values[key] !== undefined).map((key) => {
+        const color = String(values[key]).trim();
+        if (!/^(#[\da-f]{3,8}|[a-z]+|(rgb|hsl)a?\([\d\s.,%/]+\))$/i.test(color)) {
+            fail(`${name}.${key} must be a CSS color, for example "#ffcb2e"`);
+        }
+        return [key, color];
+    }));
+}
+
+function processSvgStyle(value) {
+    if (!value || value.trim() === '') return {};
+    let input;
+    try {
+        input = parse(value);
+    } catch (error) {
+        fail(`Failed to parse SVG_STYLE YAML: ${error.message}`);
+    }
+    const isMap = (entry) => entry && typeof entry === 'object' && !Array.isArray(entry);
+    if (!isMap(input) || (input.dark !== undefined && !isMap(input.dark))) {
+        fail('SVG_STYLE and SVG_STYLE.dark must be YAML objects');
+    }
+
+    const numbers = { radius: [0, 100], rotate: [-15, 15], width: [200, 1200] };
+    const unknown = [
+        ...Object.keys(input).filter((key) => ![...SVG_COLORS, ...Object.keys(numbers), 'dark'].includes(key)),
+        ...Object.keys(input.dark || {}).filter((key) => !SVG_COLORS.includes(key)).map((key) => `dark.${key}`)
+    ];
+    if (unknown.length) fail(`SVG_STYLE does not know ${unknown.join(', ')}`);
+
+    const result = processSvgColors(input, 'SVG_STYLE');
+    if (input.dark) result.dark = processSvgColors(input.dark, 'SVG_STYLE.dark');
+    for (const [key, [min, max]] of Object.entries(numbers)) {
+        if (input[key] === undefined) continue;
+        if (typeof input[key] !== 'number' || !(input[key] >= min && input[key] <= max)) {
+            fail(`SVG_STYLE.${key} must be a number from ${min} to ${max}`);
+        }
+        result[key] = input[key];
+    }
+    return result;
+}
+
+function processSvgCss(value) {
+    if (value.includes('<')) fail('SVG_CSS cannot contain "<"');
+    return value.trim();
+}
+
 // Load inputs from GitHub Actions
 const username = getInput('GITHUB_USERNAME', { required: true });
 const token = getInput('GITHUB_TOKEN', { required: true });
@@ -171,19 +253,13 @@ const eventLimit = processEventLimit(getInput('EVENT_LIMIT'));
 const style = processStyle(getInput('OUTPUT_STYLE'));
 const ignoreEvents = processIgnoreEvents(getInput('IGNORE_EVENTS'));
 const hideDetailsOnPrivateRepos = processBooleanInput(getInput('HIDE_DETAILS_ON_PRIVATE_REPOS'), 'HIDE_DETAILS_ON_PRIVATE_REPOS');
-const outputMode = (getInput('OUTPUT_MODE') || 'list').trim().toLowerCase();
-if (!['list', 'table', 'svg'].includes(outputMode)) {
-    throw new Error('OUTPUT_MODE must be list, table or svg');
-}
-if (style === 'SVG' && outputMode === 'table') {
-    throw new Error('OUTPUT_STYLE SVG cannot be combined with table mode');
-}
-const svgOutput = outputMode === 'svg' || style === 'SVG';
-const outputPath = getInput('OUTPUT_PATH') || getInput('README_PATH') || (svgOutput ? 'activity-log.svg' : 'README.md');
-if (svgOutput ? !/\.svg$/i.test(outputPath) : !/\.(md|markdown)$/i.test(outputPath)) {
-    throw new Error('OUTPUT_PATH must end in .svg for SVG output or .md/.markdown for list/table output');
-}
+const hidePrivateRepoActivity = processBooleanInput(getInput('HIDE_PRIVATE_REPO_ACTIVITY'), 'HIDE_PRIVATE_REPO_ACTIVITY');
 const groupEvents = processBooleanInput(getInput('GROUP_EVENTS'), 'GROUP_EVENTS');
+const outputMode = processOutputMode(getInput('OUTPUT_MODE'), style);
+const outputPath = processOutputPath(getInput('OUTPUT_PATH') || getInput('README_PATH'), outputMode);
+const cardsPath = processCardsPath(getInput('CARDS_PATH'));
+const svgStyle = processSvgStyle(getInput('SVG_STYLE'));
+const svgCss = processSvgCss(getInput('SVG_CSS'));
 const commitMessage = getInput('COMMIT_MESSAGE');
 const eventEmojiMap = processEventEmojiMap(getInput('EVENT_EMOJI_MAP'));
 const eventTemplate = processEventTemplate(getInput('EVENT_TEMPLATE'));
@@ -196,10 +272,13 @@ export {
     style,
     ignoreEvents,
     hideDetailsOnPrivateRepos,
-    outputPath,
-    outputMode,
-    svgOutput,
+    hidePrivateRepoActivity,
     groupEvents,
+    outputMode,
+    outputPath,
+    cardsPath,
+    svgStyle,
+    svgCss,
     commitMessage,
     eventEmojiMap,
     eventTemplate,
