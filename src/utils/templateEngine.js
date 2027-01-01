@@ -5,6 +5,7 @@ function escapeRegExp(input) {
 function getTemplatePlaceholders(data) {
     return {
         '{emoji}': data.emoji || '',
+        '{count}': String(data.count || 1),
         '{event_type}': data.event_type || '',
         '{action}': data.action || '',
         '{verb}': data.verb || '',
@@ -51,7 +52,7 @@ function applyTemplate(template, data) {
     return normalizeRenderedTemplate(rendered);
 }
 
-function getEventVerb(type, payload = {}) {
+function getEventVerb(type) {
     const verbByType = {
         PushEvent: 'in',
         CreateEvent: 'in',
@@ -388,9 +389,8 @@ function extractEventData(event, eventEmojiMap, hideDetailsOnPrivateRepos = fals
     const isPrivate = !event.public;
     const payload = event.payload;
     const rawAction = getEventAction(type, payload);
-    const action = toSentenceAction(getDisplayAction(type, rawAction));
     const emoji = getEventEmoji(type, rawAction, eventEmojiMap, payload);
-    const verb = getEventVerb(type, payload);
+    const verb = getEventVerb(type);
     const subject = getEventSubject(type, payload);
 
     const repoName = isPrivate ? 'a private repository' : repo.name;
@@ -399,9 +399,11 @@ function extractEventData(event, eventEmojiMap, hideDetailsOnPrivateRepos = fals
     const number = getEventNumber(payload, isPrivate);
     const url = getEventUrl(type, payload, repo.name, isPrivate);
     const ref = getEventRef(type, payload, isPrivate, hideDetailsOnPrivateRepos);
+    const action = toSentenceAction(type === 'PushEvent' && !ref ? 'committed' : getDisplayAction(type, rawAction));
 
     return {
         emoji,
+        count: event.count || 1,
         event_type: type,
         action,
         verb,

@@ -12,8 +12,38 @@ inputs:
     description:  The maximum number of events to display.
     default:  '10'
   OUTPUT_STYLE:
-    description:  Specifies the format in which the output should be rendered (MARKDOWN or HTML).
+    description:  Specifies the format in which the output should be rendered (MARKDOWN, HTML or SVG).
     default:  MARKDOWN
+  OUTPUT_MODE:
+    description: Output layout. list, table, svg (one standalone image) or card (one image with a link on every entry).
+    default: list
+  OUTPUT_PATH:
+    description: Output file path (.svg for OUTPUT_MODE svg, otherwise the README). Overrides README_PATH.
+    required: false
+  CARD_PATH:
+    description: The folder for the images of OUTPUT_MODE card.
+    required: false
+    default: activity-log
+  SVG_STYLE:
+    description: |
+      Optional YAML object with the look of the images in OUTPUT_MODE svg and card.
+      Colors: background, text, muted, accent, border. Also title, radius and rotate.
+      Colors for dark mode only go below dark.
+    required: false
+    default: ""
+  SVG_CSS:
+    description: Optional CSS that is added to the images in OUTPUT_MODE svg and card.
+    required: false
+    default: ""
+  SVG_TEMPLATE:
+    description: Optional path to your own SVG template for OUTPUT_MODE svg and card.
+    required: false
+  SVG_TEMPLATE_PHONE:
+    description: Optional path to a narrow SVG template that OUTPUT_MODE card shows on phones.
+    required: false
+  GROUP_EVENTS:
+    description: Group repeated pushes to the same repository and branch before applying EVENT_LIMIT.
+    default: 'false'
   IGNORE_EVENTS:
     description:  The events to ignore, specified as a JSON array.
     required: false
@@ -27,9 +57,8 @@ inputs:
     required: false
     default:  'false'
   README_PATH:
-    description:  The path to the README file.
+    description:  Deprecated alias for OUTPUT_PATH.
     required: false
-    default:  README.md
   COMMIT_MESSAGE:
     description:  Commit Message
     required: false
@@ -48,7 +77,7 @@ inputs:
   EVENT_TEMPLATE:
     description: |
       Template string used to render all events.
-      Placeholders: {emoji}, {event_type}, {action}, {subject}, {verb}, {repo}, {repo_url}, {date}, {number}, {url}, {ref}, {ref_type}
+      Placeholders: {emoji}, {event_type}, {action}, {subject}, {verb}, {repo}, {repo_url}, {date}, {number}, {url}, {ref}, {ref_type}, {count}
       Example: "{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"
     required: false
     default: "{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"

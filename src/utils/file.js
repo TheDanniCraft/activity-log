@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { notice, setFailed, warning } from '@actions/core';
 import { context } from '@actions/github';
-import { commitMessage, readmePath, token, dryRun } from '../config.js';
+import { commitMessage, outputMode, outputPath, token, dryRun } from '../config.js';
 import { createOctokit } from './octokit.js';
 
 // Helper function for debug output logic
@@ -18,7 +18,7 @@ function logDebugActivity(activity) {
     }
 }
 
-function getRepoRelativeReadmePath(filePath) {
+function getRepoRelativeOutputPath(filePath) {
     const normalized = filePath.replace(/\\/g, '/');
 
     if (!path.isAbsolute(filePath)) {
@@ -37,41 +37,44 @@ function getRepoRelativeReadmePath(filePath) {
     return path.basename(normalized);
 }
 
-// Function to update README.md and push changes
-async function updateReadme(activity) {
+function replaceActivitySection(content, activity) {
+    const startMarker = '<!--START_SECTION:activity-->';
+    const endMarker = '<!--END_SECTION:activity-->';
+    const start = content.indexOf(startMarker);
+    const end = content.indexOf(endMarker);
+    if (start === -1 || end === -1 || start > end) {
+        throw new Error('Section markers not found or invalid in output file.');
+    }
+    const previous = content.substring(start + startMarker.length, end).trim();
+    if (previous.replace(/\s+/g, ' ').trim() === activity.replace(/\s+/g, ' ').trim()) {
+        return null;
+    }
+    return `${content.substring(0, start + startMarker.length)}\n${activity}\n${content.substring(end)}`;
+}
+
+// Returns the files that differ from the checked-out repository.
+function prepareOutput(activity, extraFiles) {
+    const read = (file) => fs.existsSync(file) ? fs.readFileSync(file, 'utf-8') : null;
+    const changed = extraFiles.filter((file) => read(file.path) !== file.content);
+    const content = outputMode === 'svg' ? activity : replaceActivitySection(fs.readFileSync(outputPath, 'utf-8'), activity);
+    if (content !== null && content !== read(outputPath)) {
+        changed.push({ path: outputPath, content });
+    }
+    return changed;
+}
+
+// Update the requested output file, plus any extra files it needs, and push them as one commit.
+async function updateOutput(activity, extraFiles = []) {
     try {
         if (!activity || activity.trim().length === 0) {
-            warning('⚠️ No activity to update. The README.md will not be changed.');
+            warning('⚠️ No activity to update. The output file will not be changed.');
             return;
         }
 
-        const readmeContent = fs.readFileSync(readmePath, 'utf-8');
-        const startMarker = '<!--START_SECTION:activity-->';
-        const endMarker = '<!--END_SECTION:activity-->';
-
-        const startIdx = readmeContent.indexOf(startMarker);
-        const endIdx = readmeContent.indexOf(endMarker);
-
-        if (startIdx === -1 || endIdx === -1 || startIdx > endIdx) {
-            setFailed('❌ Section markers not found or invalid in README.md.');
-            return;
-        }
-
-        const currentSection = readmeContent.substring(startIdx + startMarker.length, endIdx).trim();
-        const updatedContent = [
-            readmeContent.substring(0, startIdx + startMarker.length),
-            '\n',
-            activity,
-            '\n',
-            readmeContent.substring(endIdx)
-        ].join('');
-
-        // Don't run if section didn't change
-        if (currentSection.replace(/\s+/g, ' ').trim() === activity.replace(/\s+/g, ' ').trim()) {
-            notice('📄 No changes in README.md, skipping...');
-            if (process.env.ACT || dryRun) {
-                logDebugActivity(activity);
-            }
+        const changedFiles = prepareOutput(activity, extraFiles);
+        if (changedFiles.length === 0) {
+            notice('📄 No changes in output, skipping...');
+            logDebugActivity(activity);
             return;
         }
 
@@ -104,20 +107,20 @@ async function updateReadme(activity) {
 
         const treeSha = commitData.tree.sha;
 
-        // Create a new tree with the updated README
+        // Create a new tree with the updated output.
         const { data: newTree } = await octokit.rest.git.createTree({
             owner,
             repo,
             base_tree: treeSha,
-            tree: [{
-                path: getRepoRelativeReadmePath(readmePath),
+            tree: changedFiles.map((file) => ({
+                path: getRepoRelativeOutputPath(file.path),
                 mode: '100644',
                 type: 'blob',
-                content: updatedContent
-            }]
+                content: file.content
+            }))
         });
 
-        notice('✅ README.md updated successfully!');
+        notice('✅ Output generated successfully!');
 
         // Create a new commit with the author set to github-actions[bot]
         const { data: newCommit } = await octokit.rest.git.createCommit({
@@ -145,10 +148,10 @@ async function updateReadme(activity) {
         const commitUrl = `https://github.com/${owner}/${repo}/commit/${newCommit.sha}`;
         notice(`✅ Changes pushed to the repository! Commit: ${commitUrl}`);
     } catch (error) {
-        setFailed(`❌ Error updating README.md: ${error.message}`);
+        setFailed(`❌ Error updating output: ${error.message}`);
     }
 }
 
 export {
-    updateReadme,
+    updateOutput,
 };

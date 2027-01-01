@@ -19,6 +19,7 @@ jobs:
           GITHUB_USERNAME: "thedannicraft"
           GITHUB_TOKEN: ${{ secrets.TOKEN }}
           EVENT_LIMIT: 5
+          GROUP_EVENTS: true
           OUTPUT_STYLE: MARKDOWN
           IGNORE_EVENTS: "[]"
           HIDE_DETAILS_ON_PRIVATE_REPOS: false
