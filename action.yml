@@ -15,26 +15,32 @@ inputs:
     description:  Specifies the format in which the output should be rendered (MARKDOWN, HTML or SVG).
     default:  MARKDOWN
   OUTPUT_MODE:
-    description: Output layout. list, table, svg (one standalone image) or cards (one linked image per event).
+    description: Output layout. list, table, svg (one standalone image) or card (one image with a link on every entry).
     default: list
   OUTPUT_PATH:
     description: Output file path (.svg for OUTPUT_MODE svg, otherwise the README). Overrides README_PATH.
     required: false
-  CARDS_PATH:
-    description: The folder for the images of OUTPUT_MODE cards.
+  CARD_PATH:
+    description: The folder for the images of OUTPUT_MODE card.
     required: false
     default: activity-log
   SVG_STYLE:
     description: |
-      Optional YAML object with the look of the images in OUTPUT_MODE svg and cards.
-      Colors: background, text, muted, accent, border. Numbers: radius, rotate, width.
+      Optional YAML object with the look of the images in OUTPUT_MODE svg and card.
+      Colors: background, text, muted, accent, border. Also title, radius and rotate.
       Colors for dark mode only go below dark.
     required: false
     default: ""
   SVG_CSS:
-    description: Optional CSS that is added to the images in OUTPUT_MODE svg and cards.
+    description: Optional CSS that is added to the images in OUTPUT_MODE svg and card.
     required: false
     default: ""
+  SVG_TEMPLATE:
+    description: Optional path to your own SVG template for OUTPUT_MODE svg and card.
+    required: false
+  SVG_TEMPLATE_PHONE:
+    description: Optional path to a narrow SVG template that OUTPUT_MODE card shows on phones.
+    required: false
   GROUP_EVENTS:
     description: Group repeated pushes to the same repository and branch before applying EVENT_LIMIT.
     default: 'false'

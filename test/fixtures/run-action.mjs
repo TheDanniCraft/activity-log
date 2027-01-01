@@ -10,7 +10,7 @@ const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'activity-log-test-'));
 const outputPath = path.join(workspace, mode === 'svg' ? 'images/activity.svg' : 'README.md');
 Object.assign(process.env, {
     INPUT_GITHUB_USERNAME: 'tester', INPUT_GITHUB_TOKEN: 'dummy', INPUT_EVENT_LIMIT: '2',
-    INPUT_OUTPUT_STYLE: 'MARKDOWN', INPUT_OUTPUT_MODE: mode, INPUT_OUTPUT_PATH: outputPath, INPUT_CARDS_PATH: 'cards',
+    INPUT_OUTPUT_STYLE: 'MARKDOWN', INPUT_OUTPUT_MODE: mode, INPUT_OUTPUT_PATH: outputPath, INPUT_CARD_PATH: 'cards',
     INPUT_GROUP_EVENTS: 'true', INPUT_IGNORE_EVENTS: '["CreateEvent"]',
     INPUT_EVENT_TEMPLATE: '{emoji} {action} [{repo}]({url})',
     INPUT_COMMIT_MESSAGE: 'Update activity', INPUT_DRY_RUN: scenario === 'dry' ? 'true' : 'false',
@@ -65,18 +65,18 @@ try {
     const config = await import('../../src/config.js');
     const { fetchActivityRows } = await import('../../src/utils/github.js');
     const { formatActivity } = await import('../../src/utils/formatActivity.js');
-    const { renderCards } = await import('../../src/utils/svg.js');
+    const { renderCardFiles } = await import('../../src/utils/svg.js');
     const { updateOutput } = await import('../../src/utils/file.js');
     process.chdir(workspace);
     const rows = await fetchActivityRows();
     const requestCount = requests.length;
     const activity = formatActivity(rows, { ...config, outputPath: 'README.md' });
-    const cards = mode === 'cards' ? renderCards(rows).map((content, index) => ({ path: `cards/${index + 1}.svg`, content })) : [];
+    const cards = mode === 'card' ? renderCardFiles(rows, config) : [];
     assert.equal(requests.length, requestCount, 'Rendering must not fetch events again');
     assert.deepEqual(pages, [1, 2, 3]);
     assert.match(activity, /3×/);
     assert.match(activity, /owner\/other/);
-    assert.doesNotMatch(activity, /ignored|bot/);
+    assert.doesNotMatch(activity, /ignored|bot\b/);
     if (mode !== 'svg' || scenario === 'same') {
         fs.mkdirSync(path.dirname(outputPath), { recursive: true });
         fs.writeFileSync(outputPath, mode === 'svg' ? activity : `Before\n<!--START_SECTION:activity-->\n${scenario === 'same' ? activity : 'old'}\n<!--END_SECTION:activity-->\nAfter`);

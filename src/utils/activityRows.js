@@ -20,7 +20,9 @@ export function buildActivityRows(events, { eventEmojiMap, eventTemplate, hideDe
                 description = `Unknown event in ${data.repo}`;
             }
         }
+        // The short form without the repository, for pictures that show it separately.
+        const summary = [data.emoji, data.action, data.subject, data.ref, data.number].filter(Boolean).join(' ') + (event.count > 1 ? ` (${event.count}×)` : '');
         if (event.count > 1 && !eventTemplate?.includes('{count}')) description += ` (${event.count}×)`;
-        return { description, date: data.date, type: data.event_type, repo: data.repo, repoUrl: data.repo_url, url: data.url };
+        return { data, event: summary, description, date: data.date, type: data.event_type, repo: data.repo, repoUrl: data.repo_url, url: data.url };
     });
 }

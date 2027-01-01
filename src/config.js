@@ -1,6 +1,7 @@
+import { readFileSync } from 'fs';
 import { getInput, notice, setFailed } from '@actions/core';
 import { parse } from 'yaml';
-import { SVG_COLORS } from './utils/svg.js';
+import { parseTemplate, SVG_COLORS } from './utils/svg.js';
 
 function processIgnoreEvents(value) {
     if (!value || value.trim() === '') {
@@ -172,11 +173,11 @@ function fail(message) {
 
 function processOutputMode(value, outputStyle) {
     const mode = (value || 'list').trim().toLowerCase();
-    if (!['list', 'table', 'svg', 'cards'].includes(mode)) {
-        fail('OUTPUT_MODE must be list, table, svg or cards');
+    if (!['list', 'table', 'svg', 'card'].includes(mode)) {
+        fail('OUTPUT_MODE must be list, table, svg or card');
     }
     if (outputStyle !== 'SVG') return mode;
-    if (['table', 'cards'].includes(mode)) {
+    if (['table', 'card'].includes(mode)) {
         fail(`OUTPUT_STYLE SVG cannot be combined with OUTPUT_MODE ${mode}`);
     }
     return 'svg';
@@ -190,10 +191,10 @@ function processOutputPath(value, mode) {
     return path;
 }
 
-function processCardsPath(value) {
+function processCardPath(value) {
     const path = (value || 'activity-log').trim().replace(/\\/g, '/').replace(/^\.\//, '').replace(/\/+$/, '');
     if (!path || /^\/|^[a-z]:/i.test(path) || path.split('/').some((part) => ['', '.', '..'].includes(part))) {
-        fail('CARDS_PATH must be a folder inside the repository');
+        fail('CARD_PATH must be a folder inside the repository');
     }
     return path;
 }
@@ -222,14 +223,15 @@ function processSvgStyle(value) {
         fail('SVG_STYLE and SVG_STYLE.dark must be YAML objects');
     }
 
-    const numbers = { radius: [0, 100], rotate: [-15, 15], width: [200, 1200] };
+    const numbers = { radius: [0, 100], rotate: [-2, 2] };
     const unknown = [
-        ...Object.keys(input).filter((key) => ![...SVG_COLORS, ...Object.keys(numbers), 'dark'].includes(key)),
+        ...Object.keys(input).filter((key) => ![...SVG_COLORS, ...Object.keys(numbers), 'title', 'dark'].includes(key)),
         ...Object.keys(input.dark || {}).filter((key) => !SVG_COLORS.includes(key)).map((key) => `dark.${key}`)
     ];
     if (unknown.length) fail(`SVG_STYLE does not know ${unknown.join(', ')}`);
 
     const result = processSvgColors(input, 'SVG_STYLE');
+    if (input.title !== undefined) result.title = String(input.title);
     if (input.dark) result.dark = processSvgColors(input.dark, 'SVG_STYLE.dark');
     for (const [key, [min, max]] of Object.entries(numbers)) {
         if (input[key] === undefined) continue;
@@ -246,6 +248,17 @@ function processSvgCss(value) {
     return value.trim();
 }
 
+function processSvgTemplate(value, inputName) {
+    if (!value) return '';
+    try {
+        const template = readFileSync(value, 'utf-8');
+        parseTemplate(template);
+        return template;
+    } catch (error) {
+        fail(`${inputName} ${error.code === 'ENOENT' ? `was not found at ${value}` : error.message}`);
+    }
+}
+
 // Load inputs from GitHub Actions
 const username = getInput('GITHUB_USERNAME', { required: true });
 const token = getInput('GITHUB_TOKEN', { required: true });
@@ -257,9 +270,11 @@ const hidePrivateRepoActivity = processBooleanInput(getInput('HIDE_PRIVATE_REPO_
 const groupEvents = processBooleanInput(getInput('GROUP_EVENTS'), 'GROUP_EVENTS');
 const outputMode = processOutputMode(getInput('OUTPUT_MODE'), style);
 const outputPath = processOutputPath(getInput('OUTPUT_PATH') || getInput('README_PATH'), outputMode);
-const cardsPath = processCardsPath(getInput('CARDS_PATH'));
+const cardPath = processCardPath(getInput('CARD_PATH'));
 const svgStyle = processSvgStyle(getInput('SVG_STYLE'));
 const svgCss = processSvgCss(getInput('SVG_CSS'));
+const svgTemplate = processSvgTemplate(getInput('SVG_TEMPLATE'), 'SVG_TEMPLATE');
+const svgTemplatePhone = processSvgTemplate(getInput('SVG_TEMPLATE_PHONE'), 'SVG_TEMPLATE_PHONE');
 const commitMessage = getInput('COMMIT_MESSAGE');
 const eventEmojiMap = processEventEmojiMap(getInput('EVENT_EMOJI_MAP'));
 const eventTemplate = processEventTemplate(getInput('EVENT_TEMPLATE'));
@@ -276,9 +291,11 @@ export {
     groupEvents,
     outputMode,
     outputPath,
-    cardsPath,
+    cardPath,
     svgStyle,
     svgCss,
+    svgTemplate,
+    svgTemplatePhone,
     commitMessage,
     eventEmojiMap,
     eventTemplate,

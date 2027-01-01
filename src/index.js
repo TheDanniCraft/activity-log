@@ -1,7 +1,7 @@
 import * as config from './config.js';
 import { fetchActivityRows } from './utils/github.js';
 import { formatActivity } from './utils/formatActivity.js';
-import { renderCards } from './utils/svg.js';
+import { renderCardFiles } from './utils/svg.js';
 import { updateOutput } from './utils/file.js';
 import { setFailed } from '@actions/core';
 
@@ -62,12 +62,8 @@ function failWithSupportMessage(error) {
 
 // Main function to execute the update process
 async function main() {
-    const { outputMode, cardsPath, svgStyle, svgCss } = config;
     const rows = await fetchActivityRows();
-    const cards = outputMode === 'cards'
-        ? renderCards(rows, svgStyle, svgCss).map((content, index) => ({ path: `${cardsPath}/${index + 1}.svg`, content }))
-        : [];
-    await updateOutput(formatActivity(rows, config), cards);
+    await updateOutput(formatActivity(rows, config), config.outputMode === 'card' ? renderCardFiles(rows, config) : []);
 }
 
 process.on('unhandledRejection', (error) => failWithSupportMessage(error));

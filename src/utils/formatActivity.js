@@ -1,5 +1,5 @@
 import path from 'path';
-import { escapeXml, plainText, renderList } from './svg.js';
+import { escapeXml, plainText, renderCard, renderCardFiles } from './svg.js';
 
 function htmlText(value) {
     return escapeXml(value)
@@ -11,21 +11,26 @@ function tableCell(value) {
     return value.replace(/\|/g, '&#124;').replace(/\r?\n/g, '<br>');
 }
 
-// Linked pictures without spaces in between, so GitHub places them side by side.
-function cardList(rows, outputPath, cardsPath) {
-    if (!rows.length) return '';
-    const folder = path.posix.relative(path.posix.dirname(outputPath), cardsPath);
-    const cards = rows.map((row, index) => {
-        const src = `${folder}/${index + 1}.svg`.split('/').map(encodeURIComponent).join('/');
-        const image = `<img src="${src}" alt="${escapeXml(`${plainText(row.description)}, ${row.date}`)}">`;
-        return row.url ? `<a href="${escapeXml(row.url)}">${image}</a>` : image;
+// The strips of the card without spaces in between, so that they look like one picture.
+function linkedCard(rows, options) {
+    const files = renderCardFiles(rows, options);
+    const folder = path.posix.dirname(options.outputPath || 'README.md');
+    const source = (file) => path.posix.relative(folder, file.path).split('/').map(encodeURIComponent).join('/');
+    const strips = files.filter((file) => !file.phone).map((file) => {
+        const phone = files.find((other) => other.phone && other.name === file.name);
+        const row = rows[Number(file.name) - 1];
+        const alt = row ? `${plainText(row.description)}, ${row.date}` : '';
+        const image = `<img src="${source(file)}" alt="${escapeXml(alt)}" align="top">`;
+        const picture = phone ? `<picture><source media="(max-width: 767px)" srcset="${source(phone)}">${image}</picture>` : image;
+        return row?.url ? `<a href="${escapeXml(row.url)}">${picture}</a>` : picture;
     });
-    return `<p>${cards.join('')}</p>`;
+    return strips.length ? `<p align="center">${strips.join('<br>')}</p>` : '';
 }
 
-export function formatActivity(rows, { style = 'MARKDOWN', outputMode = 'list', outputPath = 'README.md', cardsPath = 'activity-log', svgStyle, svgCss } = {}) {
-    if (outputMode === 'svg') return renderList(rows, svgStyle, svgCss);
-    if (outputMode === 'cards') return cardList(rows, outputPath, cardsPath);
+export function formatActivity(rows, options = {}) {
+    const { style = 'MARKDOWN', outputMode = 'list' } = options;
+    if (outputMode === 'svg') return rows.length ? renderCard(rows, options).full : '';
+    if (outputMode === 'card') return linkedCard(rows, options);
     if (outputMode === 'table') {
         const headers = ['Date', 'Event', 'Repository', 'Description'];
         const cells = rows.map(row => [row.date, row.type, row.repoUrl ? `[${row.repo}](${row.repoUrl})` : row.repo, row.description]);
