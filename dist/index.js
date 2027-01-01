@@ -41992,9 +41992,10 @@ const PHONE_TEMPLATE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340
 ;// CONCATENATED MODULE: ./src/utils/svg.js
 
 
-const LIGHT = { background: '#ffffff', text: '#24292f', muted: '#59636e', accent: '#1a7f37', border: '#d0d7de' };
-const DARK = { background: '#0d1117', text: '#e6edf3', muted: '#9198a1', accent: '#3fb950', border: '#3d444d' };
-const SVG_COLORS = Object.keys(LIGHT);
+const LIGHT = { background: '#ffffff', text: '#24292f', muted: '#59636e', border: '#d0d7de' };
+const DARK = { background: '#0d1117', text: '#e6edf3', muted: '#9198a1', border: '#3d444d' };
+// `accent` has no default, so the newest event only stands out when someone asks for it.
+const SVG_COLORS = [...Object.keys(LIGHT), 'accent'];
 
 function escapeXml(value) {
     return String(value).replace(/[&<>"']/g, character => ({

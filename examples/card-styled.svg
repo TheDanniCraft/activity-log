@@ -3,8 +3,8 @@
 <style>
 text { font: 16px system-ui, -apple-system, "Segoe UI", sans-serif; } .title { font-size: 22px; font-weight: 700; } .event { font-weight: 600; } .repo { font-size: 15px; }
 .card, .rule { stroke-width: 2; } .tilt { transform: rotate(0.5deg); transform-box: fill-box; transform-origin: center; }
-text { fill: #140c13; } .repo { fill: #5b2a55; } .card { fill: #f6ede3; } .card, .rule { stroke: #b9aca9; } .newest .event { fill: #e0261e; }
-@media (prefers-color-scheme: dark) { text { fill: #140c13; } .repo { fill: #5b2a55; } .card { fill: #f6ede3; } .card, .rule { stroke: #b9aca9; } .newest .event { fill: #e0261e; } }
+text { fill: #140c13; } .repo { fill: #5b2a55; } .card { fill: #f6ede3; } .card, .rule { stroke: #b9aca9; }
+@media (prefers-color-scheme: dark) { text { fill: #140c13; } .repo { fill: #5b2a55; } .card { fill: #f6ede3; } .card, .rule { stroke: #b9aca9; } }
 .card { stroke: #fff; stroke-width: 6; } .title { font-size: 27px; font-weight: 900; } .rule { stroke-dasharray: 5 5; }
 </style>
 <g class="tilt">

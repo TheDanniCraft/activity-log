@@ -166,7 +166,6 @@ SVG_STYLE: |
   background: "#f6ede3"
   text: "#140c13"
   muted: "#5b2a55"
-  accent: "#e0261e"
   border: "#b9aca9"
   radius: 20
   rotate: 0.5
@@ -186,7 +185,7 @@ SVG_CSS: |
 | `title` | The heading of the card |
 | `background`, `border` | The card and its lines. `transparent` works too. |
 | `text`, `muted` | The events and the repositories |
-| `accent` | The newest event |
+| `accent` | Highlights the newest event in this colour. Off until you set it. |
 | `radius` | Roundness of the corners, 0 to 100 |
 | `rotate` | Tilt in degrees, -2 to 2 |
 | `dark` | Other colours for dark mode, for example `dark: { background: "#140c13" }` |

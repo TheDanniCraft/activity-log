@@ -9,7 +9,7 @@ import { previewEvents, previewOptions } from '../test/fixtures/previewEvents.js
 // Draws the example pictures for the README from made-up events, without calling GitHub.
 const rows = buildActivityRows(groupActivityEvents(previewEvents).slice(0, 4), previewOptions);
 const own = {
-    svgStyle: { title: 'What I did last', background: '#f6ede3', text: '#140c13', muted: '#5b2a55', accent: '#e0261e', border: '#b9aca9', radius: 20, rotate: 0.5 },
+    svgStyle: { title: 'What I did last', background: '#f6ede3', text: '#140c13', muted: '#5b2a55', border: '#b9aca9', radius: 20, rotate: 0.5 },
     svgCss: '.card { stroke: #fff; stroke-width: 6; } .title { font-size: 27px; font-weight: 900; } .rule { stroke-dasharray: 5 5; }'
 };
 const files = {

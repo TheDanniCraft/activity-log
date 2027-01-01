@@ -140,6 +140,8 @@ test('pictures escape and shorten text', () => {
 test('style and CSS reach the picture', () => {
     const svg = formatActivity([entry], { outputMode: 'svg', svgStyle: { background: '#ffcb2e', radius: 20, rotate: -1.5, dark: { background: '#140c13' } }, svgCss: '.event { fill: red; }' });
     assert.match(svg, /rx="20"/);
+    assert.doesNotMatch(svg, /\.newest/);
+    assert.match(formatActivity([entry], { outputMode: 'svg', svgStyle: { accent: 'red' } }), /\.newest \.event \{ fill: red; \}/);
     assert.match(svg, /rotate\(-1\.5deg\)/);
     assert.match(svg, /\.card \{ fill: #ffcb2e; \}[\s\S]*prefers-color-scheme: dark.*\.card \{ fill: #140c13; \}/);
     assert.match(svg, /\.event \{ fill: red; \}\n<\/style>/);
