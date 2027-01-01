@@ -47451,6 +47451,8 @@ throttling.triggersNotification = triggersNotification;
 
 
 
+const MAX_RATE_LIMIT_RETRIES = 4;
+
 function formatThrottleContext(limitType, retryAfter, options, retryCount) {
     return `[throttle][${limitType}] method=${options.method} url=${options.url} retry_after_s=${retryAfter} retry_count=${retryCount}`;
 }
@@ -47462,6 +47464,7 @@ function createOctokit(token) {
             throttle: {
                 onRateLimit: (retryAfter, options, octokit, retryCount) => {
                     octokit.log.warn(formatThrottleContext('primary', retryAfter, options, retryCount));
+                    if (retryCount >= MAX_RATE_LIMIT_RETRIES) return false;
                     octokit.log.info(
                         `[throttle][primary] retrying request in ${retryAfter}s`
                     );
@@ -47469,6 +47472,7 @@ function createOctokit(token) {
                 },
                 onSecondaryRateLimit: (retryAfter, options, octokit, retryCount) => {
                     octokit.log.warn(formatThrottleContext('secondary', retryAfter, options, retryCount));
+                    if (retryCount >= MAX_RATE_LIMIT_RETRIES) return false;
                     octokit.log.info(
                         `[throttle][secondary] retrying request in ${retryAfter}s`
                     );
@@ -47494,59 +47498,6 @@ function createOctokit(token) {
 const octokit = createOctokit(token);
 const commitBotCheckCache = new Map();
 
-function sleep(ms) {
-    return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-function getHeaderValue(headers, headerName) {
-    if (!headers) return undefined;
-    const direct = headers[headerName];
-    if (direct !== undefined) return direct;
-    const lowerName = headerName.toLowerCase();
-    for (const [key, value] of Object.entries(headers)) {
-        if (key.toLowerCase() === lowerName) return value;
-    }
-    return undefined;
-}
-
-async function withRateLimitRetry(requestFn, label, maxRetries = 4) {
-    let attempt = 0;
-    let delayMs = 0;
-
-    while (true) {
-        if (delayMs > 0) {
-            await sleep(delayMs);
-        }
-
-        try {
-            return await requestFn();
-        } catch (error) {
-            const status = error?.status;
-            const message = String(error?.message || '');
-            const headers = error?.response?.headers || {};
-
-            const isSecondaryRateLimit =
-                (status === 403 || status === 429) &&
-                /secondary rate limit/i.test(message);
-
-            if (!isSecondaryRateLimit || attempt >= maxRetries) {
-                throw error;
-            }
-
-            const retryAfterHeader = getHeaderValue(headers, 'retry-after');
-            const retryAfterSeconds = Number(retryAfterHeader);
-            const baseDelayMs = Number.isFinite(retryAfterSeconds) && retryAfterSeconds >= 0
-                ? retryAfterSeconds * 1000
-                : 60_000;
-            const exponentialFactor = Math.min(2 ** attempt, 8);
-            delayMs = baseDelayMs * exponentialFactor;
-            attempt++;
-
-            warning(`Secondary rate limit hit during ${label}. Retry ${attempt}/${maxRetries} in ${Math.round(delayMs / 1000)}s.`);
-        }
-    }
-}
-
 // Function to fetch starred repositories with pagination
 async function fetchAllStarredRepos() {
     let starredRepos = [];
@@ -47554,13 +47505,10 @@ async function fetchAllStarredRepos() {
 
     while (true) {
         try {
-            const { data: pageStarredRepos } = await withRateLimitRetry(
-                () => octokit.rest.activity.listReposStarredByAuthenticatedUser({
-                    per_page: 100,
-                    page
-                }),
-                'fetching starred repositories'
-            );
+            const { data: pageStarredRepos } = await octokit.rest.activity.listReposStarredByAuthenticatedUser({
+                per_page: 100,
+                page
+            });
 
             if (pageStarredRepos.length === 0) {
                 break;
@@ -47585,7 +47533,7 @@ async function isTriggeredByGitHubActions(event) {
         return false;
     }
 
-    // Regex patterns to match common GitHub Actions or bot commit messages
+    // Regex patterns to match common GitHub Actions or bot identities
     const botPattern = /\[bot\]$|^github-actions$|^dependabot$|^dependabot\[bot\]$/i;
 
     const actorLogin = event?.actor?.login || '';
@@ -47603,14 +47551,7 @@ async function isTriggeredByGitHubActions(event) {
     }
 
     try {
-        const { data: commit } = await withRateLimitRetry(
-            () => octokit.rest.repos.getCommit({
-                owner,
-                repo,
-                ref: sha,
-            }),
-            `checking commit ${sha.slice(0, 7)} in ${fullName}`
-        );
+        const { data: commit } = await octokit.rest.repos.getCommit({ owner, repo, ref: sha });
 
         // Check if the commit author name matches any of the bot patterns
         const fields = [
@@ -47622,12 +47563,7 @@ async function isTriggeredByGitHubActions(event) {
             commit?.commit?.committer?.email,
         ].filter(Boolean);
 
-        const message = commit?.commit?.message || '';
-
-        const messageLooksAutomated =
-            /\bci\b|^chore(\(|:)|^build(\(|:)|dependabot/i.test(message);
-
-        const isAutomated = fields.some((v) => botPattern.test(v)) || messageLooksAutomated;
+        const isAutomated = fields.some((v) => botPattern.test(v));
         commitBotCheckCache.set(cacheKey, isAutomated);
         return isAutomated;
     } catch (error) {
@@ -47652,14 +47588,11 @@ async function fetchEvents(page) {
             ? octokit.rest.activity.listPublicEventsForUser
             : octokit.rest.activity.listEventsForAuthenticatedUser;
 
-        const { data: events } = await withRateLimitRetry(
-            () => listEvents({
-                username: username,
-                per_page: 100,
-                page
-            }),
-            `fetching events page ${page}`
-        );
+        const { data: events } = await listEvents({
+            username: username,
+            per_page: 100,
+            page
+        });
 
         if (events.length === 0) {
             warning('No more events available.');
@@ -47681,24 +47614,21 @@ async function fetchActivityRows() {
     let filteredEvents = [];
 
     while (groupEvents || filteredEvents.length < eventLimit) {
-        const candidates = allEvents.filter((event) =>
-            !ignoreEvents.includes(event.type) &&
-            !(hidePrivateRepoActivity && event.public === false)
-        );
+        // Tell stars apart first, so that IGNORE_EVENTS sees the type that is displayed.
+        const candidates = allEvents
+            .map((event) => event.type === 'WatchEvent' && starredRepoNames.has(event.repo.name)
+                ? { ...event, type: 'StarEvent' }
+                : event)
+            .filter((event) =>
+                !ignoreEvents.includes(event.type) &&
+                !(hidePrivateRepoActivity && event.public === false)
+            );
 
         const keepFlags = await Promise.all(
             candidates.map(async (event) => !(await isTriggeredByGitHubActions(event)))
         );
 
-        filteredEvents = candidates
-            .filter((_, i) => keepFlags[i])
-            .map((event) => {
-                if (event.type === 'WatchEvent') {
-                    const isStarred = starredRepoNames.has(event.repo.name);
-                    return { ...event, type: isStarred ? 'StarEvent' : 'WatchEvent' };
-                }
-                return event;
-            });
+        filteredEvents = candidates.filter((_, i) => keepFlags[i]);
 
         if (groupEvents || filteredEvents.length < eventLimit) {
             page++;
@@ -47751,17 +47681,20 @@ function linkedCard(rows, options) {
     const strips = files.filter((file) => !file.phone).map((file) => {
         const phone = files.find((other) => other.phone && other.name === file.name);
         const row = rows[Number(file.name) - 1];
-        const alt = row ? `${plainText(row.description)}, ${row.date}` : '';
+        const text = row ? plainText(row.description) : '';
+        const alt = !row || text.includes(row.date) ? text : `${text}, ${row.date}`;
         const image = `<img src="${source(file)}" alt="${escapeXml(alt)}" align="top">`;
         const picture = phone ? `<picture><source media="(max-width: 767px)" srcset="${source(phone)}">${image}</picture>` : image;
         return row?.url ? `<a href="${escapeXml(row.url)}">${picture}</a>` : picture;
     });
-    return strips.length ? `<p align="center">${strips.join('<br>')}</p>` : '';
+    return `<p align="center">${strips.join('<br>')}</p>`;
 }
 
 function formatActivity(rows, options = {}) {
+    // Nothing to show: the caller keeps what is already there.
+    if (!rows.length) return '';
     const { style = 'MARKDOWN', outputMode = 'list' } = options;
-    if (outputMode === 'svg') return rows.length ? renderCard(rows, options).full : '';
+    if (outputMode === 'svg') return renderCard(rows, options).full;
     if (outputMode === 'card') return linkedCard(rows, options);
     if (outputMode === 'table') {
         const headers = ['Date', 'Event', 'Repository', 'Description'];
@@ -47832,15 +47765,13 @@ function replaceActivitySection(content, activity) {
     return `${content.substring(0, start + startMarker.length)}\n${activity}\n${content.substring(end)}`;
 }
 
-// Returns the files that differ from the checked-out repository.
-function prepareOutput(activity, extraFiles) {
-    const read = (file) => external_fs_namespaceObject.existsSync(file) ? external_fs_namespaceObject.readFileSync(file, 'utf-8') : null;
-    const changed = extraFiles.filter((file) => read(file.path) !== file.content);
-    const content = outputMode === 'svg' ? activity : replaceActivitySection(external_fs_namespaceObject.readFileSync(outputPath, 'utf-8'), activity);
-    if (content !== null && content !== read(outputPath)) {
-        changed.push({ path: outputPath, content });
+// Reads the output file from the commit that the update builds on, so edits made during the run are kept.
+async function readRemoteFile(octokit, repository, ref) {
+    const { data } = await octokit.rest.repos.getContent({ ...repository, path: getRepoRelativeOutputPath(outputPath), ref });
+    if (data.type !== 'file' || data.encoding !== 'base64') {
+        throw new Error('OUTPUT_PATH must point to a readable file');
     }
-    return changed;
+    return Buffer.from(data.content, 'base64').toString('utf-8');
 }
 
 // Update the requested output file, plus any extra files it needs, and push them as one commit.
@@ -47851,15 +47782,9 @@ async function updateOutput(activity, extraFiles = []) {
             return;
         }
 
-        const changedFiles = prepareOutput(activity, extraFiles);
-        if (changedFiles.length === 0) {
-            notice('📄 No changes in output, skipping...');
-            logDebugActivity(activity);
-            return;
-        }
-
-        // Log debug activity and skip update if ACT or dryRun is enabled
+        // Only show the result if ACT or dryRun is enabled
         if (process.env.ACT || dryRun) {
+            if (outputMode !== 'svg') replaceActivitySection(external_fs_namespaceObject.readFileSync(outputPath, 'utf-8'), activity);
             logDebugActivity(activity);
             return;
         }
@@ -47887,18 +47812,33 @@ async function updateOutput(activity, extraFiles = []) {
 
         const treeSha = commitData.tree.sha;
 
+        const content = outputMode === 'svg'
+            ? activity
+            : replaceActivitySection(await readRemoteFile(octokit, { owner, repo }, lastCommitSha), activity);
+        const files = content === null ? extraFiles : [...extraFiles, { path: outputPath, content }];
+        if (files.length === 0) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
+
         // Create a new tree with the updated output.
         const { data: newTree } = await octokit.rest.git.createTree({
             owner,
             repo,
             base_tree: treeSha,
-            tree: changedFiles.map((file) => ({
+            tree: files.map((file) => ({
                 path: getRepoRelativeOutputPath(file.path),
                 mode: '100644',
                 type: 'blob',
                 content: file.content
             }))
         });
+
+        // The same tree means that every file already has this content.
+        if (newTree.sha === treeSha) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
 
         notice('✅ Output generated successfully!');
 
@@ -47921,7 +47861,8 @@ async function updateOutput(activity, extraFiles = []) {
             owner,
             repo,
             ref: `heads/${branch}`,
-            sha: newCommit.sha
+            sha: newCommit.sha,
+            force: false
         });
 
         // Construct the commit URL

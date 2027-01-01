@@ -65,7 +65,7 @@ jobs:
   update-activity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: TheDanniCraft/activity-log@v1
         with:
           GITHUB_USERNAME: "your-username"
@@ -233,7 +233,7 @@ The [built-in card](examples/template.svg) is a template too, so you can copy it
 | `PullRequestReviewEvent`, `PullRequestReviewCommentEvent`, `PullRequestReviewThreadEvent` | Reviews and their comments |
 | `IssuesEvent` | Issues: `opened`, `edited`, `closed`, `reopened`, `assigned`, `unassigned`, `labeled`, `unlabeled` |
 | `IssueCommentEvent`, `CommitCommentEvent` | Comments |
-| `WatchEvent`, `StarEvent` | Stars |
+| `StarEvent`, `WatchEvent` | Stars: `StarEvent` while you still star the repository, otherwise `WatchEvent` |
 | `ForkEvent` | Forks |
 | `ReleaseEvent` | Releases |
 | `CreateEvent`, `DeleteEvent` | New and deleted branches, tags and repositories |
@@ -253,7 +253,11 @@ GitHub only returns your [300 most recent events](https://docs.github.com/en/res
 
 ## Rate limits
 
-When GitHub [limits requests](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api), the action waits for as long as GitHub asks and then tries again. A run can take longer because of that.
+When GitHub [limits requests](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api), the action waits for as long as GitHub asks and tries again, up to four times. A run can take longer because of that.
+
+## Self-hosted runners
+
+The action runs on Node.js 24. GitHub's own runners have it. A self-hosted runner needs version 2.327.1 or newer.
 
 ## Contributing
 

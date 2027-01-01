@@ -19,17 +19,20 @@ function linkedCard(rows, options) {
     const strips = files.filter((file) => !file.phone).map((file) => {
         const phone = files.find((other) => other.phone && other.name === file.name);
         const row = rows[Number(file.name) - 1];
-        const alt = row ? `${plainText(row.description)}, ${row.date}` : '';
+        const text = row ? plainText(row.description) : '';
+        const alt = !row || text.includes(row.date) ? text : `${text}, ${row.date}`;
         const image = `<img src="${source(file)}" alt="${escapeXml(alt)}" align="top">`;
         const picture = phone ? `<picture><source media="(max-width: 767px)" srcset="${source(phone)}">${image}</picture>` : image;
         return row?.url ? `<a href="${escapeXml(row.url)}">${picture}</a>` : picture;
     });
-    return strips.length ? `<p align="center">${strips.join('<br>')}</p>` : '';
+    return `<p align="center">${strips.join('<br>')}</p>`;
 }
 
 export function formatActivity(rows, options = {}) {
+    // Nothing to show: the caller keeps what is already there.
+    if (!rows.length) return '';
     const { style = 'MARKDOWN', outputMode = 'list' } = options;
-    if (outputMode === 'svg') return rows.length ? renderCard(rows, options).full : '';
+    if (outputMode === 'svg') return renderCard(rows, options).full;
     if (outputMode === 'card') return linkedCard(rows, options);
     if (outputMode === 'table') {
         const headers = ['Date', 'Event', 'Repository', 'Description'];

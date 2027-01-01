@@ -34,7 +34,7 @@ const fakeFetch = async (input, options = {}) => {
     } else if (url.pathname.includes('/commits/') && !url.pathname.includes('/git/')) data = { commit: { message: 'Implement feature', author: { name: 'Human' } } };
     else if (url.pathname.includes('/git/ref/')) data = { object: { sha: 'base' } };
     else if (url.pathname.endsWith('/git/commits/base')) data = { tree: { sha: 'tree' } };
-    else if (url.pathname.endsWith('/git/trees')) data = { sha: 'new-tree' };
+    else if (url.pathname.endsWith('/git/trees')) data = { sha: scenario === 'same' ? 'tree' : 'new-tree' };
     else if (url.pathname.endsWith('/git/commits')) data = { sha: 'new-commit' };
     else if (url.pathname.includes('/git/refs/')) data = { object: { sha: 'new-commit' } };
     else throw new Error(`Unexpected request: ${method} ${url}`);
@@ -50,7 +50,10 @@ mock.module('../../src/utils/octokit.js', { namedExports: {
             listReposStarredByAuthenticatedUser: () => request('/user/starred'),
             listEventsForAuthenticatedUser: ({ page }) => request(`/users/tester/events?page=${page}`)
         },
-        repos: { getCommit: ({ ref }) => request(`/repos/owner/repo/commits/${ref}`) },
+        repos: {
+            getCommit: ({ ref }) => request(`/repos/owner/repo/commits/${ref}`),
+            getContent: async ({ path: file }) => ({ data: { type: 'file', encoding: 'base64', content: fs.readFileSync(path.join(workspace, file)).toString('base64') } })
+        },
         git: {
             getRef: () => request('/repos/owner/automation/git/ref/heads/main'),
             getCommit: () => request('/repos/owner/automation/git/commits/base'),
@@ -81,16 +84,12 @@ try {
         fs.mkdirSync(path.dirname(outputPath), { recursive: true });
         fs.writeFileSync(outputPath, mode === 'svg' ? activity : `Before\n<!--START_SECTION:activity-->\n${scenario === 'same' ? activity : 'old'}\n<!--END_SECTION:activity-->\nAfter`);
     }
-    if (scenario === 'same') {
-        for (const card of cards) {
-            fs.mkdirSync(path.dirname(card.path), { recursive: true });
-            fs.writeFileSync(card.path, card.content);
-        }
-    }
     await updateOutput(activity, cards);
     assert.equal(process.exitCode || 0, 0);
     const writes = requests.filter(request => request.method !== 'GET');
-    if (scenario === 'same' || scenario === 'dry') assert.equal(writes.length, 0);
+    if (scenario === 'dry') assert.equal(writes.length, 0);
+    // Pictures are compared through the tree, so nothing may follow it.
+    else if (scenario === 'same') assert.equal(writes.length, ['svg', 'card'].includes(mode) ? 1 : 0);
     else {
         assert.equal(writes.length, 3);
         const tree = writes[0].body.tree;

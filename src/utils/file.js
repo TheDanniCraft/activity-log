@@ -52,15 +52,13 @@ function replaceActivitySection(content, activity) {
     return `${content.substring(0, start + startMarker.length)}\n${activity}\n${content.substring(end)}`;
 }
 
-// Returns the files that differ from the checked-out repository.
-function prepareOutput(activity, extraFiles) {
-    const read = (file) => fs.existsSync(file) ? fs.readFileSync(file, 'utf-8') : null;
-    const changed = extraFiles.filter((file) => read(file.path) !== file.content);
-    const content = outputMode === 'svg' ? activity : replaceActivitySection(fs.readFileSync(outputPath, 'utf-8'), activity);
-    if (content !== null && content !== read(outputPath)) {
-        changed.push({ path: outputPath, content });
+// Reads the output file from the commit that the update builds on, so edits made during the run are kept.
+async function readRemoteFile(octokit, repository, ref) {
+    const { data } = await octokit.rest.repos.getContent({ ...repository, path: getRepoRelativeOutputPath(outputPath), ref });
+    if (data.type !== 'file' || data.encoding !== 'base64') {
+        throw new Error('OUTPUT_PATH must point to a readable file');
     }
-    return changed;
+    return Buffer.from(data.content, 'base64').toString('utf-8');
 }
 
 // Update the requested output file, plus any extra files it needs, and push them as one commit.
@@ -71,15 +69,9 @@ async function updateOutput(activity, extraFiles = []) {
             return;
         }
 
-        const changedFiles = prepareOutput(activity, extraFiles);
-        if (changedFiles.length === 0) {
-            notice('📄 No changes in output, skipping...');
-            logDebugActivity(activity);
-            return;
-        }
-
-        // Log debug activity and skip update if ACT or dryRun is enabled
+        // Only show the result if ACT or dryRun is enabled
         if (process.env.ACT || dryRun) {
+            if (outputMode !== 'svg') replaceActivitySection(fs.readFileSync(outputPath, 'utf-8'), activity);
             logDebugActivity(activity);
             return;
         }
@@ -107,18 +99,33 @@ async function updateOutput(activity, extraFiles = []) {
 
         const treeSha = commitData.tree.sha;
 
+        const content = outputMode === 'svg'
+            ? activity
+            : replaceActivitySection(await readRemoteFile(octokit, { owner, repo }, lastCommitSha), activity);
+        const files = content === null ? extraFiles : [...extraFiles, { path: outputPath, content }];
+        if (files.length === 0) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
+
         // Create a new tree with the updated output.
         const { data: newTree } = await octokit.rest.git.createTree({
             owner,
             repo,
             base_tree: treeSha,
-            tree: changedFiles.map((file) => ({
+            tree: files.map((file) => ({
                 path: getRepoRelativeOutputPath(file.path),
                 mode: '100644',
                 type: 'blob',
                 content: file.content
             }))
         });
+
+        // The same tree means that every file already has this content.
+        if (newTree.sha === treeSha) {
+            notice('📄 No changes in output, skipping...');
+            return;
+        }
 
         notice('✅ Output generated successfully!');
 
@@ -141,7 +148,8 @@ async function updateOutput(activity, extraFiles = []) {
             owner,
             repo,
             ref: `heads/${branch}`,
-            sha: newCommit.sha
+            sha: newCommit.sha,
+            force: false
         });
 
         // Construct the commit URL
