@@ -2,44 +2,26 @@
 <p align="center"><sub>The top place in this README is free. <a href="https://donate.thedannicraft.de/top/activity-log">Put your logo here</a></sub></p>
 <!-- portal:top:end -->
 
-<h1 align="center" id="title">Activity Log</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/logo-dark.svg">
+    <img src="brand/logo/logo-light.svg" alt="Activity Log" width="420">
+  </picture>
+</h1>
 
-![activity log](https://socialify.git.ci/TheDanniCraft/activity-log/image?forks=1&issues=1&language=1&logo=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F66677362&name=1&owner=1&pattern=Solid&pulls=1&stargazers=1&theme=Auto)
+<p align="center"><strong>Your README, always up to date.</strong><br>A GitHub Action that writes your latest GitHub activity into your README.</p>
 
 <p align="center">
-    <img src="https://img.shields.io/badge/Made%20with%20Love%E2%9D%A4%EF%B8%8F-black?style=for-the-badge" alt="made with love">
-    <img src="https://img.shields.io/badge/Node.JS-node?style=for-the-badge&amp;logo=nodedotjs&amp;logoColor=white&amp;color=%235FA04E" alt="nodejs">
-    <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TheDanniCraft/endpoints/refs/heads/master/badge/activity-log.json&style=for-the-badge" alt="Count of Action Users">
-    <img src="https://www.codefactor.io/repository/github/thedannicraft/activity-log/badge?style=for-the-badge" alt="CodeFactor Grade">
-    <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-<a href="#contributors"><img src="https://img.shields.io/github/all-contributors/TheDanniCraft/activity-log?style=for-the-badge" alt="All Contributors"></a>
+  <a href="https://github.com/marketplace/actions/github-activity-log"><img src="https://img.shields.io/badge/GitHub-Marketplace-2da44e?style=flat-square" alt="GitHub Marketplace"></a>
+  <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/TheDanniCraft/endpoints/refs/heads/master/badge/activity-log.json&style=flat-square&color=2da44e" alt="Number of users">
+  <!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
+<a href="#contributors"><img src="https://img.shields.io/github/all-contributors/TheDanniCraft/activity-log?style=flat-square&color=2da44e" alt="All Contributors"></a>
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 </p>
 
-A GitHub Action that automatically updates your README file with the latest activity from your GitHub account. Customize the displayed events, set a limit on the number of events, and ignore specific event types. Ideal for keeping your personal README file current with recent contributions and changes.
+## What it looks like
 
-> [!WARNING]
-> GitHub recently changed rate limits. See [Rate Limiting](#-rate-limiting) for more info.
-
-## 📚 Project Docs
-
-- [Contributing Guidelines](./CONTRIBUTING.md)
-- [Security Policy](./SECURITY.md)
-- [Support Guide](./SUPPORT.md)
-- [Code of Conduct](./CODE_OF_CONDUCT.md)
-
-## 🛠️Features
-
-- Customizable Event Limits
-- Event Filtering
-- Flexibility with Inputs
-- Customizable
-- Dry Run Mode (preview changes without committing)
-- Custom Commit Messages
-- Markdown or HTML Output Styles
-- Hide Details on Private Repositories
-
-## ✍️ Example
+This list is live. The action updates it every 30 minutes.
 
 <!--START_SECTION:activity-->
 1. 🔀 Merged PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
@@ -47,220 +29,54 @@ A GitHub Action that automatically updates your README file with the latest acti
 3. 🔀 Opened PR #230 in [TheDanniCraft/Portfolio](https://github.com/TheDanniCraft/Portfolio/pull/230) on Jan 1, 2027
 4. 🔥 Deleted a branch chore/profile-sponsors in [payloadbay/.github](https://github.com/payloadbay/.github) on Dec 31, 2026
 5. 🚀 Committed to master in [TheDanniCraft/clipify](https://github.com/TheDanniCraft/clipify/commit/e1926b954af65c44140b12ac0a17c23b04af4d74) on Dec 31, 2026
-6. 🔥 Deleted a branch remove-termius in [TheDanniCraft/TerminalWebsite](https://github.com/TheDanniCraft/TerminalWebsite) on Dec 31, 2026
-7. ✨ Created a new branch docs/sponsors in [TheDanniCraft/activity-log](https://github.com/TheDanniCraft/activity-log/tree/docs/sponsors) on Dec 31, 2026
-8. 🔀 Merged PR #502084 in [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs/pull/502084) on Jan 1, 2027
-9. ✨ Created a new branch fix/145-editor-quick-save in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/tree/fix/145-editor-quick-save) on Dec 31, 2026
-10. 🔀 Merged PR #202 in [payloadbay/payloadbay](https://github.com/payloadbay/payloadbay/pull/202) on Dec 31, 2026
 <!--END_SECTION:activity-->
 
-## 📖Usage
+Commits, pull requests, issues, reviews, comments, stars, forks, releases and more: you choose [what shows up](#events) and [how it looks](#make-it-yours).
 
-### 1. Add Sections to `README.md`
+## Quick start
 
-Include the following placeholders in your `README.md` where you want the activity log to appear:
+**1. Mark the place in your `README.md`**
 
 ```markdown
 <!--START_SECTION:activity-->
 <!--END_SECTION:activity-->
 ```
 
-For a reference example, you can view this [sample `README.md`](https://github.com/TheDanniCraft/activity-log/blob/master/README.md?plain=1#L20-L31).
+**2. Create a token**
 
-### 2. Create a Personal Access Token
+[Create a personal access token](https://github.com/settings/tokens/new?description=Github%20Activity%20Log%20(TheDanniCraft/activity-log)&scopes=repo) (the link fills in everything you need) and copy it. Then save it in your repository under **Settings > Secrets and variables > Actions** as a new secret named `TOKEN`.
 
-<details open>
-  <summary><strong>Quick Setup</strong> <i>(Recommended)</i></summary>
+The `repo` scope also includes your private activity. You decide [how much of it is shown](#private-activity).
 
-  1. To create a personal access token with the necessary permissions, click this [link to create a new token](https://github.com/settings/tokens/new?description=Github%20Activity%20Log%20(TheDanniCraft/activity-log)&scopes=repo). This link pre-fills the token description and scopes for your convenience.
-  2. On the token creation page, review the pre-filled data and set the expiration date to "Never".
-  3. Click "Generate token" and copy the token (be sure to save it as you won’t be able to see it again).
-
-</details>
-
-<details>
-  <summary><strong>Manual Setup</strong></summary>
-
-  1. Go to your GitHub [Personal Access Tokens settings](https://github.com/settings/tokens).
-  2. Click on "Generate new token".
-  3. Provide a descriptive name for the token, such as `Github Activity Log (TheDanniCraft/activity-log)`.
-  4. Select the `repo` scope (recommended if you want private repo activity to show up).
-  5. Set the expiration date to "Never".
-  6. Click "Generate token" and copy the token (be sure to save it as you won’t be able to see it again).
-
-</details>
-
-> [!TIP]
-> The `repo` scope makes your private activity show up too. Want only public activity? See [🔒 Private Repository Activity](#-private-repository-activity).
-
-### 3. Add the Token as a Repository Secret
-
-1. Navigate to your GitHub repository.
-2. Go to "Settings" > "Secrets and variables" > "Actions".
-3. Click "New repository secret".
-4. Name the secret (e.g., `TOKEN`).
-5. Paste the personal access token into the value field.
-6. Click "Add secret".
-
-### 4. Create the Workflow File
-
-Create a new file in your repository under `.github/workflows/`, for example, `activity-log.yml`. Add the following content to this file:
+**3. Add the workflow** as `.github/workflows/activity-log.yml`
 
 ```yml
-# .github/workflows/update-activity.yml:
-
 name: Update GitHub Activity
 
 on:
   schedule:
-    - cron: "*/30 * * * *" # Runs every 30 minutes
-  workflow_dispatch: # Allows manual triggering
+    - cron: "*/30 * * * *" # every 30 minutes
+  workflow_dispatch: # lets you start it by hand
+
+permissions:
+  contents: write
 
 jobs:
   update-activity:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update GitHub Activity
-        uses: TheDanniCraft/activity-log@v1
+      - uses: TheDanniCraft/activity-log@v1
         with:
-          GITHUB_USERNAME: "thedannicraft"
-          GITHUB_TOKEN: ${{ secrets.TOKEN }} # Ensure this matches the secret name in repository settings
+          GITHUB_USERNAME: "your-username"
+          GITHUB_TOKEN: ${{ secrets.TOKEN }}
 ```
 
-Take a look at all possible [Inputs](#inputs) for customization
+That's it. Start the workflow once by hand or wait for the next run.
 
-The above job runs every half an hour, you can change it as you wish based on the [cron syntax](https://crontab.guru).
+## Sponsors
 
-Please note that only those public events that belong to the following list show up:
-
-- `CreateEvent`
-- `PushEvent`
-- `IssuesEvent`
-  - `opened`
-  - `edited`
-  - `closed`
-  - `reopened`
-  - `assigned`
-  - `unassigned`
-  - `labeled`
-  - `unlabeled`
-- `PullRequestEvent`
-  - `opened`
-  - `edited`
-  - `closed`
-  - `merged`
-  - `reopened`
-  - `assigned`
-  - `unassigned`
-  - `review_requested`
-  - `review_request_removed`
-  - `labeled`
-  - `unlabeled`
-  - `synchronize`
-- `ReleaseEvent`
-- `ForkEvent`
-- `CommitCommentEvent`
-- `IssueCommentEvent`
-- `PullRequestReviewEvent`
-- `PullRequestReviewCommentEvent`
-- `RepositoryEvent`
-- `WatchEvent`
-- `StarEvent`
-- `PublicEvent`
-- `GollumEvent`
-
-You can find an example [here](https://github.com/TheDanniCraft/activity-log/blob/master/.github/workflows/update-activity.yml).
-
-### Inputs
-
-| **Input**                       | **Description**                                                                                                                                                                 | **Required**     | **Default**                             | **Possible Options**                                                        |
-|---------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------|-----------------------------------------|-----------------------------------------------------------------------------|
-| `GITHUB_USERNAME`               | Your GitHub username.                                                                                                                                                           | ✅               | `-`                                     | A valid GitHub username                                                     |
-| `GITHUB_TOKEN`                  | Your GitHub token.                                                                                                                                                              | ✅               | `-`                                     | A valid GitHub access token (must belong to the specified GitHub username)  |
-| `EVENT_LIMIT`                   | The maximum number of events to display. See [Rate Limiting](#-rate-limiting).                                                                                                 | ❌               | `10`                                    | Any positive integer (250 max.)                                             |
-| `OUTPUT_STYLE`                  | Specifies the format in which your output should be rendered. <br> <ins>Must be one of:</ins> <br> - `MARKDOWN`: Output in Markdown format <br> - `HTML`: Output in HTML format | ❌               | `MARKDOWN`                              | `MARKDOWN` or `HTML`                                                        |
-| `IGNORE_EVENTS`                 | The events to ignore, specified as a JSON array.                                                                                                                                | ❌               | `[]`                                    | JSON array of event types (e.g., `["PushEvent", "PullRequestEvent"]`)       |
-| `HIDE_DETAILS_ON_PRIVATE_REPOS` | Hide details (branch/tag name) on private repositories                                                                                                                          | ❌               | `false`                                 | `true` or `false`                                                           |
-| `HIDE_PRIVATE_REPO_ACTIVITY`    | Hide all activity from private repositories. See [Private Repository Activity](#-private-repository-activity).                                     | ❌               | `false`                                 | `true` or `false`                                                           |
-| `README_PATH`                   | The path to your README file.                                                                                                                                                   | ❌               | `README.md`                             | Any valid file path                                                         |
-| `COMMIT_MESSAGE`                | Commit message used when updating the README file.                                                                                                                              | ❌               | `Update README.md with latest activity`  | Any valid commit message                                                    |
-| `EVENT_EMOJI_MAP`               | Optional YAML object mapping event types to emojis. (See [🎨 Customizing Emojis](https://github.com/TheDanniCraft/activity-log#-customizing-emojis))                            | ❌               | `""`                                    | YAML object mapping event types to emojis                                   |
-| `EVENT_TEMPLATE`                | Template used to render all events. Placeholders: `{emoji}`, `{event_type}`, `{action}`, `{subject}`, `{verb}`, `{repo}`, `{repo_url}`, `{date}`, `{number}`, `{url}`, `{ref}`, `{ref_type}`            | ❌              | `"{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"`                                    | Template string                                                             |
-| `DRY_RUN`                       | Enable dry run mode (no changes will be committed)                                                                                                                              | ❌               | `false`                                 | `true` or `false`                                                           |
-
-## 🎨 Customizing Emojis
-
-You can personalize the emojis shown for each event type using the `EVENT_EMOJI_MAP` input. This input accepts a YAML object mapping event types (and subtypes) to your preferred emojis.
-
-**Example usage in your workflow:**
-
-```yaml
-uses: TheDanniCraft/activity-log@v1
-with:
-  GITHUB_USERNAME: "thedannicraft"
-  GITHUB_TOKEN: ${{ secrets.TOKEN }}
-  EVENT_EMOJI_MAP: |
-    PushEvent: "🚀"
-    CreateEvent: "✨"
-    DeleteEvent: "🔥"
-    IssuesEvent: |
-      opened: "🆕"
-      closed: "✅"
-```
-
-Reference the `EVENT_EMOJI_MAP` input in the [Inputs](#inputs) table above for more details.
-
-## 🎯 Custom Event Templates
-
-You can customize event rendering with one global template using `EVENT_TEMPLATE`.
-
-Supported placeholders:
-
-- `{emoji}`: Event emoji from the default map or `EVENT_EMOJI_MAP` (example: `🚀`)
-- `{event_type}`: Raw GitHub event type (example: `PushEvent`)
-- `{action}`: Human-readable action text (example: `Committed`, `Opened`, `Merged`)
-- `{subject}`: Event object for readable phrasing (example: `PR`, `issue`, `commit`, `release`)
-- `{verb}`: Connector based on legacy phrasing (example: `to`, `in`, or empty)
-- `{repo}`: Repository name (or `a private repository` for private events)
-- `{repo_url}`: Repository URL (example: `https://github.com/TheDanniCraft/activity-log`)
-- `{date}`: Formatted event date in UTC (example: `Mar 10, 2026`)
-- `{number}`: Issue/PR number when available (example: `#110`)
-- `{url}`: Link to the related resource (commit/comment/review/PR/issue/release when available, otherwise the repository URL for public events)
-- `{ref}`: Branch/tag ref when available (example: `main`, `v1.2.0`)
-- `{ref_type}`: Ref type for create/delete events (example: `branch`, `tag`, `repository`)
-
-Example:
-
-```yaml
-EVENT_TEMPLATE: "{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"
-```
-
-## 🔒 Private Repository Activity
-
-With a token that has the `repo` scope, your private activity shows up alongside your public activity:
-
-- 🔑 **Default**: private activity is shown, with the repository name replaced by `a private repository`.
-- 🙈 **`HIDE_DETAILS_ON_PRIVATE_REPOS: true`**: also hides branch/tag names on private activity.
-- 🌍 **`HIDE_PRIVATE_REPO_ACTIVITY: true`**: hides private activity completely, so only your public activity is shown.
-
-> [!NOTE]
-> GitHub only returns your 300 most recent events ([docs](https://docs.github.com/en/rest/activity/events)). Normally private events count toward that limit. With `HIDE_PRIVATE_REPO_ACTIVITY` enabled, the action reads your public-only timeline instead, so private events don't take up any of those 300 slots.
-
-## ⚠️ Rate Limiting
-
-GitHub has API rate limits. They are documented here:
-
-- [REST API rate limits](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api)
-- [Secondary rate limits](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api#about-secondary-rate-limits)
-
-This action respects these limits by design:
-
-- It waits and retries using GitHub's `retry-after` values.
-- It stands down/backs off when GitHub signals throttling.
-- It may run longer in heavy cases instead of failing immediately.
-
-## 💛 Sponsors
+Activity Log is free and open source. Sponsors and backers help keep it that way.
 
 <!-- portal:sponsors:start -->
 <p align="center"><strong>Backers</strong></p>
@@ -269,17 +85,101 @@ This action respects these limits by design:
 </p>
 <!-- portal:sponsors:end -->
 
-## 📜License
+## Inputs
 
-[MIT](https://choosealicense.com/licenses/mit/)
+Only `GITHUB_USERNAME` and `GITHUB_TOKEN` are required. The token has to belong to that user.
 
-## ✍️Authors
+| Input | What it does | Default |
+| --- | --- | --- |
+| `EVENT_LIMIT` | How many entries are shown, up to 250 | `10` |
+| `OUTPUT_STYLE` | `MARKDOWN` or `HTML` | `MARKDOWN` |
+| `IGNORE_EVENTS` | Events to leave out, as a JSON array such as `["PushEvent", "ForkEvent"]` | `[]` |
+| `EVENT_TEMPLATE` | The [template](#make-it-yours) for every entry | see below |
+| `EVENT_EMOJI_MAP` | Your own [emojis](#make-it-yours) for each event | built-in emojis |
+| `HIDE_DETAILS_ON_PRIVATE_REPOS` | Hides branch and tag names of private repositories | `false` |
+| `HIDE_PRIVATE_REPO_ACTIVITY` | Leaves out [private activity](#private-activity) completely | `false` |
+| `README_PATH` | The file to update | `README.md` |
+| `COMMIT_MESSAGE` | The message of the update commit | `Update README.md with latest activity` |
+| `DRY_RUN` | Shows the result in the log without committing | `false` |
 
-- [@thedannicraft](https://www.github.com/thedannicraft)
+## Make it yours
 
-## ✨Contributors 
+**Template.** `EVENT_TEMPLATE` sets the wording of every entry. This is the default:
 
-Thanks goes to these wonderful people: [Emoji key for contribution types](https://allcontributors.org/docs/en/emoji-key).
+```yaml
+EVENT_TEMPLATE: "{emoji} {action} {subject} {ref} {number} {verb} [{repo}]({url})"
+```
+
+<details>
+<summary>All placeholders</summary>
+
+| Placeholder | Meaning | Example |
+| --- | --- | --- |
+| `{emoji}` | Emoji of the event | `🚀` |
+| `{event_type}` | GitHub's name of the event | `PushEvent` |
+| `{action}` | What happened | `Committed`, `Opened`, `Merged` |
+| `{subject}` | What it happened to | `PR`, `issue`, `release` |
+| `{verb}` | Connecting word, can be empty | `to`, `in` |
+| `{repo}` | Repository, or `a private repository` | `TheDanniCraft/activity-log` |
+| `{repo_url}` | Link to the repository | `https://github.com/TheDanniCraft/activity-log` |
+| `{url}` | Link to the commit, issue or pull request, otherwise to the repository | |
+| `{number}` | Number of the issue or pull request | `#110` |
+| `{ref}` | Branch or tag | `main`, `v1.2.0` |
+| `{ref_type}` | Kind of ref | `branch`, `tag`, `repository` |
+| `{date}` | Date in UTC | `Mar 10, 2026` |
+
+</details>
+
+**Emojis.** Change only the ones you want:
+
+```yaml
+EVENT_EMOJI_MAP: |
+  PushEvent: "🚀"
+  CreateEvent: "✨"
+  IssuesEvent: |
+    opened: "🆕"
+    closed: "✅"
+```
+
+## Events
+
+<details>
+<summary>Everything that can show up</summary>
+
+| Event | Activity |
+| --- | --- |
+| `PushEvent` | Commits |
+| `PullRequestEvent` | Pull requests: `opened`, `edited`, `closed`, `merged`, `reopened`, `assigned`, `unassigned`, `review_requested`, `review_request_removed`, `labeled`, `unlabeled`, `synchronize` |
+| `PullRequestReviewEvent`, `PullRequestReviewCommentEvent`, `PullRequestReviewThreadEvent` | Reviews and their comments |
+| `IssuesEvent` | Issues: `opened`, `edited`, `closed`, `reopened`, `assigned`, `unassigned`, `labeled`, `unlabeled` |
+| `IssueCommentEvent`, `CommitCommentEvent` | Comments |
+| `WatchEvent`, `StarEvent` | Stars |
+| `ForkEvent` | Forks |
+| `ReleaseEvent` | Releases |
+| `CreateEvent`, `DeleteEvent` | New and deleted branches, tags and repositories |
+| `RepositoryEvent`, `PublicEvent` | Changes to a repository, or making it public |
+| `GollumEvent` | Wiki pages |
+
+</details>
+
+## Private activity
+
+Private entries are shown without the repository name, as `a private repository`. Two inputs hide more:
+
+- `HIDE_DETAILS_ON_PRIVATE_REPOS: true` also hides branch and tag names.
+- `HIDE_PRIVATE_REPO_ACTIVITY: true` leaves private activity out completely.
+
+GitHub only returns your [300 most recent events](https://docs.github.com/en/rest/activity/events), and private ones count toward that. With `HIDE_PRIVATE_REPO_ACTIVITY`, the action reads only your public events, so private ones take up no space.
+
+## Rate limits
+
+When GitHub [limits requests](https://docs.github.com/rest/using-the-rest-api/rate-limits-for-the-rest-api), the action waits for as long as GitHub asks and then tries again. A run can take longer because of that.
+
+## Contributing
+
+Ideas, bug reports and pull requests are welcome. Start with the [contributing guidelines](./CONTRIBUTING.md). Need help? See the [support guide](./SUPPORT.md). Found a security problem? Follow the [security policy](./SECURITY.md).
+
+Thanks to everyone who has helped ([what the emojis mean](https://allcontributors.org/docs/en/emoji-key)):
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -298,26 +198,6 @@ Thanks goes to these wonderful people: [Emoji key for contribution types](https:
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+**Read more:** [How to automate your GitHub README](https://thedannicraft.blog/how-to-automate-your-github-readme/). Wrote about Activity Log yourself? [Open an issue](https://github.com/TheDanniCraft/activity-log/issues/new) with the link.
 
-## 📝 Blog Posts
-
-<table>
-  <tr>
-    <td>
-      <a href="https://thedannicraft.blog/how-to-automate-your-github-readme/">
-        <img width="140px" src="https://n8n.thedannicraft.de/webhook/bb79c6e2-3bfb-44a3-a111-f983a4410487/grabPostImage/6878fdd7970ad800016c79c0">
-      </a>
-    </td>
-    <td>
-      <a href="https://thedannicraft.blog/how-to-automate-your-github-readme/">How to automate your GitHub README</a><br/>Oct 23, 2025 • by TheDanniCraft
-    </td>
-  </tr>
-</table>
-
-Wrote a blog post about activity-log? [Open an issue](https://github.com/TheDanniCraft/activity-log/issues/new) and share the article link.
-
-
-
-
-
+[MIT](./LICENSE) · Made by [TheDanniCraft](https://github.com/TheDanniCraft)
