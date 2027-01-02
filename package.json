@@ -16,7 +16,7 @@
 		"lint:commit": "commitlint --last --verbose"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "^21.3.0",
+		"@commitlint/cli": "^21.4.0",
 		"@vercel/ncc": "^0.45.0"
 	}
 }
